@@ -1,0 +1,1319 @@
+{
+  "generatedAt": "2026-12-27T13:27:44+09:00",
+  "owner": "ju78young",
+  "apiBase": "https://api.github.com/repos/ju78young",
+  "site": {
+    "title": "주영의 앱 저장소",
+    "subtitle": "Juyoung Apps",
+    "intro": "직접 만든 방송·업무·일상 무료 프로그램 모음이에요. 모두 무료로 써 볼 수 있어요.",
+    "links": {
+      "coffee": "https://buymeacoffee.com/ju78young",
+      "blog": "https://blog.naver.com/ju78young",
+      "github": "https://github.com/ju78young"
+    }
+  },
+  "sections": [
+    {
+      "id": "desktop",
+      "title": "PC · Mac 설치형 프로그램",
+      "sub": "내려받아 설치해서 쓰는 프로그램",
+      "chip": "PC · Mac"
+    },
+    {
+      "id": "mobile",
+      "title": "모바일 · 안드로이드 앱",
+      "sub": "폰에서 바로 쓰는 앱",
+      "chip": "안드로이드"
+    }
+  ],
+  "apps": [
+    {
+      "id": "play-recoder",
+      "repo": "Play-Recoder",
+      "section": "desktop",
+      "name": "Play-Recoder",
+      "tagline": "방송 VTR 재생 · PGM/PVW 스위처",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows"
+        },
+        {
+          "id": "mac",
+          "label": "Mac"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "▶",
+        "tone": "blue"
+      },
+      "features": [
+        "VTR 재생목록을 짜고 Enter → Space로 PGM·PVW를 넘기는 방송 재생 프로그램이에요.",
+        "DeckLink 출력과 로컬 미리보기를 모두 지원하고, TAKE 전환 때 검은 화면 없이 바로 넘어가요.",
+        "클립 목록·큐시트 연동, 스탠바이 ON/OFF 분리, 앱 안 자동 업데이트까지 들어 있어요."
+      ],
+      "assetRules": [
+        {
+          "platform": "windows",
+          "role": "primary",
+          "pattern": "Setup.*\\.exe$",
+          "label": "Windows 버전",
+          "icon": "windows",
+          "note": "Windows 10 / 11 (64비트) · {size} · 설치형 · 자동 업데이트"
+        },
+        {
+          "platform": "mac",
+          "role": "primary",
+          "pattern": "macos-arm64\\.dmg$",
+          "label": "Mac 버전",
+          "icon": "apple",
+          "note": "macOS · Apple 칩 · {size} · DMG"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "-windows\\.zip$",
+          "label": "포터블 ZIP"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "^Play-Recoder\\.exe$",
+          "label": "포터블 EXE"
+        },
+        {
+          "platform": "mac",
+          "role": "extra",
+          "pattern": "macos-arm64\\.zip$",
+          "label": "Mac ZIP"
+        },
+        {
+          "role": "ignore",
+          "pattern": "manifest\\.json$|SHA256SUMS"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/Play-Recoder",
+      "issuesUrl": "https://github.com/ju78young/Play-Recoder/issues",
+      "latest": {
+        "tag": "v2.3.14",
+        "version": "2.3.14",
+        "publishedAt": "2026-12-27",
+        "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.14",
+        "notes": [
+          "PGM 미리보기: TAKE 전환 때 검은 화면 없이 바로 넘어가요 — 미리 받아 둔 버퍼로 교체",
+          "PVW 미리보기: TAKE 직후 다음 항목의 스틸 화면을 준비되는 동안 그대로 유지",
+          "미리 받기·스왑 정리를 다듬고 버전 표기 통일"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "windows",
+            "label": "Windows 버전",
+            "icon": "windows",
+            "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.14/Play-Recoder-Setup-v2.3.14.exe",
+            "fileName": "Play-Recoder-Setup-v2.3.14.exe",
+            "sizeMB": 9.7,
+            "sizeLabel": "약 9.7MB",
+            "note": "Windows 10 / 11 (64비트) · 약 9.7MB · 설치형 · 자동 업데이트",
+            "extras": [
+              {
+                "label": "포터블 ZIP",
+                "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.14/Play-Recoder-windows.zip",
+                "sizeLabel": "약 9.8MB",
+                "fileName": "Play-Recoder-windows.zip"
+              },
+              {
+                "label": "포터블 EXE",
+                "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.14/Play-Recoder.exe",
+                "sizeLabel": "약 10.0MB",
+                "fileName": "Play-Recoder.exe"
+              }
+            ]
+          },
+          {
+            "platform": "mac",
+            "label": "Mac 버전",
+            "icon": "apple",
+            "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.14/Play-Recoder-2.3.14-macOS-arm64.dmg",
+            "fileName": "Play-Recoder-2.3.14-macOS-arm64.dmg",
+            "sizeMB": 51.4,
+            "sizeLabel": "약 51.4MB",
+            "note": "macOS · Apple 칩 · 약 51.4MB · DMG",
+            "extras": [
+              {
+                "label": "Mac ZIP",
+                "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.14/Play-Recoder-macos-arm64.zip",
+                "sizeLabel": "약 47MB",
+                "fileName": "Play-Recoder-macos-arm64.zip"
+              }
+            ]
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v2.3.13",
+          "version": "2.3.13",
+          "publishedAt": "2026-12-27",
+          "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.13",
+          "chips": [
+            {
+              "label": "Windows 2.3.13",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.13/Play-Recoder-Setup-v2.3.13.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.13",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.13/Play-Recoder-2.3.13-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.3.12",
+          "version": "2.3.12",
+          "publishedAt": "2026-12-27",
+          "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.12",
+          "chips": [
+            {
+              "label": "Windows 2.3.12",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.12/Play-Recoder-Setup-v2.3.12.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.12",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.12/Play-Recoder-2.3.12-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.3.11",
+          "version": "2.3.11",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.11",
+          "chips": [
+            {
+              "label": "Windows 2.3.11",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.11/Play-Recoder-Setup-v2.3.11.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.11",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.11/Play-Recoder-2.3.11-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.3.10",
+          "version": "2.3.10",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.10",
+          "chips": [
+            {
+              "label": "Windows 2.3.10",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.10/Play-Recoder-Setup-v2.3.10.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.10",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.10/Play-Recoder-2.3.10-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.3.9",
+          "version": "2.3.9",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.9",
+          "chips": [
+            {
+              "label": "Windows 2.3.9",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.9/Play-Recoder-Setup-v2.3.9.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.9",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.9/Play-Recoder-2.3.9-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.3.8",
+          "version": "2.3.8",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Play-Recoder/releases/tag/v2.3.8",
+          "chips": [
+            {
+              "label": "Windows 2.3.8",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.8/Play-Recoder-Setup-v2.3.8.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.8",
+              "url": "https://github.com/ju78young/Play-Recoder/releases/download/v2.3.8/Play-Recoder-2.3.8-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "livecg-studio",
+      "repo": "PhotoShop",
+      "section": "desktop",
+      "name": "LiveCG Studio",
+      "tagline": "뉴스·예능 자막 · 로고 CG 송출",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "CG",
+        "tone": "violet"
+      },
+      "features": [
+        "AI 자동 누끼·여권사진·뉴스 자막 템플릿까지, 방송 현장용 이미지 도구를 한 프로그램에 모았어요.",
+        "DeckLink Fill/Key로 자막·로고·시계·날씨를 송출하고, PVW/PGM 미리보기로 편집해요.",
+        "로고 세트와 플레이리스트, 크로스페이드 전환, 내 PC 안에서 도는 로컬 AI까지 지원해요."
+      ],
+      "assetRules": [
+        {
+          "platform": "windows",
+          "role": "primary",
+          "pattern": "LiveCGStudio-Setup.*\\.exe$",
+          "label": "Windows 버전",
+          "icon": "windows",
+          "note": "Windows 10 / 11 (64비트) · {size} · 설치형 · 자동 업데이트"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "LiveCGStudio-Portable.*\\.zip$",
+          "label": "포터블 ZIP"
+        },
+        {
+          "role": "ignore",
+          "pattern": "^PhotoShop\\.exe$|^PhotoShop-windows\\.zip$"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/PhotoShop",
+      "issuesUrl": "https://github.com/ju78young/PhotoShop/issues",
+      "latest": {
+        "tag": "v1.6.21",
+        "version": "1.6.21",
+        "publishedAt": "2026-12-24",
+        "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.21",
+        "notes": [
+          "스크롤 자막을 재생할 때 송출 꺼짐 상태에서 PGM 미리보기가 멈춰 있던 문제를 고쳤어요",
+          "목록 썸네일·PNG 내보내기 같은 정지 미리보기에 스크롤 문구가 빈 띠로 나오던 문제도 고쳤어요",
+          "대기 프레임은 라벨 띠만 보이고, 2회 반복이 끝나면 자동 아웃되어 PGM이 비워져요"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "windows",
+            "label": "Windows 버전",
+            "icon": "windows",
+            "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.21/LiveCGStudio-Setup-v1.6.21.exe",
+            "fileName": "LiveCGStudio-Setup-v1.6.21.exe",
+            "sizeMB": 20.6,
+            "sizeLabel": "약 20.6MB",
+            "note": "Windows 10 / 11 (64비트) · 약 20.6MB · 설치형 · 자동 업데이트",
+            "extras": [
+              {
+                "label": "포터블 ZIP",
+                "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.21/LiveCGStudio-Portable-v1.6.21-windows.zip",
+                "sizeLabel": "약 21.2MB",
+                "fileName": "LiveCGStudio-Portable-v1.6.21-windows.zip"
+              }
+            ]
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v1.6.20",
+          "version": "1.6.20",
+          "publishedAt": "2026-12-23",
+          "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.20",
+          "chips": [
+            {
+              "label": "Windows 1.6.20",
+              "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.20/LiveCGStudio-Setup-v1.6.20.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.6.19",
+          "version": "1.6.19",
+          "publishedAt": "2026-12-22",
+          "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.19",
+          "chips": [
+            {
+              "label": "Windows 1.6.19",
+              "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.19/PhotoShop.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.6.18",
+          "version": "1.6.18",
+          "publishedAt": "2026-12-21",
+          "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.18",
+          "chips": [
+            {
+              "label": "Windows 1.6.18",
+              "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.18/PhotoShop.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.6.17",
+          "version": "1.6.17",
+          "publishedAt": "2026-12-21",
+          "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.17",
+          "chips": [
+            {
+              "label": "Windows 1.6.17",
+              "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.17/PhotoShop.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.6.16",
+          "version": "1.6.16",
+          "publishedAt": "2026-12-21",
+          "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.16",
+          "chips": [
+            {
+              "label": "Windows 1.6.16",
+              "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.16/PhotoShop.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.6.15",
+          "version": "1.6.15",
+          "publishedAt": "2026-12-21",
+          "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.15",
+          "chips": [
+            {
+              "label": "Windows 1.6.15",
+              "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.15/PhotoShop.exe",
+              "platform": "windows"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortmaker",
+      "repo": "Shortmaker",
+      "section": "desktop",
+      "name": "쇼츠메이커",
+      "tagline": "9:16 쇼츠 · 16:9 가로 영상 자동 편집",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows"
+        },
+        {
+          "id": "mac",
+          "label": "Mac"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "9:16",
+        "tone": "rose"
+      },
+      "features": [
+        "16:9 영상을 9:16 쇼츠로 바꾸고 로고·AI 말자막·구간 자르기를 자동으로 해 줘요.",
+        "얼굴·화면·발화를 보고 구간을 찾아 주고, 가로 영상 편집과 썸네일 제작도 한 프로그램에서 해요.",
+        "녹화 중 실시간 분석(폴더 감시 Auto), 유튜브 업로드, GPU 자동 감지·앱 안 자동 업데이트."
+      ],
+      "assetRules": [
+        {
+          "platform": "windows",
+          "role": "primary",
+          "pattern": "Setup.*\\.exe$",
+          "label": "Windows 버전",
+          "icon": "windows",
+          "note": "Windows 10 / 11 (64비트) · {size} · 설치형 · ffmpeg 내장"
+        },
+        {
+          "platform": "mac",
+          "role": "primary",
+          "pattern": "-macOS-arm64\\.dmg$",
+          "label": "Mac 버전",
+          "icon": "apple",
+          "note": "macOS · Apple 칩 · {size} · DMG"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "ffmpeg-only\\.zip$|ffprobe-only\\.zip$",
+          "label": "ffmpeg 구성 요소 ZIP"
+        },
+        {
+          "role": "ignore",
+          "pattern": "\\.sha256$|manifest\\.json$"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/Shortmaker",
+      "issuesUrl": "https://github.com/ju78young/Shortmaker/issues",
+      "latest": {
+        "tag": "v2.3.1",
+        "version": "2.3.1",
+        "publishedAt": "2026-12-23",
+        "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.3.1",
+        "notes": [
+          "녹화 중 실시간 화면·얼굴 분석 안정성 보강 — 30초 청크로 나눠 읽어 긴 녹화도 메모리 고정",
+          "분석 상태를 완료·취소·실패·미완료로 구분하고, 취소하면 돌고 있는 ffmpeg도 바로 종료",
+          "기사 없이 나눈 구간은 화면·얼굴·발화 세 신호로 다시 검증해 경계를 확정",
+          "Auto 작업 스냅숏으로 분석 중 설정 변경·취소에도 흔들리지 않게"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "windows",
+            "label": "Windows 버전",
+            "icon": "windows",
+            "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.3.1/Shortmaker-Setup-v2.3.1.exe",
+            "fileName": "Shortmaker-Setup-v2.3.1.exe",
+            "sizeMB": 138.1,
+            "sizeLabel": "약 138.1MB",
+            "note": "Windows 10 / 11 (64비트) · 약 138.1MB · 설치형 · ffmpeg 내장",
+            "extras": []
+          },
+          {
+            "platform": "mac",
+            "label": "Mac 버전",
+            "icon": "apple",
+            "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.3.1/Shortmaker-2.3.1-macOS-arm64.dmg",
+            "fileName": "Shortmaker-2.3.1-macOS-arm64.dmg",
+            "sizeMB": 387.6,
+            "sizeLabel": "약 387.6MB",
+            "note": "macOS · Apple 칩 · 약 387.6MB · DMG",
+            "extras": []
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v2.3.0",
+          "version": "2.3.0",
+          "publishedAt": "2026-12-19",
+          "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.3.0",
+          "chips": [
+            {
+              "label": "Windows 2.3.0",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.3.0/Shortmaker-Setup-v2.3.0.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.3.0",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.3.0/Shortmaker-2.3.0-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.2.0",
+          "version": "2.2.0",
+          "publishedAt": "2026-12-18",
+          "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.2.0",
+          "chips": [
+            {
+              "label": "Windows 2.2.0",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.2.0/Shortmaker-Setup-v2.2.0.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.2.0",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.2.0/Shortmaker-2.2.0-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.9",
+          "version": "2.1.9",
+          "publishedAt": "2026-12-18",
+          "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.1.9",
+          "chips": [
+            {
+              "label": "Windows 2.1.9",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.9/Shortmaker-Setup-v2.1.9.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.1.9",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.9/Shortmaker-2.1.9-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.8",
+          "version": "2.1.8",
+          "publishedAt": "2026-12-16",
+          "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.1.8",
+          "chips": [
+            {
+              "label": "Windows 2.1.8",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.8/Shortmaker-Setup-v2.1.8.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.1.8",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.8/Shortmaker-2.1.8-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.7",
+          "version": "2.1.7",
+          "publishedAt": "2026-12-15",
+          "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.1.7",
+          "chips": [
+            {
+              "label": "Windows 2.1.7",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.7/Shortmaker-Setup-v2.1.7.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.1.7",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.7/Shortmaker-2.1.7-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.6",
+          "version": "2.1.6",
+          "publishedAt": "2026-12-12",
+          "htmlUrl": "https://github.com/ju78young/Shortmaker/releases/tag/v2.1.6",
+          "chips": [
+            {
+              "label": "Windows 2.1.6",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.6/Shortmaker-Setup-v2.1.6.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 2.1.6",
+              "url": "https://github.com/ju78young/Shortmaker/releases/download/v2.1.6/Shortmaker-2.1.6-macOS-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sdi-monitor",
+      "repo": "Master-Control-Room",
+      "section": "desktop",
+      "name": "SDI Monitor",
+      "tagline": "SDI 8채널 · 인터넷 온에어 출력 감시",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows"
+        },
+        {
+          "id": "mac",
+          "label": "Mac"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "SDI",
+        "tone": "teal"
+      },
+      "features": [
+        "방송 출력 8채널을 15가지 멀티뷰어 레이아웃으로 한 화면에서 감시해요.",
+        "블랙·프리즈·무신호·깨짐·로고 없음을 자동 판정하고, 장애 이력과 클립을 남겨요.",
+        "입출력 계통도, 폰·태블릿 웹 화면, 알림, GPU 가속 자동 감지까지 들어 있어요."
+      ],
+      "assetRules": [
+        {
+          "platform": "windows",
+          "role": "primary",
+          "pattern": "SDI_Monitor-Setup.*\\.exe$",
+          "label": "Windows 버전",
+          "icon": "windows",
+          "note": "Windows 10 / 11 (64비트) · {size} · 설치형 · 자동 업데이트"
+        },
+        {
+          "platform": "mac",
+          "role": "primary",
+          "pattern": "macos-arm64\\.dmg$",
+          "label": "Mac 버전",
+          "icon": "apple",
+          "note": "macOS · Apple 칩 · {size} · DMG"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "windows-portable\\.zip$",
+          "label": "포터블 ZIP"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/Master-Control-Room",
+      "issuesUrl": "https://github.com/ju78young/Master-Control-Room/issues",
+      "latest": {
+        "tag": "v1.2.3",
+        "version": "1.2.3",
+        "publishedAt": "2026-12-22",
+        "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.2.3",
+        "notes": [
+          "장애 이력 동시 저장 충돌 수정 — 전용 락과 고유 임시 파일, 원자적 교체로 이력이 덮이지 않아요",
+          "계통도 캔버스 컨텍스트 캐시 무효화 누락을 고쳐 메모리 누수를 막았어요",
+          "적응형 프레임 분할 진동을 비용 이동평균(EMA)으로 잡았어요",
+          "장애 이력 변경 감지·화면 밖 영상 처리·클립 개수 캐시 정확도 개선"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "windows",
+            "label": "Windows 버전",
+            "icon": "windows",
+            "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.3/SDI_Monitor-Setup-v1.2.3.exe",
+            "fileName": "SDI_Monitor-Setup-v1.2.3.exe",
+            "sizeMB": 122.1,
+            "sizeLabel": "약 122.1MB",
+            "note": "Windows 10 / 11 (64비트) · 약 122.1MB · 설치형 · 자동 업데이트",
+            "extras": [
+              {
+                "label": "포터블 ZIP",
+                "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.3/SDI_Monitor-v1.2.3-windows-portable.zip",
+                "sizeLabel": "약 172MB",
+                "fileName": "SDI_Monitor-v1.2.3-windows-portable.zip"
+              }
+            ]
+          },
+          {
+            "platform": "mac",
+            "label": "Mac 버전",
+            "icon": "apple",
+            "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.3/SDI_Monitor-v1.2.3-macos-arm64.dmg",
+            "fileName": "SDI_Monitor-v1.2.3-macos-arm64.dmg",
+            "sizeMB": 123.9,
+            "sizeLabel": "약 123.9MB",
+            "note": "macOS · Apple 칩 · 약 123.9MB · DMG",
+            "extras": []
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v1.2.2",
+          "version": "1.2.2",
+          "publishedAt": "2026-12-18",
+          "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.2.2",
+          "chips": [
+            {
+              "label": "Windows 1.2.2",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.2/SDI_Monitor-Setup-v1.2.2.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 1.2.2",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.2/SDI_Monitor-v1.2.2-macos-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.1",
+          "version": "1.2.1",
+          "publishedAt": "2026-12-15",
+          "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.2.1",
+          "chips": [
+            {
+              "label": "Windows 1.2.1",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.1/SDI_Monitor-Setup-v1.2.1.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 1.2.1",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.1/SDI_Monitor-v1.2.1-macos-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v1.2.0",
+          "version": "1.2.0",
+          "publishedAt": "2026-12-15",
+          "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.2.0",
+          "chips": [
+            {
+              "label": "Windows 1.2.0",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.0/SDI_Monitor-Setup-v1.2.0.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 1.2.0",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.2.0/SDI_Monitor-v1.2.0-macos-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v1.1.18",
+          "version": "1.1.18",
+          "publishedAt": "2026-12-14",
+          "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.1.18",
+          "chips": [
+            {
+              "label": "Windows 1.1.18",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.1.18/SDI_Monitor-Setup-v1.1.18.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 1.1.18",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.1.18/SDI_Monitor-v1.1.18-macos-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v1.1.17",
+          "version": "1.1.17",
+          "publishedAt": "2026-12-14",
+          "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.1.17",
+          "chips": [
+            {
+              "label": "Windows 1.1.17",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.1.17/SDI_Monitor-Setup-v1.1.17.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 1.1.17",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.1.17/SDI_Monitor-v1.1.17-macos-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        },
+        {
+          "tag": "v1.1.16",
+          "version": "1.1.16",
+          "publishedAt": "2026-12-14",
+          "htmlUrl": "https://github.com/ju78young/Master-Control-Room/releases/tag/v1.1.16",
+          "chips": [
+            {
+              "label": "Windows 1.1.16",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.1.16/SDI_Monitor-Setup-v1.1.16.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Mac 1.1.16",
+              "url": "https://github.com/ju78young/Master-Control-Room/releases/download/v1.1.16/SDI_Monitor-v1.1.16-macos-arm64.dmg",
+              "platform": "mac"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auto-news",
+      "repo": "Auto-News",
+      "section": "desktop",
+      "name": "Auto-News",
+      "tagline": "보도정보 · 큐시트 · 프롬프터 통합 작성 도구",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows"
+        },
+        {
+          "id": "android",
+          "label": "Android"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "N",
+        "tone": "amber"
+      },
+      "features": [
+        "보도정보(기사) 작성부터 큐시트(런다운), 프롬프터, CG 의뢰까지 한 곳에서 작성해요.",
+        "B4 인쇄지 그대로 보며 편집하는 큐시트, 속보 삽입·긴급 교체, 낭독 시간 자동 계산.",
+        "PC 한 대를 서버로 두고 폰·태블릿은 브라우저로 접속해요. Windows 설치형과 Android APK를 제공해요."
+      ],
+      "assetRules": [
+        {
+          "platform": "windows",
+          "role": "primary",
+          "pattern": "NewsDesk_Setup.*\\.exe$",
+          "label": "Windows 버전",
+          "icon": "windows",
+          "note": "Windows 10 / 11 (64비트) · {size} · 설치형"
+        },
+        {
+          "platform": "android",
+          "role": "primary",
+          "pattern": "Android.*\\.apk$",
+          "label": "Android APK",
+          "icon": "android",
+          "note": "Android 8.0 이상 · {size} · APK 직접 설치(출처 허용)"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "Portable.*\\.zip$",
+          "label": "포터블 ZIP"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/Auto-News",
+      "issuesUrl": "https://github.com/ju78young/Auto-News/issues",
+      "latest": {
+        "tag": "v2.1.8",
+        "version": "2.1.8",
+        "publishedAt": "2026-12-25",
+        "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.8",
+        "notes": [
+          "큐시트 항목마다 E-VCR 클립을 미리 지정하고, 지정하지 않은 항목은 빈 슬롯으로 넘겨요",
+          "설정 탭에서 E-VCR 서버 주소를 저장하고 연결 상태·클립 목록을 새로고침해요",
+          "B4 편집 우측 패널에서 클립 선택·비우기, 오프라인일 때도 수동 클립명 입력",
+          "evcr-playlist/1.0 내보내기·훅에 빈 슬롯 상태 확장"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "windows",
+            "label": "Windows 버전",
+            "icon": "windows",
+            "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.8/NewsDesk_Setup_v2.1.8.exe",
+            "fileName": "NewsDesk_Setup_v2.1.8.exe",
+            "sizeMB": 10.3,
+            "sizeLabel": "약 10.3MB",
+            "note": "Windows 10 / 11 (64비트) · 약 10.3MB · 설치형",
+            "extras": [
+              {
+                "label": "포터블 ZIP",
+                "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.8/NewsDesk_Portable_v2.1.8.zip",
+                "sizeLabel": "약 12MB",
+                "fileName": "NewsDesk_Portable_v2.1.8.zip"
+              }
+            ]
+          },
+          {
+            "platform": "android",
+            "label": "Android APK",
+            "icon": "android",
+            "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.8/NewsDesk_Android_v2.1.8.apk",
+            "fileName": "NewsDesk_Android_v2.1.8.apk",
+            "sizeMB": 3.4,
+            "sizeLabel": "약 3.4MB",
+            "note": "Android 8.0 이상 · 약 3.4MB · APK 직접 설치(출처 허용)",
+            "extras": []
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v2.1.7",
+          "version": "2.1.7",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.7",
+          "chips": [
+            {
+              "label": "Windows 2.1.7",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.7/NewsDesk_Setup_v2.1.7.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Android 2.1.7",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.7/NewsDesk_Android_v2.1.7.apk",
+              "platform": "android"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.6",
+          "version": "2.1.6",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.6",
+          "chips": [
+            {
+              "label": "Windows 2.1.6",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.6/NewsDesk_Setup_v2.1.6.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Android 2.1.6",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.6/NewsDesk_Android_v2.1.6.apk",
+              "platform": "android"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.5",
+          "version": "2.1.5",
+          "publishedAt": "2026-12-25",
+          "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.5",
+          "chips": [
+            {
+              "label": "Windows 2.1.5",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.5/NewsDesk_Setup_v2.1.5.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Android 2.1.5",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.5/NewsDesk_Android_v2.1.5.apk",
+              "platform": "android"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.3",
+          "version": "2.1.3",
+          "publishedAt": "2026-12-24",
+          "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.3",
+          "chips": [
+            {
+              "label": "Windows 2.1.3",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.3/NewsDesk_Setup_v2.1.3.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Android 2.1.3",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.3/NewsDesk_Android_v2.1.3.apk",
+              "platform": "android"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.2",
+          "version": "2.1.2",
+          "publishedAt": "2026-12-24",
+          "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.2",
+          "chips": [
+            {
+              "label": "Windows 2.1.2",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.2/NewsDesk_Setup_v2.1.2.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Android 2.1.2",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.2/NewsDesk_Android_v2.1.2.apk",
+              "platform": "android"
+            }
+          ]
+        },
+        {
+          "tag": "v2.1.1",
+          "version": "2.1.1",
+          "publishedAt": "2026-12-24",
+          "htmlUrl": "https://github.com/ju78young/Auto-News/releases/tag/v2.1.1",
+          "chips": [
+            {
+              "label": "Windows 2.1.1",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.1/NewsDesk_Setup_v2.1.1.exe",
+              "platform": "windows"
+            },
+            {
+              "label": "Android 2.1.1",
+              "url": "https://github.com/ju78young/Auto-News/releases/download/v2.1.1/NewsDesk_Android_v2.1.1.apk",
+              "platform": "android"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "custom-window",
+      "repo": "CUSTOM-WINDOW",
+      "section": "desktop",
+      "name": "윈도우 커스텀 빌더",
+      "tagline": "Windows 11 무인 설치 패키지 제작기",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": "Windows"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "WIN",
+        "tone": "sky"
+      },
+      "features": [
+        "4단계 마법사로 USB를 점검하고, Ventoy USB에 설정과 프로그램을 1분 만에 담아요.",
+        "오픈소스 필수 유틸 한 번에 선택, 프로그램마다 자동 설치·직접 설치·복사만을 고를 수 있어요.",
+        "계정·컴퓨터 이름·수동 IP·기본 앱 정리까지 무인 설치 응답 파일로 만들어 줘요."
+      ],
+      "assetRules": [
+        {
+          "platform": "windows",
+          "role": "primary",
+          "pattern": "WinCustomBuilder-Setup.*\\.exe$",
+          "label": "Windows 버전",
+          "icon": "windows",
+          "note": "Windows 10 / 11 (64비트) · {size} · 설치형 · 파이썬 불필요"
+        },
+        {
+          "platform": "windows",
+          "role": "extra",
+          "pattern": "\\.zip$",
+          "label": "무설치(소스) ZIP"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/CUSTOM-WINDOW",
+      "issuesUrl": "https://github.com/ju78young/CUSTOM-WINDOW/issues",
+      "latest": {
+        "tag": "v1.2.0",
+        "version": "1.2.0",
+        "publishedAt": "2026-12-12",
+        "htmlUrl": "https://github.com/ju78young/CUSTOM-WINDOW/releases/tag/v1.2.0",
+        "notes": [
+          "초보자용 4단계 마법사 — 방식·원본 → 프로그램 고르기 → 윈도우·IP 설정 → 요약·제작",
+          "USB를 고르면 Ventoy·ISO 준비 상태를 스스로 점검, 설정과 프로그램을 1분 만에 담기",
+          "오픈소스 필수 유틸 7종 한 번에 선택, 중복·역할 겹침 자동 안내",
+          "LibreOffice·PDF Arranger·PDFsam·GIMP·Pinta·BleachBit 새로 추가"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "windows",
+            "label": "Windows 버전",
+            "icon": "windows",
+            "url": "https://github.com/ju78young/CUSTOM-WINDOW/releases/download/v1.2.0/WinCustomBuilder-Setup-v1.2.0.exe",
+            "fileName": "WinCustomBuilder-Setup-v1.2.0.exe",
+            "sizeMB": 14.6,
+            "sizeLabel": "약 14.6MB",
+            "note": "Windows 10 / 11 (64비트) · 약 14.6MB · 설치형 · 파이썬 불필요",
+            "extras": [
+              {
+                "label": "무설치(소스) ZIP",
+                "url": "https://github.com/ju78young/CUSTOM-WINDOW/releases/download/v1.2.0/WinCustomBuilder-v1.2.0.zip",
+                "sizeLabel": "약 1.6MB",
+                "fileName": "WinCustomBuilder-v1.2.0.zip"
+              }
+            ]
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v1.1.0",
+          "version": "1.1.0",
+          "publishedAt": "2026-12-04",
+          "htmlUrl": "https://github.com/ju78young/CUSTOM-WINDOW/releases/tag/v1.1.0",
+          "chips": [
+            {
+              "label": "Windows 1.1.0",
+              "url": "https://github.com/ju78young/CUSTOM-WINDOW/releases/download/v1.1.0/WinCustomBuilder-Setup-v1.1.0.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.1",
+          "version": "1.0.1",
+          "publishedAt": "2026-11-29",
+          "htmlUrl": "https://github.com/ju78young/CUSTOM-WINDOW/releases/tag/v1.0.1",
+          "chips": [
+            {
+              "label": "Windows 1.0.1",
+              "url": "https://github.com/ju78young/CUSTOM-WINDOW/releases/download/v1.0.1/WinCustomBuilder-Setup-v1.0.1.exe",
+              "platform": "windows"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "publishedAt": "2026-11-29",
+          "htmlUrl": "https://github.com/ju78young/CUSTOM-WINDOW/releases/tag/v1.0.0",
+          "chips": [
+            {
+              "label": "ZIP 1.0.0",
+              "url": "https://github.com/ju78young/CUSTOM-WINDOW/releases/download/v1.0.0/WinCustomBuilder-v1.0.0.zip",
+              "platform": "other"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card-remain",
+      "repo": "Card-remain",
+      "section": "mobile",
+      "name": "법카 잔여계산기",
+      "tagline": "주간 법인카드 예산 · 영수증 관리",
+      "platforms": [
+        {
+          "id": "android",
+          "label": "Android"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "₩",
+        "tone": "green"
+      },
+      "features": [
+        "남은 잔액을 가장 크게 보여 주고, 카드 승인 문자를 붙여넣으면 날짜·사용처·금액을 자동으로 읽어요.",
+        "결제마다 영수증 사진·PDF를 붙이고, 주별로 저장해 지난 내역을 다시 열 수 있어요.",
+        "금요일 제출용 영수증 ZIP과 사용내역 PDF를 한 번에. 기록은 기기 안에만 저장해요."
+      ],
+      "assetRules": [
+        {
+          "platform": "android",
+          "role": "primary",
+          "pattern": "\\.apk$",
+          "label": "Android APK",
+          "icon": "android",
+          "note": "Android 8.0 이상 · {size} · APK 직접 설치 · 인터넷 권한 없음"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/Card-remain",
+      "issuesUrl": "https://github.com/ju78young/Card-remain/issues",
+      "latest": {
+        "tag": "v1.1.0",
+        "version": "1.1.0",
+        "publishedAt": "2026-12-04",
+        "htmlUrl": "https://github.com/ju78young/Card-remain/releases/tag/v1.1.0",
+        "notes": [
+          "주가 바뀌어도 내역·예산·영수증이 남는 주별 자동 저장과 지난 내역 탭",
+          "결제마다 영수증 사진·PDF 첨부(원본 그대로 보관, 크게 보기)",
+          "금요일 제출용: 영수증만 ZIP, 사용내역 PDF(정산표만 / 영수증 함께)"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "android",
+            "label": "Android APK",
+            "icon": "android",
+            "url": "https://github.com/ju78young/Card-remain/releases/download/v1.1.0/CorpCardCalc-v1.1.0-debug.apk",
+            "fileName": "CorpCardCalc-v1.1.0-debug.apk",
+            "sizeMB": 1.2,
+            "sizeLabel": "약 1.2MB",
+            "note": "Android 8.0 이상 · 약 1.2MB · APK 직접 설치 · 인터넷 권한 없음",
+            "extras": []
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v1.0.1",
+          "version": "1.0.1",
+          "publishedAt": "2026-11-30",
+          "htmlUrl": "https://github.com/ju78young/Card-remain/releases/tag/v1.0.1",
+          "chips": [
+            {
+              "label": "Android 1.0.1",
+              "url": "https://github.com/ju78young/Card-remain/releases/download/v1.0.1/CorpCardCalc-v1.0.1-debug.apk",
+              "platform": "android"
+            }
+          ]
+        },
+        {
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "publishedAt": "2026-11-30",
+          "htmlUrl": "https://github.com/ju78young/Card-remain/releases/tag/v1.0.0",
+          "chips": [
+            {
+              "label": "Android 1.0.0",
+              "url": "https://github.com/ju78young/Card-remain/releases/download/v1.0.0/CorpCardCalc-v1.0.0-debug.apk",
+              "platform": "android"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travel-budget",
+      "repo": "travel-budget",
+      "section": "mobile",
+      "name": "여행비 정산기",
+      "tagline": "여행 경비 카드·현금 정산",
+      "platforms": [
+        {
+          "id": "android",
+          "label": "Android"
+        }
+      ],
+      "badge": "무료",
+      "icon": {
+        "glyph": "✈",
+        "tone": "orange"
+      },
+      "features": [
+        "여행(정산 묶음)마다 총지출·카드·현금 합계를 한눈에 보여 줘요.",
+        "카드 승인 문자 자동 등록, 영수증·사진 첨부, 일정표·문서(PDF) 보관.",
+        "여행 기간 전체 또는 하루만 골라 A4 정산서 PDF로 내보내고, ZIP 하나로 백업·복원해요."
+      ],
+      "assetRules": [
+        {
+          "platform": "android",
+          "role": "primary",
+          "pattern": "\\.apk$",
+          "label": "Android APK",
+          "icon": "android",
+          "note": "Android 8.0 이상 · {size} · APK 직접 설치 · 인터넷 권한 없음"
+        }
+      ],
+      "repoUrl": "https://github.com/ju78young/travel-budget",
+      "issuesUrl": "https://github.com/ju78young/travel-budget/issues",
+      "latest": {
+        "tag": "v1.1.0",
+        "version": "1.1.0",
+        "publishedAt": "2026-12-02",
+        "htmlUrl": "https://github.com/ju78young/travel-budget/releases/tag/v1.1.0",
+        "notes": [
+          "여행 기간 전체 또는 하루만 골라 A4 정산서 PDF로 내보내기",
+          "표: 날짜·시간 / 사용처 / 결제 / 금액 + 날짜별 소계(카드·현금) + 전체 합계",
+          "영수증·사진을 작게 줄여 3열로 넣기(선택), 폰 저장·공유 지원"
+        ],
+        "notesCurated": true,
+        "downloads": [
+          {
+            "platform": "android",
+            "label": "Android APK",
+            "icon": "android",
+            "url": "https://github.com/ju78young/travel-budget/releases/download/v1.1.0/TripExpenseCalc-v1.1.0-debug.apk",
+            "fileName": "TripExpenseCalc-v1.1.0-debug.apk",
+            "sizeMB": 1.0,
+            "sizeLabel": "약 1.0MB",
+            "note": "Android 8.0 이상 · 약 1.0MB · APK 직접 설치 · 인터넷 권한 없음",
+            "extras": []
+          }
+        ]
+      },
+      "previous": [
+        {
+          "tag": "v1.0.0",
+          "version": "1.0.0",
+          "publishedAt": "2026-11-30",
+          "htmlUrl": "https://github.com/ju78young/travel-budget/releases/tag/v1.0.0",
+          "chips": [
+            {
+              "label": "Android 1.0.0",
+              "url": "https://github.com/ju78young/travel-budget/releases/download/v1.0.0/TripExpenseCalc-v1.0.0-debug.apk",
+              "platform": "android"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
