@@ -17,5 +17,6 @@ scripts/update-feeds.py     유튜브·블로그 RSS 수집 스크립트
 ## 자동 갱신
 
 - **프로그램**: 페이지를 열면 GitHub Releases API로 각 저장소 최신 버전·바뀐 점을 실시간 조회합니다.
-- **유튜브·블로그**: GitHub Actions가 6시간마다 채널 RSS와 네이버 블로그 RSS를 읽어
-  `data/videos.json`, `data/blog.json`을 갱신합니다. 새 영상은 제목 키워드로 자동 분류됩니다.
+- **유튜브·블로그**: 페이지를 열면 채널 RSS와 네이버 블로그 RSS를 실시간으로 읽어
+  새 영상·새 글을 자동으로 합칩니다(새 영상은 제목 키워드로 자동 분류).
+  `data/videos.json`, `data/blog.json`은 기본 목록이며 `scripts/update-feeds.py`로 갱신할 수 있습니다.

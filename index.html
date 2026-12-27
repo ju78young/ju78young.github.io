@@ -518,6 +518,40 @@ fetch('data/videos.json').then(function(r){return r.json();}).then(function(d){
 fetch('data/blog.json').then(function(r){return r.json();}).then(function(d){
   if(d.posts&&d.posts.length){POSTS=d.posts;renderPosts();}
 }).catch(function(){});
+/* 실시간 자동 반영: RSS를 rss2json으로 읽어 새 영상·새 글을 합침 (실패하면 JSON 유지) */
+function classify(t){
+  var rules=[['누룽지',['누룽지','말티푸']],['마카오·홍콩',['마카오','홍콩','댄싱 워터','런더너']],
+    ['대만',['대만','타이베이','타이완']],['다낭',['다낭','베트남','호이안']],
+    ['국내',['대구','부산','울산','정관','등산','나들이','서문시장','수성못','7번국도','동해선']]];
+  for(var i=0;i<rules.length;i++)for(var j=0;j<rules[i][1].length;j++)
+    if(t.indexOf(rules[i][1][j])!==-1)return rules[i][0];
+  return '기타';
+}
+fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=UCKfU_boyOgeUMVu_WwEQ81g'))
+  .then(function(r){return r.json();}).then(function(d){
+    if(!d.items)return;
+    var known={};VIDEOS.forEach(function(v){known[v.id]=1;});
+    var fresh=[];
+    d.items.forEach(function(it){
+      var m=/[?&]v=([\w-]{6,})/.exec(it.link||'');if(!m)return;
+      if(!known[m[1]])fresh.push({id:m[1],title:it.title,cat:classify(it.title)});
+    });
+    if(fresh.length){VIDEOS=fresh.concat(VIDEOS);renderVideos();}
+  }).catch(function(){});
+fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://rss.blog.naver.com/ju78young.xml'))
+  .then(function(r){return r.json();}).then(function(d){
+    if(!d.items||!d.items.length)return;
+    var known={};POSTS.forEach(function(p){known[p.url]=p;});
+    POSTS=d.items.slice(0,10).map(function(it){
+      var url=(it.link||'').replace(/\?.*$/,'');
+      if(known[url])return known[url];
+      var t=(it.title||'').replace(/\u00a0/g,' ');
+      if(t.length>70)t=t.slice(0,70)+'…';
+      return {title:t,cat:(it.categories&&it.categories[0]||'').replace(/\u00a0/g,' '),
+              date:(it.pubDate||'').slice(0,10),url:url};
+    });
+    renderPosts();
+  }).catch(function(){});
 /* 자동 갱신: 프로그램 최신 릴리즈 실시간 조회 */
 APPS.forEach(function(a){
   fetch('https://api.github.com/repos/ju78young/'+a.repo+'/releases/latest')
