@@ -232,6 +232,65 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;background:var(--sur
 }
 .footer-links a.coffee{background:#ffdd00;border-color:#ffdd00;color:#3a2e00}
 .footer-copy{margin-top:18px;color:var(--muted);font-size:15px}
+
+/* ===== 2026 트렌드 업그레이드: 메쉬 그라데이션 · 글래스 · 벤토 · 모션 ===== */
+:root{--grad:linear-gradient(120deg,#2563eb,#7c3aed 55%,#db2777);--glass:rgba(255,255,255,.72);--glow:0 18px 44px rgba(79,70,229,.18)}
+html[data-theme="dark"]{--glass:rgba(22,32,58,.66);--glow:0 18px 44px rgba(0,0,0,.5)}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(560px 380px at 12% -6%,rgba(59,130,246,.28),transparent 65%),
+   radial-gradient(520px 360px at 88% 4%,rgba(219,39,119,.20),transparent 65%),
+   radial-gradient(640px 460px at 55% 108%,rgba(20,184,166,.18),transparent 65%),
+   var(--bg)}
+html[data-theme="dark"] body::before{background:
+   radial-gradient(560px 380px at 12% -6%,rgba(59,130,246,.32),transparent 65%),
+   radial-gradient(520px 360px at 88% 4%,rgba(219,39,119,.24),transparent 65%),
+   radial-gradient(640px 460px at 55% 108%,rgba(20,184,166,.20),transparent 65%),
+   var(--bg)}
+.topbar{background:var(--glass);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.brand-mark{background:var(--grad);box-shadow:0 8px 20px rgba(124,58,237,.35)}
+.main-nav button{transition:all .22s ease}
+.main-nav button.is-active{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(124,58,237,.32)}
+.hero{padding:52px 0 10px}
+.hero h1{font-size:clamp(38px,7vw,64px);line-height:1.12}
+.hero h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:20px}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:640px}
+.stat{background:var(--glass);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
+.stat strong{display:block;font-size:26px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:15px;font-weight:600}
+@media(max-width:560px){.hero{padding-top:34px}.hero-stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat span{font-size:13.5px}}
+.dl-btn{background:var(--grad);box-shadow:0 10px 24px rgba(124,58,237,.30);transition:transform .2s ease,box-shadow .2s ease}
+.dl-btn:hover{background:var(--grad);transform:translateY(-2px);box-shadow:0 14px 30px rgba(124,58,237,.38)}
+.btn-ghost{background:var(--glass);backdrop-filter:blur(10px);transition:transform .2s ease,border-color .2s ease}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue)}
+.section-title{position:relative;padding-left:16px}
+.section-title::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:6px;border-radius:99px;background:var(--grad)}
+.feature-card,.app-card,.post-card,.intro-video{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:22px;transition:transform .25s ease,box-shadow .25s ease}
+.feature-card:hover,.post-card:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.app-card:hover{box-shadow:var(--glow)}
+.app-video-top img,.video-thumb img{transition:transform .45s ease}
+.feature-card:hover .app-video-top img,.video-card:hover .video-thumb img,.app-card:hover .app-video-top img{transform:scale(1.06)}
+.video-card{transition:transform .25s ease}
+.video-card:hover{transform:translateY(-4px)}
+.video-thumb{border-radius:18px;box-shadow:var(--shadow)}
+.video-thumb .play span,.app-video-top .play span{background:rgba(20,16,60,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35)}
+.chip{background:var(--glass);backdrop-filter:blur(10px);transition:all .2s ease}
+.chip.is-active{background:var(--grad);border-color:transparent;box-shadow:0 8px 20px rgba(124,58,237,.30)}
+.search-box input{background:var(--glass);backdrop-filter:blur(10px);border-radius:18px}
+.search-box input:focus{box-shadow:0 0 0 4px rgba(124,58,237,.16)}
+.blog-hero{background:linear-gradient(135deg,#03c75a,#0ea5a4 60%,#2563eb);border-radius:24px;box-shadow:var(--glow)}
+footer{background:var(--glass);backdrop-filter:blur(14px)}
+.page.is-active{animation:pageIn .38s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -247,7 +306,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;background:var(--sur
       <button data-goto="apps">프로그램</button>
       <button data-goto="videos">영상</button>
       <button data-goto="blog">블로그</button>
-      <button data-goto="guestbook">방명록</button>
     </nav>
     <button class="theme-toggle" id="themeToggle" aria-label="다크 모드로 바꾸기" aria-pressed="false">
       <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
@@ -263,6 +321,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;background:var(--sur
     <div class="hero">
       <h1>방송 현장에서 쓰는 프로그램을<br><span class="accent">직접 만들어 무료로</span> 공개해요</h1>
       <p>안녕하세요, 주영입니다. 방송 재생·자막 송출·쇼츠 편집·SDI 감시까지, 현장에서 필요해서 만든 프로그램 8종과 여행 영상, 블로그 글을 한곳에 모았어요.</p>
+      <div class="hero-stats" aria-label="한눈에 보기">
+        <div class="stat"><strong>8종</strong><span>무료 프로그램</span></div>
+        <div class="stat"><strong>25개</strong><span>여행·일상 영상</span></div>
+        <div class="stat"><strong>자동</strong><span>버전·영상·글 갱신</span></div>
+      </div>
       <div class="hero-actions">
         <button class="dl-btn" data-goto="apps">프로그램 둘러보기</button>
         <button class="btn-ghost" data-goto="videos">여행 영상 보기</button>
@@ -345,30 +408,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 48px;background:var(--sur
     <div class="post-list" id="postList"></div>
   </section>
 
-  <!-- ===== 방명록 (giscus · GitHub 로그인) ===== -->
-  <section class="page" id="page-guestbook">
-    <div class="section-head">
-      <h2 class="section-title">방명록</h2>
-      <span class="section-sub">GitHub 계정으로 로그인해 글을 남길 수 있어요.</span>
-    </div>
-    <div class="giscus"></div>
-    <script src="https://giscus.app/client.js"
-      data-repo="ju78young/ju78young.github.io"
-      data-repo-id="R_kgDOWjOayQ"
-      data-category="Announcements"
-      data-category-id=""
-      data-mapping="specific"
-      data-term="방명록"
-      data-strict="1"
-      data-reactions-enabled="1"
-      data-emit-metadata="0"
-      data-input-position="top"
-      data-theme="preferred_color_scheme"
-      data-lang="ko"
-      data-loading="lazy"
-      crossorigin="anonymous" async>
-    </script>
-  </section>
 </main>
 
 <footer>
@@ -600,6 +639,15 @@ APPS.forEach(function(a){
       }
     }).catch(function(){});
 });
+})();
+
+/* 스크롤 등장 애니메이션 */
+(function(){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+  function watch(){document.querySelectorAll('.feature-card,.app-card,.video-card,.post-card,.intro-video,.stat').forEach(function(el){if(!el.classList.contains('reveal')){el.classList.add('reveal');io.observe(el);}});}
+  watch();
+  new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
 })();
 
 </script>
