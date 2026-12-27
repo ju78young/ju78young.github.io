@@ -836,6 +836,9 @@
       "section": "desktop",
       "name": "Auto-News",
       "tagline": "보도정보 · 큐시트 · 프롬프터 통합 작성 도구",
+      "videoUrl": "https://youtu.be/Ft8c6ocNUJg",
+      "videoId": "Ft8c6ocNUJg",
+      "videoTitle": "보도정보시스템 자체제작",
       "platforms": [
         {
           "id": "windows",

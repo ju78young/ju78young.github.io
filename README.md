@@ -67,6 +67,9 @@ done
 - `assetRules` — 릴리즈 에셋 이름을 보고 다운로드 버튼으로 분류하는 규칙
   (`role`: `primary` = 큰 버튼, `extra` = 포터블 등 작은 링크, `ignore` = 체크섬·매니페스트)
 - `latest.notes` — 현재 버전의 "바뀐 점" 문구(스냅샷 버전과 같은 릴리즈일 때 그대로 사용)
+- `videoUrl` · `videoId` · `videoTitle` — (선택) 앱 소개 유튜브 영상. `videoUrl`에 `https://youtu.be/<영상ID>`를 넣으면
+  카드에 **소개 영상 보기 ▶** 버튼이 생기고, 누르면 카드 안에서 `youtube-nocookie.com` 16:9 플레이어로 펼쳐집니다.
+  `videoId`는 `videoUrl`에서 자동으로 읽으니 없어도 되고, `videoTitle`은 플레이어 제목으로 쓰입니다.
 
 ## GitHub Pages로 배포하기 (아직 하지 않음)
 

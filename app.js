@@ -417,8 +417,67 @@
       '</details>';
   }
 
+  /* ---------- app intro video (data/apps.json 의 videoUrl / videoId) ---------- */
+
+  var YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+  function youtubeId(app) {
+    var id = app && typeof app.videoId === 'string' ? app.videoId.trim() : '';
+    if (YT_ID_RE.test(id)) return id;
+    var u = app && typeof app.videoUrl === 'string' ? app.videoUrl.trim() : '';
+    var m = u.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
+  function appVideoHtml(app) {
+    var id = youtubeId(app);
+    if (!id) return '';
+    var boxId = 'video-box-' + app.id;
+    var title = (typeof app.videoTitle === 'string' && app.videoTitle.trim()) || (app.name + ' 소개 영상');
+    return '<div class="app-video" data-video-id="' + esc(id) + '">' +
+      '<div class="app-video-bar">' +
+        '<button type="button" class="video-toggle" aria-expanded="false" aria-controls="' + esc(boxId) + '" data-video-title="' + esc(title) + '">' +
+          '<span class="video-toggle-play" aria-hidden="true">▶</span>' +
+          '<span class="video-toggle-label">소개 영상 보기</span>' +
+        '</button>' +
+        '<a class="video-ext" href="https://youtu.be/' + esc(id) + '" target="_blank" rel="noopener noreferrer">YouTube에서 열기 ↗</a>' +
+      '</div>' +
+      '<div class="video-box" id="' + esc(boxId) + '" hidden></div>' +
+    '</div>';
+  }
+
+  function setupAppVideos() {
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      var btn = target.closest('.video-toggle');
+      if (!btn) return;
+      var wrap = btn.closest('.app-video');
+      var box = document.getElementById(btn.getAttribute('aria-controls') || '');
+      var id = wrap ? wrap.getAttribute('data-video-id') : '';
+      if (!wrap || !box || !YT_ID_RE.test(id || '')) return;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      if (open) {
+        btn.setAttribute('aria-expanded', 'false');
+        box.hidden = true;
+        box.innerHTML = '';
+        wrap.classList.remove('is-open');
+      } else {
+        var title = btn.getAttribute('data-video-title') || '소개 영상';
+        box.innerHTML = '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id +
+          '?autoplay=1&amp;rel=0" title="' + esc(title) + '" loading="lazy" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+          'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+        box.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        wrap.classList.add('is-open');
+      }
+    });
+  }
+
   function cardHtml(app) {
     var latest = app.latest;
+    var videoHtml = appVideoHtml(app);
     var platformBadges = (app.platforms || []).map(function (p) {
       return '<span class="badge badge-platform">' + esc(p.label) + '</span>';
     }).join('');
@@ -441,6 +500,7 @@
       '<div class="card-body">' +
         '<div class="col-main">' +
           '<ul class="features">' + features + '</ul>' +
+          videoHtml +
           '<div class="version-box">' +
             '<p class="version-line">' +
               '<span class="version-label">최신 버전</span>' +
@@ -694,6 +754,7 @@
   function init() {
     initTheme();
     setupJumpChips();
+    setupAppVideos();
     var refreshBtn = document.getElementById('syncRefresh');
     if (refreshBtn) {
       refreshBtn.addEventListener('click', function () { refreshFromGitHub(true); });
