@@ -567,7 +567,7 @@ var MINI_APPS=[
 ];
 /* 미니앱 소개 영상 자리: 유튜브에 올리면 youtubeId에 11자리 ID를, mp4 파일이면 mp4에 주소를 넣으면
    이 카드가 재생 버튼으로 바뀝니다. 둘 다 비어 있으면 '영상 준비 중' 포스터가 보여요. */
-var MINIAPP_SHOWCASE={youtubeId:'',mp4:'',poster:'',title:'미니앱 1분 소개 영상',sub:'6종 미니앱을 1분으로 한눈에'};
+var MINIAPP_SHOWCASE={youtubeId:'',mp4:'',tiktokUrl:'https://www.tiktok.com/@jang.juyoung/video/7724343325251144978',poster:'assets/miniapp-showcase-cover.jpg',title:'미니앱 1분 소개 영상 (틱톡)',sub:'6종 미니앱을 52초로 한눈에'};
 function renderMiniVideo(){
   var frame=document.getElementById('miniVideoFrame');if(!frame)return;
   var s=MINIAPP_SHOWCASE;
@@ -590,6 +590,12 @@ function renderMiniVideo(){
     frame.querySelector('button').addEventListener('click',function(){
       frame.innerHTML='<video controls autoplay playsinline'+(s.poster?' poster="'+esc(s.poster)+'"':'')+' src="'+esc(s.mp4)+'"></video>';
     });
+  } else if(s.tiktokUrl){
+    frame.innerHTML='<a class="mini-video-poster is-ready" href="'+esc(s.tiktokUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(s.title)+' 틱톡에서 보기">'+
+      (s.poster?'<img class="mini-video-poster-img" src="'+esc(s.poster)+'" alt="" style="object-fit:cover;object-position:center 28%">':'')+
+      '<span class="mini-video-poster-dim"></span>'+play+
+      '<strong class="mini-video-title">'+esc(s.title)+'</strong>'+
+      '<span class="mini-video-sub">'+esc(s.sub)+' · 틱톡에서 바로 보기 ↗</span></a>';
   } else {
     frame.innerHTML='<div class="mini-video-poster is-soon">'+play+
       '<strong class="mini-video-title">'+esc(s.title)+'</strong>'+
