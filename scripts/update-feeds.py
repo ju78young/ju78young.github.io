@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """유튜브 채널 RSS + 네이버 블로그 RSS를 읽어 data/videos.json, data/blog.json 갱신."""
-import json, os, re, sys, urllib.request
+import json, os, re, sys, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 YT_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=UCKfU_boyOgeUMVu_WwEQ81g"
 BLOG_FEED = "https://rss.blog.naver.com/ju78young.xml"
+OEMBED_URL = "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json"
 
 CAT_RULES = [
     ("누룽지", ["누룽지", "말티푸"]),
@@ -39,6 +40,18 @@ def save(path, data):
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
+def video_available(vid):
+    """유튜브에서 삭제·비공개된 영상인지 oEmbed로 확인한다.
+    삭제(404)·비공개(401/403)는 False, 네트워크 오류처럼 확인이 안 될 때는 True(유지)."""
+    try:
+        req = urllib.request.Request(OEMBED_URL.format(vid=vid), headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        return e.code not in (401, 403, 404)
+    except Exception:
+        return True
+
 def update_videos():
     data = load("data/videos.json", {"videos": []})
     known = {v["id"]: v for v in data["videos"]}
@@ -54,8 +67,16 @@ def update_videos():
             fresh.append(known.pop(vid))
         else:
             fresh.append({"id": vid, "title": title, "cat": classify(title)})
-    # RSS는 최근 15개만 주므로, 기존 영상은 뒤에 유지
-    videos = fresh + list(known.values())
+    # RSS는 최근 15개만 주므로, 기존 영상은 뒤에 유지하되 유튜브에서 사라진 영상은 뺀다
+    kept, dropped = [], []
+    for vid, v in known.items():
+        if video_available(vid):
+            kept.append(v)
+        else:
+            dropped.append(vid)
+    if dropped:
+        print("videos dropped (deleted/unavailable): " + ", ".join(dropped))
+    videos = fresh + kept
     save("data/videos.json", {"videos": videos})
     print(f"videos: {len(videos)}")
 

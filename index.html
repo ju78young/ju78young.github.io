@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주영의 홈페이지 · Juyoung</title>
-<meta name="description" content="직접 만든 방송·업무·일상 무료 프로그램과 여행 영상, 블로그를 한곳에 모았어요.">
+<meta name="description" content="직접 만든 방송·업무·일상 무료 프로그램과 피클 미니앱, 여행 영상, 블로그를 한곳에 모았어요.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -256,11 +256,11 @@ html[data-theme="dark"] body::before{background:
 .hero h1{font-size:clamp(38px,7vw,64px);line-height:1.12}
 .hero h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:20px}
-.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;max-width:640px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px;max-width:840px}
 .stat{background:var(--glass);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow)}
 .stat strong{display:block;font-size:26px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted);font-size:15px;font-weight:600}
-@media(max-width:560px){.hero{padding-top:34px}.hero-stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat span{font-size:13.5px}}
+@media(max-width:560px){.hero{padding-top:34px}.hero-stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.stat span{font-size:13.5px}}
 .dl-btn{background:var(--grad);box-shadow:0 10px 24px rgba(124,58,237,.30);transition:transform .2s ease,box-shadow .2s ease}
 .dl-btn:hover{background:var(--grad);transform:translateY(-2px);box-shadow:0 14px 30px rgba(124,58,237,.38)}
 .btn-ghost{background:var(--glass);backdrop-filter:blur(10px);transition:transform .2s ease,border-color .2s ease}
@@ -291,6 +291,51 @@ footer{background:var(--glass);backdrop-filter:blur(14px)}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* ---------- 피클 미니앱 ---------- */
+#miniapps{scroll-margin-top:76px}
+.mini-video{margin-bottom:18px;padding:16px}
+.mini-video .video-frame{background:linear-gradient(135deg,#1e3a8a,#6d28d9 55%,#be185d)}
+.mini-video-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;color:#fff;width:100%;border:0}
+button.mini-video-poster{cursor:pointer}
+.mini-video-poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72}
+.mini-video-poster-dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,20,36,.22),rgba(13,20,36,.6))}
+.mini-video-play{position:relative;width:62px;height:62px;border-radius:999px;display:grid;place-items:center;font-size:24px;padding-left:4px;background:rgba(20,16,60,.5);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.45);flex:none}
+.mini-video-title{position:relative;font-size:21px;font-weight:800;letter-spacing:-.02em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.mini-video-sub{position:relative;font-size:14.5px;opacity:.94;max-width:560px;line-height:1.45;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.mini-video-badge{position:relative;margin-top:2px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.mini-video .video-frame iframe,.mini-video .video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:560px){.mini-video{padding:12px}.mini-video .video-frame{border-radius:16px}.mini-video-poster{gap:5px;padding:12px}.mini-video-play{width:46px;height:46px;font-size:19px}.mini-video-title{font-size:17px}.mini-video-sub{font-size:12.5px}.mini-video-badge{font-size:12px;padding:3px 10px}}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.mini-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.mini-grid{grid-template-columns:1fr;gap:12px}}
+.mini-card{background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:22px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px;transition:transform .25s ease,box-shadow .25s ease}
+.mini-card:hover{transform:translateY(-5px);box-shadow:var(--glow)}
+.mini-top{display:flex;align-items:center;gap:12px}
+.mini-card .app-icon{width:54px;height:54px;border-radius:16px;font-size:24px;letter-spacing:0}
+.mini-name{font-size:18.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.mini-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mini-tag{color:var(--muted);font-size:15px;line-height:1.45}
+.mini-list{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.5}
+.mini-list li{padding-left:16px;position:relative}
+.mini-list li::before{content:"";position:absolute;left:1px;top:8px;width:5px;height:5px;border-radius:99px;background:var(--blue)}
+.mini-find{margin-top:auto;display:flex;flex-direction:column;gap:3px;padding:11px 13px;border-radius:14px;background:color-mix(in srgb,var(--blue-soft) 55%,var(--surface));border:1px solid color-mix(in srgb,var(--blue) 24%,var(--line));font-size:14px;line-height:1.45}
+.mini-find .lab{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.01em}
+.mini-find strong{font-size:14.5px;font-weight:800}
+.mini-find em{font-style:normal;font-weight:800}
+.mini-find.is-soon{background:var(--surface2);border-color:var(--line)}
+.mini-find.is-soon .lab{color:var(--muted)}
+.install-card{margin-top:18px;background:var(--glass);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:22px;padding:22px 22px 20px;box-shadow:var(--shadow)}
+.install-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.install-head h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.install-head span{color:var(--muted);font-size:15px;font-weight:600}
+.install-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.install-steps{grid-template-columns:1fr}}
+.install-step{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.step-num{flex:none;width:34px;height:34px;border-radius:999px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:var(--grad);box-shadow:0 6px 14px rgba(124,58,237,.28)}
+.install-step strong{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+.install-step p{margin-top:4px;color:var(--muted);font-size:14.5px;line-height:1.5}
+.install-step em{font-style:normal;font-weight:700;color:var(--text)}
 </style>
 </head>
 <body>
@@ -320,14 +365,16 @@ footer{background:var(--glass);backdrop-filter:blur(14px)}
   <section class="page is-active" id="page-home">
     <div class="hero">
       <h1>방송 현장에서 쓰는 프로그램을<br><span class="accent">직접 만들어 무료로</span> 공개해요</h1>
-      <p>안녕하세요, 주영입니다. 방송 재생·자막 송출·쇼츠 편집·SDI 감시까지, 현장에서 필요해서 만든 프로그램 8종과 여행 영상, 블로그 글을 한곳에 모았어요.</p>
+      <p>안녕하세요, 주영입니다. 방송 재생·자막 송출·쇼츠 편집·SDI 감시까지, 현장에서 필요해서 만든 프로그램 8종, 피클(Pickle) 앱에서 쓰는 미니앱 6종, 여행 영상과 블로그 글을 한곳에 모았어요.</p>
       <div class="hero-stats" aria-label="한눈에 보기">
         <div class="stat"><strong>8종</strong><span>무료 프로그램</span></div>
-        <div class="stat"><strong>25개</strong><span>여행·일상 영상</span></div>
+        <div class="stat"><strong>6종</strong><span>피클 미니앱</span></div>
+        <div class="stat"><strong class="js-video-stat">24개</strong><span>여행·일상 영상</span></div>
         <div class="stat"><strong>자동</strong><span>버전·영상·글 갱신</span></div>
       </div>
       <div class="hero-actions">
         <button class="dl-btn" data-goto="apps">프로그램 둘러보기</button>
+        <button class="btn-ghost" data-scroll="miniapps">미니앱 보기</button>
         <button class="btn-ghost" data-goto="videos">여행 영상 보기</button>
         <a class="btn-ghost" href="mailto:ju78young@naver.com">✉ ju78young@naver.com</a>
       </div>
@@ -352,6 +399,27 @@ footer{background:var(--glass);backdrop-filter:blur(14px)}
           <iframe src="https://www.youtube-nocookie.com/embed/bAOWi1orZb4" title="AI활용 자체제작 프로그램 — 프로그램 4종 소개" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <p>직접 만든 프로그램 4종을 짧은 영상으로 소개해요.</p>
+      </div>
+    </div>
+
+    <!-- ===== 미니앱 ===== -->
+    <div class="section" id="miniapps">
+      <div class="section-head">
+        <h2 class="section-title">미니앱</h2>
+        <span class="section-sub">피클(Pickle) 앱에서 무료로 바로 쓰는 미니앱 6종</span>
+      </div>
+      <div class="intro-video mini-video" id="miniVideoCard">
+        <div class="video-frame" id="miniVideoFrame"></div>
+        <p id="miniVideoNote">6종 미니앱을 1분으로 정리한 소개 영상이 올라오면 여기에서 바로 재생돼요.</p>
+      </div>
+      <div class="mini-grid" id="miniGrid"></div>
+      <div class="install-card" id="miniInstall">
+        <div class="install-head"><h3>미니앱 설치 방법</h3><span>3단계면 끝 · 무료</span></div>
+        <ol class="install-steps">
+          <li class="install-step"><span class="step-num" aria-hidden="true">1</span><div><strong>피클(Pickle) 앱 실행</strong><p>아직 없다면 스마트폰 앱 스토어에서 <em>Pickle</em>을 설치해 열어요.</p></div></li>
+          <li class="install-step"><span class="step-num" aria-hidden="true">2</span><div><strong>미니앱 스토어에서 이름 검색</strong><p>왼쪽 위 <em>☰ 메뉴</em> → 미니앱 옆 <em>스토어</em>에서 위 카드의 미니앱 이름을 그대로 검색해요. 공유 링크가 있으면 열기만 해도 돼요.</p></div></li>
+          <li class="install-step"><span class="step-num" aria-hidden="true">3</span><div><strong>내 탭에 추가해 매일 무료로 사용</strong><p>미니앱을 연 뒤 <em>탭에 추가</em>를 누르면 내 탭에 남아 언제든 다시 열 수 있어요.</p></div></li>
+        </ol>
       </div>
     </div>
 
@@ -387,7 +455,7 @@ footer{background:var(--glass);backdrop-filter:blur(14px)}
   <section class="page" id="page-videos">
     <div class="section-head">
       <h2 class="section-title">영상</h2>
-      <span class="section-sub">여행 기록과 누룽지, 일상 영상 25개</span>
+      <span class="section-sub">여행 기록과 누룽지, 일상 영상 <span class="js-video-count">24</span>개</span>
     </div>
     <div class="chips" id="videoChips"></div>
     <div class="video-grid" id="videoGrid"></div>
@@ -463,6 +531,89 @@ var APPS=[
 var VIDEOS=[];
 var POSTS=[];
 var VIDEO_CATS=['전체','마카오·홍콩','대만','다낭','국내','누룽지','기타'];
+/* 피클 미니앱 — 공개 미니앱 스토어에 올라간 이름·소개를 홈페이지에 소개합니다.
+   onStore:true 이면 스토어에서 그 이름을 그대로 검색, false 이면 스토어 공개 준비 중.
+   (스토어 링크는 미니앱마다 달라서 홈페이지에는 검색할 이름만 적습니다.) */
+var MINI_APPS=[
+ {name:'깃허브 주간 인기 Top 20',icon:'🐙',tone:'violet',cat:'개발자 도구',onStore:true,storeName:'깃허브 주간 인기 Top 20',
+  tag:'매주 월요일 갱신 — 주간 급상승 GitHub 저장소 Top 20',
+  features:['이번 주 전 세계에서 가장 많이 오른 GitHub 저장소 20개를 미리보기 이미지와 함께 보여 줘요.',
+    '순위 변동(NEW·▲N·N주 연속), 난이도(입문자 가능·중급·개발자용), 활용 1줄 요약을 붙여 줘요.',
+    '언어 선택과 정렬(순위순·급상승·누적★), 한 번에 GitHub로 열기를 지원해요.']},
+ {name:'현대·기아 전기차 일일 차계부',icon:'⚡',tone:'teal',cat:'유틸리티',onStore:true,storeName:'현대·기아 전기차 일일 차계부',
+  tag:'EV3·EV5·EV6·EV9·아이오닉 주행거리·배터리%·전비·충전비를 매일 기록하는 차계부',
+  features:['주행·충전 기록을 날짜별로 남기면 월별 주행거리·주행시간·전력 소비·회생제동·전비를 자동으로 정리해요.',
+    '배터리%·주행 가능 거리·누적 거리와 충전·결제 내역(환경부 카드·파워큐브 등)을 한 화면에 모아요.',
+    '차량 배터리 용량을 골라 실측이 없는 날의 전력·예상 충전비도 계산해요.']},
+ {name:'법카 잔여계산기',icon:'💳',tone:'green',cat:'금융',onStore:true,storeName:'법카 잔여계산기',
+  tag:'주간·월간 한도 설정, 카드 문자 파싱, 영수증 촬영·스캔 보정, A4 카톡 공유',
+  features:['카드 승인 문자를 붙여넣으면 날짜·사용처·금액을 자동으로 읽어 내역에 추가해요.',
+    '주간(월~금)·월간(1일~말일), 총 한도·하루 한도를 자유롭게 정해 남은 한도를 크게 보여 줘요.',
+    '영수증 촬영·스캔 보정, 표만/영수증만/표+영수증 A4 정산표 공유, CSV 저장을 지원해요.']},
+ {name:'창고형 할인·핫템 (코스트코·트레이더스)',icon:'🛒',tone:'orange',cat:'쇼핑',onStore:true,storeName:'창고형 할인·핫템 (코스트코·트레이더스)',
+  tag:'코스트코·트레이더스 주간 할인 전단과 핫템을 비교·정렬하는 창고형 장보기 보드',
+  features:['코스트코와 트레이더스의 주간 할인 상품과 핫템을 한 화면에서 나란히 비교해요.',
+    '할인율·할인액·낮은 가격순 정렬과 장바구니 체크로 살 물건을 골라요.']},
+ {name:'월간 자산 현황',icon:'💰',tone:'amber',cat:'금융',onStore:false,storeName:'월간 자산 현황',
+  tag:'매달 정리하는 자산 표 — 전월 대비 증감을 6칸 표로 한눈에',
+  features:['은행명·전월·당월·증감·금리·비고 6칸 표로 일반 자산과 퇴직연금을 함께 정리해요.',
+    '다음 달로 이월하면 당월 금액이 전월로 넘어가고 0원 항목은 자동으로 정리돼요.',
+    '표 이미지를 2배 고해상도 PNG로 저장·공유하고 CSV로 내보내요.']},
+ {name:'피클·뮤즈 3인방 협업방',icon:'🤝',tone:'blue',cat:'생산성',onStore:true,storeName:'피클·뮤즈 3인방 협업방',
+  tag:'나·피클·뮤즈 3인방의 GitHub 이슈 협업 보드',
+  features:['GitHub 이슈를 열림·완료 상태와 댓글 수와 함께 한눈에 보여 줘요.',
+    '이슈에 답글을 달고 새 작업을 요청하면 채팅으로 바로 반영돼요.',
+    '실시간 검색으로 지난 이슈와 대화를 빠르게 찾아요.']}
+];
+/* 미니앱 소개 영상 자리: 유튜브에 올리면 youtubeId에 11자리 ID를, mp4 파일이면 mp4에 주소를 넣으면
+   이 카드가 재생 버튼으로 바뀝니다. 둘 다 비어 있으면 '영상 준비 중' 포스터가 보여요. */
+var MINIAPP_SHOWCASE={youtubeId:'',mp4:'',poster:'',title:'미니앱 1분 소개 영상',sub:'6종 미니앱을 1분으로 한눈에'};
+function renderMiniVideo(){
+  var frame=document.getElementById('miniVideoFrame');if(!frame)return;
+  var s=MINIAPP_SHOWCASE;
+  var play='<span class="mini-video-play" aria-hidden="true">▶</span>';
+  if(s.youtubeId){
+    frame.innerHTML='<button type="button" class="mini-video-poster is-ready" aria-label="'+esc(s.title)+' 재생">'+
+      '<img class="mini-video-poster-img" src="https://i.ytimg.com/vi/'+esc(s.youtubeId)+'/hqdefault.jpg" alt="">'+
+      '<span class="mini-video-poster-dim"></span>'+play+
+      '<strong class="mini-video-title">'+esc(s.title)+'</strong>'+
+      '<span class="mini-video-sub">'+esc(s.sub)+' · 눌러서 재생</span></button>';
+    frame.querySelector('button').addEventListener('click',function(){
+      frame.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+esc(s.youtubeId)+'?autoplay=1&amp;rel=0" title="'+esc(s.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    });
+  } else if(s.mp4){
+    frame.innerHTML='<button type="button" class="mini-video-poster is-ready" aria-label="'+esc(s.title)+' 재생">'+
+      (s.poster?'<img class="mini-video-poster-img" src="'+esc(s.poster)+'" alt="">':'')+
+      '<span class="mini-video-poster-dim"></span>'+play+
+      '<strong class="mini-video-title">'+esc(s.title)+'</strong>'+
+      '<span class="mini-video-sub">'+esc(s.sub)+' · 눌러서 재생</span></button>';
+    frame.querySelector('button').addEventListener('click',function(){
+      frame.innerHTML='<video controls autoplay playsinline'+(s.poster?' poster="'+esc(s.poster)+'"':'')+' src="'+esc(s.mp4)+'"></video>';
+    });
+  } else {
+    frame.innerHTML='<div class="mini-video-poster is-soon">'+play+
+      '<strong class="mini-video-title">'+esc(s.title)+'</strong>'+
+      '<span class="mini-video-sub">'+esc(s.sub)+' — 1분 영상이 올라오면 여기에서 바로 재생돼요</span>'+
+      '<span class="mini-video-badge">영상 준비 중</span></div>';
+  }
+}
+function renderMiniApps(){
+  var grid=document.getElementById('miniGrid');if(!grid)return;
+  grid.innerHTML=MINI_APPS.map(function(m){
+    return '<article class="mini-card">'+
+      '<div class="mini-top"><div class="app-icon tone-'+m.tone+'" aria-hidden="true">'+esc(m.icon)+'</div>'+
+      '<div><div class="mini-name">'+esc(m.name)+'</div>'+
+      '<div class="mini-meta"><span class="badge badge-free">무료</span><span class="badge">'+esc(m.cat)+'</span><span class="badge">피클 미니앱</span></div></div></div>'+
+      '<p class="mini-tag">'+esc(m.tag)+'</p>'+
+      '<ul class="mini-list">'+m.features.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>'+
+      '<div class="mini-find'+(m.onStore?'':' is-soon')+'">'+
+        '<span class="lab">'+(m.onStore?'찾는 법 · 미니앱 스토어':'미니앱 스토어')+'</span>'+
+        (m.onStore
+          ? '<span>피클 앱 <em>메뉴 → 스토어</em>에서 <strong>「'+esc(m.storeName)+'」</strong> 검색</span>'
+          : '<span>공개 <strong>준비 중</strong> — 스토어에 올라오면 여기서 이름으로 찾을 수 있어요</span>')+
+      '</div></article>';
+  }).join('');
+}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function thumb(id){return 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';}
 function dlUrl(app){return 'https://github.com/ju78young/'+app.repo+'/releases/latest';}
@@ -491,6 +642,8 @@ function videoCard(v){
 }
 var curCat='전체';
 function renderVideos(){
+  document.querySelectorAll('.js-video-count').forEach(function(el){el.textContent=VIDEOS.length;});
+  document.querySelectorAll('.js-video-stat').forEach(function(el){el.textContent=VIDEOS.length+'개';});
   var chips=document.getElementById('videoChips');
   chips.innerHTML=VIDEO_CATS.map(function(c){
     var n=c==='전체'?VIDEOS.length:VIDEOS.filter(function(v){return v.cat===c;}).length;
@@ -568,6 +721,10 @@ function gotoPage(name){
 document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-goto]');if(btn)gotoPage(btn.getAttribute('data-goto'));
 });
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('[data-scroll]');if(!btn)return;
+  var el=document.getElementById(btn.getAttribute('data-scroll'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+});
 var toggle=document.getElementById('themeToggle');
 if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){
   document.documentElement.setAttribute('data-theme','dark');toggle.setAttribute('aria-pressed','true');
@@ -577,7 +734,7 @@ toggle.addEventListener('click',function(){
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
   toggle.setAttribute('aria-pressed',dark?'true':'false');
 });
-renderFeatured();renderApps();
+renderFeatured();renderApps();renderMiniApps();renderMiniVideo();
 /* 자동 갱신: 영상·블로그 JSON (GitHub Actions가 6시간마다 갱신) */
 fetch('data/videos.json').then(function(r){return r.json();}).then(function(d){
   if(d.videos&&d.videos.length){VIDEOS=d.videos;renderVideos();}
@@ -645,7 +802,7 @@ APPS.forEach(function(a){
 (function(){
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
-  function watch(){document.querySelectorAll('.feature-card,.app-card,.video-card,.post-card,.intro-video,.stat').forEach(function(el){if(!el.classList.contains('reveal')){el.classList.add('reveal');io.observe(el);}});}
+  function watch(){document.querySelectorAll('.feature-card,.app-card,.video-card,.post-card,.intro-video,.stat,.mini-card,.install-card').forEach(function(el){if(!el.classList.contains('reveal')){el.classList.add('reveal');io.observe(el);}});}
   watch();
   new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
 })();
