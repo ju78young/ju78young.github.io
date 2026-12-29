@@ -120,9 +120,26 @@ html[data-theme="dark"] .badge-free{background:#14402a;color:#7fe0ab}
 .feature-name{font-size:23px;font-weight:800;letter-spacing:-.02em}
 .feature-tag{color:var(--muted);font-size:16px}
 .feature-desc{color:var(--muted);font-size:16.5px}
-.feature-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:4px}
+.feature-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:4px;flex-wrap:wrap}
 .feature-foot .ver{color:var(--muted);font-size:15px;font-weight:600}
 .feature-foot .dl-btn{margin-left:auto}
+.feature-foot .guide-btn{margin-left:auto}
+.feature-foot .guide-btn + .dl-btn{margin-left:0}
+@media(max-width:560px){.feature-foot .guide-btn{order:3;flex:1 1 100%;margin-left:0;justify-content:center}}
+.guide-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 14px;border-radius:12px;
+  border:1.5px solid color-mix(in srgb,var(--blue) 36%,var(--line));
+  background:color-mix(in srgb,var(--blue-soft) 55%,var(--surface));color:var(--blue);
+  font-weight:800;font-size:15px;line-height:1.35;transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.guide-btn:hover{transform:translateY(-2px);border-color:var(--blue);background:var(--blue-soft)}
+.row-guide{
+  display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:5px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--blue-soft) 55%,var(--surface));border:1px solid color-mix(in srgb,var(--blue) 30%,var(--line));
+  color:var(--blue);font-size:14px;font-weight:800;line-height:1.35;
+}
+.row-guide:hover{border-color:var(--blue);background:var(--blue-soft)}
+.detail-links a.guide-link{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 36%,var(--line));background:color-mix(in srgb,var(--blue-soft) 55%,var(--surface))}
 .intro-video{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px;box-shadow:var(--shadow);
@@ -500,10 +517,11 @@ var APPS=[
   tag:'방송 VTR 재생 · PGM/PVW 스위처',glyph:'▶',tone:'blue',platforms:['Windows','Mac'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
   features:['VTR 재생목록을 짜고 Enter → Space로 PGM·PVW를 넘기는 방송 재생 프로그램이에요.','DeckLink 출력과 로컬 미리보기를 모두 지원하고, TAKE 전환 때 검은 화면 없이 바로 넘어가요.','클립 목록·큐시트 연동, 스탠바이 ON/OFF 분리, 앱 안 자동 업데이트까지 들어 있어요.'],
   notes:['PGM 미리보기: TAKE 전환 때 검은 화면 없이 바로 넘어가요 — 미리 받아 둔 버퍼로 교체','PVW 미리보기: TAKE 직후 다음 항목의 스틸 화면을 준비되는 동안 그대로 유지','미리 받기·스왑 정리를 다듬고 버전 표기 통일']},
- {id:'livecg-studio',name:'LiveCG Studio',repo:'PhotoShop',section:'desktop',ver:'1.6.21',
+ {id:'livecg-studio',name:'LiveCG Studio',repo:'PhotoShop',section:'desktop',ver:'1.8.0',
   tag:'뉴스·예능 자막 · 로고 CG 송출',glyph:'CG',tone:'violet',platforms:['Windows'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
+  guide:'guides/livecg-casparcg.html',guideLabel:'📘 CasparCG 설치 가이드',
   features:['AI 자동 누끼·여권사진·뉴스 자막 템플릿까지, 방송 현장용 이미지 도구를 한 프로그램에 모았어요.','DeckLink Fill/Key로 자막·로고·시계·날씨를 송출하고, PVW/PGM 미리보기로 편집해요.','로고 세트와 플레이리스트, 크로스페이드 전환, 내 PC 안에서 도는 로컬 AI까지 지원해요.'],
-  notes:['스크롤 자막을 재생할 때 송출 꺼짐 상태에서 PGM 미리보기가 멈춰 있던 문제를 고쳤어요','목록 썸네일·PNG 내보내기 같은 정지 미리보기에 스크롤 문구가 빈 띠로 나오던 문제도 고쳤어요','대기 프레임은 라벨 띠만 보이고, 2회 반복이 끝나면 자동 아웃되어 PGM이 비워져요']},
+  notes:['CasparCG를 따로 실행하지 않아도 LiveCG Studio가 알아서 백그라운드로 띄워 송출해요','⚙ 설정 → 송출 엔진에서 자체 DeckLink 엔진(기본)과 CasparCG 백그라운드 연동을 골라요','casparcg.exe 자동 탐색·자동 실행, 창 닫아도 송출 유지(24/7), 새벽 자동 재기동(선택)까지 맡겨요','레이어 표준 매핑(10 자막·20 스크롤·30 로고·40 시계/날씨)과 정각 시계 동기화를 지원해요']},
  {id:'shortmaker',name:'쇼츠메이커',repo:'Shortmaker',section:'desktop',ver:'2.3.1',
   tag:'9:16 쇼츠 · 16:9 가로 영상 자동 편집',glyph:'9:16',tone:'rose',platforms:['Windows','Mac'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
   features:['16:9 영상을 9:16 쇼츠로 바꾸고 로고·AI 말자막·구간 자르기를 자동으로 해 줘요.','얼굴·화면·발화를 보고 구간을 찾아 주고, 가로 영상 편집과 썸네일 제작도 한 프로그램에서 해요.','녹화 중 실시간 분석(폴더 감시 Auto), 유튜브 업로드, GPU 자동 감지·앱 안 자동 업데이트.'],
@@ -637,6 +655,7 @@ function renderFeatured(){
       '<div><div class="feature-name">'+esc(a.name)+'</div><div class="feature-tag">'+esc(a.tag)+'</div></div></div>'+
       '<p class="feature-desc">'+esc(a.features[0])+'</p>'+
       '<div class="feature-foot"><span class="ver" data-ver="'+a.id+'">v'+a.ver+' · '+a.platforms.join(' · ')+'</span>'+
+      (a.guide?'<a class="guide-btn" href="'+esc(a.guide)+'">'+esc(a.guideLabel||'📘 설치 가이드')+'</a>':'')+
       '<a class="dl-btn" href="'+dlUrl(a)+'" target="_blank" rel="noopener">↓ 다운로드</a></div></article>';
   }).join('');
 }
@@ -671,7 +690,8 @@ function renderApps(){
       '<div class="app-row" role="button" tabindex="0" aria-expanded="false" aria-label="'+esc(a.name)+' 자세히 보기">'+
         '<div class="app-icon tone-'+a.tone+'" aria-hidden="true">'+esc(a.glyph)+'</div>'+
         '<div class="app-row-text"><div class="app-name">'+esc(a.name)+' '+badges+'</div>'+
-        '<div class="app-tag">'+esc(a.tag)+'</div></div>'+
+        '<div class="app-tag">'+esc(a.tag)+'</div>'+
+        (a.guide?'<a class="row-guide" href="'+esc(a.guide)+'">'+esc(a.guideLabel||'📘 설치 가이드')+' →</a>':'')+'</div>'+
         '<div class="app-ver" data-ver="'+a.id+'">v'+a.ver+'</div>'+
         '<a class="dl-btn" href="'+dlUrl(a)+'" target="_blank" rel="noopener">↓ 다운로드</a>'+
         '<span class="chev" aria-hidden="true">▾</span></div>'+
@@ -679,6 +699,7 @@ function renderApps(){
         '<p class="detail-label">주요 기능</p><ul class="detail-list">'+a.features.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>'+
         '<p class="detail-label" data-notes-label="'+a.id+'">v'+a.ver+' 바뀐 점</p><ul class="detail-list" data-notes="'+a.id+'">'+a.notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+
         '<div class="detail-links">'+
+          (a.guide?'<a class="guide-link" href="'+esc(a.guide)+'">'+esc(a.guideLabel||'📘 설치 가이드')+' →</a>':'')+
           '<a href="https://github.com/ju78young/'+a.repo+'/releases" target="_blank" rel="noopener">이전 버전 받기 ↗</a>'+
           '<a href="https://github.com/ju78young/'+a.repo+'" target="_blank" rel="noopener">GitHub 저장소 ↗</a>'+
           '<a href="https://github.com/ju78young/'+a.repo+'/issues" target="_blank" rel="noopener">의견 · 오류 남기기 ↗</a>'+

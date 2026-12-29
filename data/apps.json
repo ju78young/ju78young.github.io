@@ -306,15 +306,18 @@
       ],
       "repoUrl": "https://github.com/ju78young/PhotoShop",
       "issuesUrl": "https://github.com/ju78young/PhotoShop/issues",
+      "guide": "guides/livecg-casparcg.html",
+      "guideLabel": "📘 CasparCG 설치 가이드",
       "latest": {
-        "tag": "v1.6.21",
-        "version": "1.6.21",
-        "publishedAt": "2026-12-24",
-        "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.6.21",
+        "tag": "v1.8.0",
+        "version": "1.8.0",
+        "publishedAt": "2026-12-29",
+        "htmlUrl": "https://github.com/ju78young/PhotoShop/releases/tag/v1.8.0",
         "notes": [
-          "스크롤 자막을 재생할 때 송출 꺼짐 상태에서 PGM 미리보기가 멈춰 있던 문제를 고쳤어요",
-          "목록 썸네일·PNG 내보내기 같은 정지 미리보기에 스크롤 문구가 빈 띠로 나오던 문제도 고쳤어요",
-          "대기 프레임은 라벨 띠만 보이고, 2회 반복이 끝나면 자동 아웃되어 PGM이 비워져요"
+          "CasparCG를 따로 실행하지 않아도 LiveCG Studio가 알아서 백그라운드로 띄워 송출해요",
+          "⚙ 설정 → 송출 엔진에서 자체 DeckLink 엔진(기본)과 CasparCG 백그라운드 연동을 골라요",
+          "casparcg.exe 자동 탐색·자동 실행, 창 닫아도 송출 유지(24/7), 새벽 자동 재기동(선택)까지 맡겨요",
+          "레이어 표준 매핑(10 자막·20 스크롤·30 로고·40 시계/날씨)과 정각 시계 동기화를 지원해요"
         ],
         "notesCurated": true,
         "downloads": [
@@ -322,17 +325,17 @@
             "platform": "windows",
             "label": "Windows 버전",
             "icon": "windows",
-            "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.21/LiveCGStudio-Setup-v1.6.21.exe",
-            "fileName": "LiveCGStudio-Setup-v1.6.21.exe",
-            "sizeMB": 20.6,
-            "sizeLabel": "약 20.6MB",
-            "note": "Windows 10 / 11 (64비트) · 약 20.6MB · 설치형 · 자동 업데이트",
+            "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.8.0/LiveCGStudio-Setup-v1.8.0.exe",
+            "fileName": "LiveCGStudio-Setup-v1.8.0.exe",
+            "sizeMB": 20.8,
+            "sizeLabel": "약 20.8MB",
+            "note": "Windows 10 / 11 (64비트) · 약 20.8MB · 설치형 · 자동 업데이트",
             "extras": [
               {
                 "label": "포터블 ZIP",
-                "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.6.21/LiveCGStudio-Portable-v1.6.21-windows.zip",
-                "sizeLabel": "약 21.2MB",
-                "fileName": "LiveCGStudio-Portable-v1.6.21-windows.zip"
+                "url": "https://github.com/ju78young/PhotoShop/releases/download/v1.8.0/LiveCGStudio-Portable-v1.8.0-windows.zip",
+                "sizeLabel": "약 21.4MB",
+                "fileName": "LiveCGStudio-Portable-v1.8.0-windows.zip"
               }
             ]
           }

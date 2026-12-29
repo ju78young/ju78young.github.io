@@ -7,12 +7,20 @@ GitHub Pages(`ju78young.github.io`) 정적 사이트이며 빌드 도구는 필�
 
 ```
 index.html                  홈/프로그램/영상/블로그 단일 페이지 (미니앱 소개 섹션 포함)
+guides/guide.css            가이드 페이지 공용 스타일 (앱 포털과 같은 색·서체·유리 카드 톤)
+guides/guide.js             가이드 페이지 공용 스크립트 (다크/라이트 테마 토글)
+guides/livecg-casparcg.html  LiveCG Studio + CasparCG 설치·업데이트 가이드
 data/apps.json              프로그램 스냅샷(기존 데이터, 참고용)
 data/videos.json            유튜브 영상 목록(자동 갱신)
 data/blog.json              네이버 블로그 최근 글(자동 갱신)
 scripts/update-feeds.py     유튜브·블로그 RSS 수집 스크립트
 .github/workflows/          6시간마다 피드 자동 갱신
 ```
+
+## 가이드 페이지 (`guides/`)
+
+- 각 가이드는 `guides/guide.css` + `guides/guide.js`만 링크하고 본문에 `g-*` 클래스(히어로 `.g-hero`, 섹션 `.g-section`, 단계 `.g-steps`, 카드 `.g-grid`, 표 `.g-table-wrap`, 체크리스트 `.g-check`, FAQ `.g-faq`, 안내상자 `.g-callout`)를 쓰면 같은 톤으로 나옵니다.
+- 홈페이지 카드에 가이드 버튼을 달려면 `index.html`의 `APPS` 항목(그리고 `data/apps.json`·`app.js` 같은 항목)에 `guide: 'guides/<파일>.html'`, `guideLabel: '📘 …'`만 넣으면 됩니다.
 
 ## 미니앱 소개 섹션
 

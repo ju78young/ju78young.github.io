@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveCG Studio + CasparCG 설치 가이드 · 주영의 홈페이지</title>
+<meta name="description" content="LiveCG Studio v1.8.0의 CasparCG 백그라운드 연동 설치·업데이트 가이드 — VC++ 런타임, CasparCG v2.5.1 Stable, 자동 탐색, 24시간 운영 체크리스트, 문제 해결까지 한 장에 정리했습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="g-topbar">
+  <div class="g-wrap g-topbar-inner">
+    <a class="g-back" href="../index.html">← 앱 포털로 돌아가기</a>
+    <span class="g-top-title">LiveCG Studio + CasparCG 설치 가이드</span>
+    <button class="g-theme" id="guideTheme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="g-wrap g-main">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="g-hero">
+    <div class="g-badges">
+      <span class="g-badge g-badge--app">LiveCG Studio v1.8.0</span>
+      <span class="g-badge">CasparCG v2.5.1 Stable</span>
+      <span class="g-badge">Windows 10 / 11 (64비트)</span>
+    </div>
+    <h1>LiveCG Studio + CasparCG<br><span class="accent">설치 · 업데이트 가이드</span></h1>
+    <p class="g-lead">LiveCG Studio v1.8.0은 <strong>CasparCG를 따로 실행하지 않아도</strong> 알아서 백그라운드로 띄워 자막·로고·시계를 송출합니다. 아래 <strong>3단계</strong>면 처음 설치가 끝나고, 업데이트도 몇 번의 클릭으로 끝납니다. 기존 자체 DeckLink 엔진이 기본값이라 지금 쓰던 동작은 그대로예요.</p>
+    <div class="g-actions">
+      <a class="g-btn" href="https://github.com/ju78young/PhotoShop/releases/tag/v1.8.0" target="_blank" rel="noopener">LiveCG Studio v1.8.0 릴리즈 ↗</a>
+      <a class="g-btn g-btn--ghost" href="https://github.com/CasparCG/server/releases/tag/v2.5.1-stable" target="_blank" rel="noopener">CasparCG v2.5.1 Stable ↗</a>
+      <a class="g-btn g-btn--ghost" href="https://aka.ms/vc14/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ 런타임 (x64) 받기 ↓</a>
+    </div>
+    <nav class="g-toc" aria-label="목차">
+      <a href="#install">처음 설치 3단계</a>
+      <a href="#update">업데이트 (수동)</a>
+      <a href="#features">주요 기능</a>
+      <a href="#specs">권장 PC 사양</a>
+      <a href="#checklist">24시간 운영 체크리스트</a>
+      <a href="#faq">자주 묻는 질문 · 문제 해결</a>
+    </nav>
+  </section>
+
+  <!-- ===== 1. 처음 설치 ===== -->
+  <section class="g-section" id="install">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">1</span>
+      <h2>처음 설치 — 3단계</h2>
+    </div>
+    <p class="g-sec-lead">아래 순서대로 한 번만 해 두면, 다음부터는 LiveCG Studio만 실행하면 CasparCG가 알아서 함께 뜹니다.</p>
+
+    <ol class="g-steps">
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>VC++ 런타임 설치</h3>
+          <p>CasparCG 2.5는 Microsoft Visual C++ 재배포 가능 패키지(x64)가 <strong>필수</strong>입니다.
+            <a class="g-inline" href="https://aka.ms/vc14/vc_redist.x64.exe" target="_blank" rel="noopener">vc_redist.x64.exe ↓</a>를 내려받아 실행하고, 설치가 끝나면 다음 단계로 넘어가세요.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>CasparCG v2.5.1 Stable Windows ZIP 압축 풀기</h3>
+          <p><a class="g-inline" href="https://github.com/CasparCG/server/releases/tag/v2.5.1-stable" target="_blank" rel="noopener">CasparCG 공식 릴리즈</a>에서
+            <a class="g-inline" href="https://github.com/CasparCG/server/releases/download/v2.5.1-stable/casparcg-server-v2.5.1-windows.zip">casparcg-server-v2.5.1-windows.zip ↓</a>을 받아 <code>C:\CasparCG\Server\</code>에 압축을 풀어 주세요.</p>
+          <p>압축을 풀면 <code>C:\CasparCG\Server\casparcg.exe</code>가 있어야 합니다.
+            경로가 다르다면 나중에 설정에서 직접 지정하거나 <span class="g-ui">🔍 경로 자동 찾기</span>를 쓰면 됩니다.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>LiveCG Studio v1.8.0에서 연결 설정</h3>
+          <p>LiveCG Studio v1.8.0을 실행 → <span class="g-ui">⚙ 설정</span> → 송출 엔진에서
+            <span class="g-ui">CasparCG 백그라운드 연동</span> 선택 → <span class="g-ui">🔍 경로 자동 찾기</span> → <span class="g-ui">💾 설정 저장</span>.</p>
+          <div class="g-flow" aria-label="설정 순서">
+            <span class="g-ui">⚙ 설정</span><span class="sep">→</span>
+            <span class="g-ui">🎬 송출 엔진</span><span class="sep">→</span>
+            <span class="g-ui">CasparCG 백그라운드 연동</span><span class="sep">→</span>
+            <span class="g-ui">🔍 경로 자동 찾기</span><span class="sep">→</span>
+            <span class="g-ui">💾 설정 저장</span>
+          </div>
+          <p class="g-note">이제 <code>casparcg.exe</code>를 직접 실행할 필요가 없습니다. LiveCG Studio가 켜져 있지 않을 때만 <code>casparcg.config</code>를 자동으로 만들고 콘솔 창 없이 백그라운드로 실행합니다.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">💡</span>
+      <div><strong>CasparCG는 왜 따로 받나요? (GPLv3)</strong><br>
+        CasparCG Server는 GPLv3 라이선스라 LiveCG Studio 설치 파일에 넣지(번들하지) 않았습니다.
+        공식 배포처에서 받아 원하는 폴더에 두면 LiveCG Studio는 <strong>별도 프로세스로 연결만</strong> 합니다. 라이선스는 서로 분리되어 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 업데이트 ===== -->
+  <section class="g-section" id="update">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">2</span>
+      <h2>업데이트 — 직접 교체 (수동)</h2>
+    </div>
+    <p class="g-sec-lead">CasparCG 새 버전이 나오면 아래 순서로 직접 바꿔 주세요. 다운로드부터 다시 할 필요 없이 <strong>파일만 덮어쓰면</strong> 됩니다.</p>
+
+    <ol class="g-steps">
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>송출 잠깐 멈추기</h3>
+          <p>LiveCG Studio에서 <span class="g-ui">⏹ 중지</span>를 누릅니다.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>최신 ZIP으로 덮어쓰기</h3>
+          <p>최신 CasparCG Windows ZIP을 받아 <code>C:\CasparCG\Server\</code>에 압축을 풀어 덮어씁니다.
+            설정 파일 <code>casparcg.config</code>는 LiveCG Studio가 설정대로 다시 만들어 줍니다.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>다시 시작</h3>
+          <p><span class="g-ui">▶ 시작</span>을 누르면 새 버전으로 송출이 올라옵니다.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>자동 업데이트는 넣지 않았습니다.</strong><br>
+        24시간 송출 중에 예고 없이 재시작되면 화면이 끊기기 때문입니다. 방송이 없는 <strong>점검 시간</strong>에 위 순서로 직접 교체하는 것을 권장합니다.
+        (실수로 <span class="g-ui">중지</span>를 누르지 않았는지, 교체 후 <span class="g-ui">▶ 시작</span>까지 눌렀는지 잊지 마세요.)</div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 주요 기능 ===== -->
+  <section class="g-section" id="features">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">3</span>
+      <h2>동작 방식과 주요 기능</h2>
+    </div>
+    <p class="g-sec-lead">LiveCG Studio가 CasparCG를 찾고, 띄우고, 관리하는 방식입니다. <span class="g-ui">⚙ 설정 → 🎬 송출 엔진 (자체 / CasparCG)</span>에서 모두 바꿀 수 있어요.</p>
+
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>🔍 경로 자동 탐색</h3>
+        <p>경로가 비어 있어도 아래 <strong>자동 탐색 순서</strong>대로 <code>casparcg.exe</code>를 찾습니다.
+          <span class="g-ui">🔍 경로 자동 찾기</span>를 누르면 찾은 경로가 입력칸에 채워집니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>▶ 자동 실행 (별도 실행 불필요)</h3>
+        <p>기본 <strong>ON</strong>. LiveCG Studio를 켤 때 먼저 AMCP 포트(로컬호스트 5250)로 <code>VERSION</code>을 물어
+          <strong>이미 실행 중이면 그대로 연결</strong>하고, 꺼져 있을 때만 <code>casparcg.config</code>를 자동 생성해 <strong>콘솔 창 없이</strong> 백그라운드로 띄웁니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🪟 창 닫아도 송출 유지 (24/7)</h3>
+        <p>기본 <strong>ON</strong>. 브라우저나 앱 창을 닫아도 CasparCG 프로세스는 계속 살아 있어 로고·시계 송출이 이어집니다.
+          완전히 끄려면 <span class="g-ui">⏹ 중지</span>를 누릅니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🌙 새벽 자동 재기동 시각 (선택)</h3>
+        <p>기본 <strong>OFF</strong>. <code>04:00</code>처럼 시각을 정해 두면 하루 한 번 자동으로 껐다 켭니다.
+          HTML 템플릿·영상·스크롤을 24시간 돌릴 때 켜 두는 것을 권장합니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>📄 casparcg.config 자동 생성</h3>
+        <p>방송 포맷·DeckLink 구성·AMCP 포트를 보고 XML을 자동으로 만듭니다. 설정을 저장할 때마다 다시 생성돼요.
+          위치는 <code>%APPDATA%\PhotoShop\casparcg\casparcg.config</code>, PID 파일은 같은 폴더의 <code>casparcg.pid</code>입니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🖥 밖에서 띄운 CasparCG도 그대로</h3>
+        <p>직접 실행해 둔 CasparCG가 이미 있으면 중복 실행하지 않고 <strong>연결만</strong> 합니다.
+          LiveCG Studio가 시작하지 않은 인스턴스는 <span class="g-ui">⏹ 중지</span>로 종료하지 않습니다.</p>
+      </div>
+    </div>
+
+    <h3 class="g-sub">자동 탐색 순서</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>순서</th><th>찾는 위치</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><code>LiveCGStudio.exe</code>가 있는 <strong>앱 폴더 옆</strong> <code>casparcg\casparcg.exe</code> (폴더째 복사)</td></tr>
+          <tr><td>2</td><td><code>C:\CasparCG\Server\casparcg.exe</code></td></tr>
+          <tr><td>3</td><td><code>C:\Program Files\CasparCG\Server\casparcg.exe</code> 또는 <code>C:\Program Files\CasparCG\casparcg.exe</code></td></tr>
+          <tr><td>4</td><td><code>PATH</code>에 등록된 <code>casparcg.exe</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">그 밖의 폴더에 두었다면 <span class="g-ui">⚙ 설정 → casparcg.exe 경로</span>에 직접 입력하고 <span class="g-ui">💾 설정 저장</span>을 누르세요.
+      <code>casparcg.exe</code>는 <strong>관리자 권한 없이</strong>(일반 권한으로) 실행하는 것을 권장합니다 — 관리자 권한에서는 내장 브라우저(CEF) 초기화 문제가 보고되었습니다.</p>
+
+    <h3 class="g-sub">레이어 표준 매핑</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>레이어</th><th>용도</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>자막 (뉴스 · 예능)</td></tr>
+          <tr><td>20</td><td>스크롤</td></tr>
+          <tr><td>30</td><td>로고</td></tr>
+          <tr><td>40</td><td>시계 / 날씨</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="g-sub">방송 포맷 ↔ CasparCG 영상 모드</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>LiveCG Studio 설정</th><th>CasparCG <code>&lt;video-mode&gt;</code></th></tr></thead>
+        <tbody>
+          <tr><td><code>1080i59.94</code> (기본 · 방송 표준)</td><td><code>1080i5994</code></td></tr>
+          <tr><td><code>1080p59.94</code></td><td><code>1080p5994</code></td></tr>
+          <tr><td><code>2160p59.94</code> (4K UHD)</td><td><code>2160p5994</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="g-sub">DeckLink 포트 구성</h3>
+    <ul class="g-list">
+      <li><strong>1채널 · Fill/Key 2포트 (기본)</strong> — 채널 1개, <code>&lt;device&gt;1&lt;/device&gt;</code> · <code>&lt;key-device&gt;2&lt;/key-device&gt;</code> · <code>&lt;keyer&gt;external_separate_device&lt;/keyer&gt;</code></li>
+      <li><strong>2채널 · Fill/Key 4포트</strong> — 채널 2개 (채널 1 = 1/2번, 채널 2 = 3/4번 포트)</li>
+      <li><strong>Key 칸을 비우면</strong> 단일 장치 키어(<code>&lt;keyer&gt;default&lt;/keyer&gt;</code>)로 생성됩니다 — DeckLink 8K Pro처럼 한 장치에서 Fill/Key가 나오는 경우나 4K 단일 출력에 씁니다.</li>
+      <li>CasparCG의 DeckLink 장치 번호는 <strong>Desktop Video 설정의 장치 번호</strong>입니다. 카드마다 번호 매핑이 다를 수 있으니 Desktop Video에서 꼭 확인하세요.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 4. 권장 사양 ===== -->
+  <section class="g-section" id="specs">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">4</span>
+      <h2>권장 PC 사양</h2>
+    </div>
+    <p class="g-sec-lead">용도에 따라 HD 로고·시계 전용, 24시간 풀 CG, 4K UHD로 나눠 정리했습니다. 아래는 출발점용 권장값입니다.</p>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>용도</th><th>방송 포맷</th><th>권장 DeckLink</th><th>PC 사양</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>HD 로고·시계 전용</td>
+            <td><code>1080i59.94</code></td>
+            <td><strong>DeckLink Duo 2</strong> (3G-SDI · Fill/Key 2포트 · 채널 1개)</td>
+            <td>i5 이상 · RAM 8GB · SSD</td>
+            <td>정적 로고 + 시계 위주. 새벽 재기동은 꺼 둬도 됨. 가장 가벼움</td>
+          </tr>
+          <tr>
+            <td>24시간 풀 CG</td>
+            <td><code>1080i59.94</code> / <code>1080p59.94</code></td>
+            <td><strong>DeckLink Duo 2</strong> (3G-SDI · 2채널 4포트 또는 2대)</td>
+            <td>i7 / Ryzen 7 · RAM 16GB · NVMe SSD · GPU 내장 이상</td>
+            <td>HTML 템플릿·영상·스크롤 상시. 새벽 자동 재기동(예: 04:00) 권장</td>
+          </tr>
+          <tr>
+            <td>4K UHD</td>
+            <td><code>2160p59.94</code></td>
+            <td><strong>DeckLink 8K Pro</strong> (12G-SDI · 단일 장치 Fill/Key, Key 칸 비움) 또는 8K Pro ×2</td>
+            <td>i9 / Ryzen 9 · RAM 32GB · NVMe · GPU 4GB 이상</td>
+            <td>장치 번호·듀얼 커넥터 설정에 따라 Fill/Key 배치가 달라짐. 채널 1개 구성을 권장</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="g-sub">DeckLink Duo 2 (3G-SDI) vs DeckLink 8K Pro (12G-SDI)</h3>
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>DeckLink Duo 2 — 3G-SDI</h3>
+        <p>소형 4채널 카드. Desktop Video에서 <strong>Dual-connector</strong>로 묶으면 장치 번호 하나가 Fill/Key 한 쌍이 됩니다.
+          단일 커넥터 4개로는 <code>&lt;device&gt;</code>/<code>&lt;key-device&gt;</code>와 <code>external_separate_device</code>로 Fill/Key를 2포트씩 씁니다.
+          장치 번호 순서가 SDI 1,2,3,4 → 장치 1,5,2,6처럼 보일 수 있어 Desktop Video에서 확인하세요.</p>
+      </div>
+      <div class="g-card">
+        <h3>DeckLink 8K Pro — 12G-SDI</h3>
+        <p>4×12G-SDI · 8K/4K 대응. 4K 60p에서 Fill/Key를 한 장치로 처리할 수 있습니다.
+          4K 구성에서는 <strong>단일 장치(Key 칸 비움)</strong>로 두고, 첫 시작 뒤 화면과 키 신호를 확인하세요.</p>
+      </div>
+    </div>
+    <p class="g-note">장치 번호와 키어 설정은 카드의 Desktop Video 설정(단일/듀얼 커넥터, Fill/Key 배치)에 따라 달라집니다.</p>
+  </section>
+
+  <!-- ===== 5. 24시간 운영 체크리스트 ===== -->
+  <section class="g-section" id="checklist">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">5</span>
+      <h2>24시간 운영 체크리스트 (Windows)</h2>
+    </div>
+    <p class="g-sec-lead">상시 송출 PC라면 아래 항목을 한 번씩 확인해 두세요.</p>
+    <ul class="g-check">
+      <li><strong>절전 · 최대 절전 해제</strong> — <span class="g-ui">시스템 → 전원 및 배터리 → 절전 모드</span>를 <em>안 함</em>으로. 관리자 PowerShell에서:
+        <pre class="g-code-block"><code>powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0</code></pre></li>
+      <li><strong>모니터만 꺼짐 해제</strong> — <code>powercfg /change monitor-timeout-ac 0</code> (PC 잠금이 아니라 모니터 꺼짐만 막습니다)</li>
+      <li><strong>Windows 자동 업데이트 재부팅 제어</strong> — <span class="g-ui">설정 → Windows 업데이트 → 고급 옵션</span>에서 <em>활성 시간</em>과 <em>업데이트 후 다시 시작</em>을 확인하세요.
+        송출 PC는 예약 재부팅 시간을 <strong>송출이 끝나는 시간대(예: 04:30)</strong>로 두거나 <em>일시 중지</em>로 관리합니다.
+        로그온 중 자동 재부팅을 막으려면 <code>NoAutoRebootWithLoggedOnUsers=1</code>(DWORD)을
+        <code>HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU</code>에 둡니다.</li>
+      <li><strong>자동 시작</strong> — LiveCG Studio 설정의 <span class="g-ui">자동 실행 (별도 실행 불필요)</span>을 ON(기본)으로 두면, 앱만 시작해 둬도 CasparCG를 알아서 백그라운드로 띄웁니다.
+        PC 자동 로그인과 함께 쓰면 재부팅 뒤에도 송출이 다시 올라옵니다.</li>
+      <li><strong>새벽 자동 재기동 시각</strong> — HTML·영상 24시간 풀 가동이면 <code>04:00</code>처럼 지정하세요(정적 로고만 쓸 땐 꺼 둠).
+        창을 닫아도 <span class="g-ui">창 닫아도 송출 유지 (24/7)</span>가 ON이면 계속 송출합니다. 완전히 끌 때는 <span class="g-ui">⏹ 중지</span>.</li>
+      <li><strong>예기치 않은 종료 복구</strong> — 비정상 종료로 <code>casparcg.pid</code>가 남아도 다음 기동 때 좀비·오래된 PID를 점검해 자동 정리하고, 이미 실행 중인 CasparCG가 있으면 중복 실행하지 않고 연결만 합니다.</li>
+      <li><strong>방화벽</strong> — AMCP는 같은 PC 안(로컬호스트 5250 포트)에서만 씁니다. 외부 포트를 열 필요가 없습니다.</li>
+      <li><strong>디스크</strong> — 설정 폴더 아래 <code>log/</code>·<code>media/</code>의 로그 용량을 주기적으로 확인하세요.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 6. FAQ · 문제 해결 ===== -->
+  <section class="g-section" id="faq">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">6</span>
+      <h2>자주 묻는 질문 · 문제 해결</h2>
+    </div>
+
+    <div class="g-faq">
+      <details>
+        <summary>CasparCG가 LiveCG Studio 설치 파일에 들어 있지 않은 이유가 있나요?</summary>
+        <div class="g-a">CasparCG Server는 <strong>GPLv3</strong> 라이선스입니다. 그래서 LiveCG Studio 설치 파일에 번들하지 않고,
+          공식 배포처에서 받은 파일을 <strong>별도 프로세스</strong>로 연결만 합니다. 라이선스가 분리되어 LiveCG Studio 소스에 공개 의무가 생기지 않습니다.</div>
+      </details>
+      <details>
+        <summary>외부에서 직접 띄운 CasparCG도 쓸 수 있나요?</summary>
+        <div class="g-a"><strong>네.</strong> LiveCG Studio를 켤 때 AMCP로 <code>VERSION</code>을 물어 이미 실행 중이면 중복 실행하지 않고 그 인스턴스에 연결만 합니다.
+          다만 이 앱이 시작하지 않은 인스턴스는 <span class="g-ui">⏹ 중지</span>로 종료하지 않습니다 — 직접 종료하거나, <span class="g-ui">자동 실행</span>을 켜 두고 LiveCG Studio를 통해 시작하세요.</div>
+      </details>
+      <details>
+        <summary>E-VCR이나 Play-Recoder도 CasparCG가 필요한가요?</summary>
+        <div class="g-a"><strong>아니요.</strong> E-VCR과 Play-Recoder는 별도 CasparCG 없이 그대로 쓰면 됩니다.
+          CasparCG 연동은 LiveCG Studio의 <strong>선택 기능</strong>이며, 기본값은 기존 자체 DeckLink 엔진입니다.</div>
+      </details>
+      <details>
+        <summary>시계가 초 경계에서 어긋나 보여요.</summary>
+        <div class="g-a">설정 화면의 <code>clock_sync</code> 상태에서 오프셋·동기화 시각·다음 초 정각(00ms)까지 남은 ms를 확인하세요.
+          AMCP 명령을 초 정각에 맞춰 보내도록 동기화되어 있습니다.</div>
+      </details>
+    </div>
+
+    <h3 class="g-sub">증상별 확인</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>증상</th><th>확인할 것</th></tr></thead>
+        <tbody>
+          <tr><td><code>casparcg.exe를 찾지 못했습니다</code></td><td><code>casparcg.exe</code>를 <code>casparcg\</code> 폴더에 두거나 경로를 직접 입력 · <span class="g-ui">🔍 경로 자동 찾기</span></td></tr>
+          <tr><td><code>CasparCG가 바로 종료되었습니다 (종료 코드 ...)</code></td><td><code>casparcg.config</code>의 DeckLink 장치 번호·포맷이 실제 카드·Desktop Video 설정과 맞는지 확인. 다른 CasparCG가 이미 AMCP 포트 5250을 쓰고 있지 않은지 확인</td></tr>
+          <tr><td><code>AMCP 연결 실패 (연결 거부)</code></td><td>CasparCG가 안 떠 있음 · AMCP 포트가 설정과 다른지 확인 · <span class="g-ui">🔌 연결 테스트</span></td></tr>
+          <tr><td><code>별도로 실행 중인 CasparCG는 이 앱이 시작하지 않아 종료하지 않았습니다</code></td><td>직접 띄운 인스턴스는 안전상 종료하지 않습니다. 직접 종료하거나 <span class="g-ui">자동 실행</span>을 켜 두고 LiveCG Studio를 통해 시작</td></tr>
+          <tr><td><code>설정 변경됨 — [중지] 후 [시작]하면 반영됩니다</code></td><td>실행 중에 설정을 저장하면 바로 반영되지 않습니다. <span class="g-ui">⏹ 중지</span> → <span class="g-ui">▶ 시작</span></td></tr>
+          <tr><td>처음 연결이 안 될 때</td><td><span class="g-ui">📄 XML 미리보기</span>로 생성될 <code>casparcg.config</code>를 먼저 확인하고, 저장 후 <span class="g-ui">🔌 연결 테스트</span>로 <code>AMCP 연결 성공</code> 메시지를 확인하세요.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 검증 안내 ===== -->
+  <div class="g-callout g-callout--muted">
+    <span class="g-ico" aria-hidden="true">📝</span>
+    <div><strong>미검증 사항 —</strong> Windows 실기기 · 실제 <code>casparcg.exe</code> · DeckLink 실송출은 환경별 첫 기동 때 확인이 필요합니다.
+      (프로그램 자체는 단위·HTTP API·가짜 AMCP 서버·헤드리스 브라우저 검증까지 마쳤습니다.)</div>
+  </div>
+
+  <footer class="g-foot">
+    <nav class="g-foot-links" aria-label="관련 링크">
+      <a href="../index.html">← 앱 포털</a>
+      <a href="https://github.com/ju78young/PhotoShop/releases/tag/v1.8.0" target="_blank" rel="noopener">LiveCG Studio v1.8.0 릴리즈 ↗</a>
+      <a href="https://github.com/ju78young/PhotoShop" target="_blank" rel="noopener">LiveCG Studio GitHub ↗</a>
+      <a href="https://github.com/CasparCG/server/releases" target="_blank" rel="noopener">CasparCG 릴리즈 ↗</a>
+      <a href="https://casparcg.com" target="_blank" rel="noopener">CasparCG 공식 사이트 ↗</a>
+      <a href="https://aka.ms/vc14/vc_redist.x64.exe" target="_blank" rel="noopener">VC++ 런타임 (x64) ↓</a>
+    </nav>
+    <p>주영의 홈페이지 · LiveCG Studio + CasparCG 설치 가이드 (v1.8.0 · CasparCG v2.5.1 Stable 기준)</p>
+  </footer>
+
+</main>
+
+<script src="guide.js"></script>
+</body>
+</html>

@@ -516,6 +516,7 @@
           '<ul class="downloads" aria-label="' + esc(app.name) + ' 내려받기">' + downloadsHtml(app, latest.downloads) + '</ul>' +
           previousHtml(app, latest.previous) +
           '<p class="card-links">' +
+            (app.guide ? '<a class="link-guide" href="' + esc(app.guide) + '">' + esc(app.guideLabel || '📘 설치 가이드') + ' →</a>' : '') +
             '<a class="link-feedback" href="' + esc(safeUrl(app.issuesUrl)) + '" target="_blank" rel="noopener">의견 · 오류 남기기 →</a>' +
             '<a class="link-release" href="' + esc(safeUrl(app.repoUrl)) + '" target="_blank" rel="noopener">GitHub 저장소 ↗</a>' +
             '<a class="link-release" href="' + esc(safeUrl(latest.htmlUrl)) + '" target="_blank" rel="noopener">릴리즈 노트 ↗</a>' +
