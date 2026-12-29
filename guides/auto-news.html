@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto-News 사용 설명서 · 주영의 홈페이지</title>
-<meta name="description" content="Auto-News(뉴스 데스크) v2.2.2 사용 설명서 — Windows 포터블·설치형과 Android APK 설치, 기사 작성·큐시트(B4 인쇄지 편집)·프롬프터·CG 의뢰·송출 리스트 내보내기, 사내망 중계 서버와 클라우드 동기화까지 정리했습니다.">
+<meta name="description" content="Auto-News(뉴스 데스크) v2.2.2 사용 설명서 — Windows 포터블·설치형과 Android APK 설치, 기사 작성·큐시트(B4 인쇄지 편집)·프롬프터·CG 의뢰·송출 리스트 내보내기, 같은 네트워크 중계 서버와 클라우드 동기화까지 정리했습니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="guide.css">
@@ -76,14 +76,14 @@
         <span class="g-step-num" aria-hidden="true">3</span>
         <div>
           <h3>Android — APK</h3>
-          <p><code>NewsDesk_Android_v2.2.2.apk</code>를 폰에서 열어 설치합니다(알 수 없는 앱 설치 허용). <strong>사내망 PC 서버 연결</strong>(설정 → 휴대폰 설정 → <code>http://&lt;서버IP&gt;:8765</code>) 또는 서버 없이 <strong>내장 화면(오프라인)</strong>으로 기사 작성·큐시트 열람·프롬프터를 쓸 수 있습니다.</p>
+          <p><code>NewsDesk_Android_v2.2.2.apk</code>를 폰에서 열어 설치합니다(알 수 없는 앱 설치 허용). <strong>같은 네트워크 PC 서버 연결</strong>(설정 → 휴대폰 설정 → <code>http://&lt;서버IP&gt;:8765</code>) 또는 서버 없이 <strong>내장 화면(오프라인)</strong>으로 기사 작성·큐시트 열람·프롬프터를 쓸 수 있습니다.</p>
         </div>
       </li>
       <li class="g-step">
         <span class="g-step-num" aria-hidden="true">4</span>
         <div>
           <h3>처음 한 번 — 관리자 비밀번호와 기자 PIN</h3>
-          <p>처음 실행하면 <strong>관리자 비밀번호(4자 이상)</strong>를 만들고, 기자 이름 + <strong>PIN(4자리)</strong>를 등록합니다. 주소는 이 PC에서 <code>http://127.0.0.1:8765</code>, 다른 PC·폰에서는 <code>http://&lt;서버IP&gt;:8765</code>이며 <strong>설정 → 서버 상태 · 사내망 접속</strong>에서 확인합니다.</p>
+          <p>처음 실행하면 <strong>관리자 비밀번호(4자 이상)</strong>를 만들고, 기자 이름 + <strong>PIN(4자리)</strong>를 등록합니다. 주소는 이 PC에서 <code>http://127.0.0.1:8765</code>, 다른 PC·폰에서는 <code>http://&lt;서버IP&gt;:8765</code>이며 <strong>설정 → 서버 상태 · 접속 주소</strong>에서 확인합니다.</p>
           <p class="g-note">창을 X로 닫아도 서버는 계속 실행됩니다. 완전히 끌 때는 <strong>설정 → 서버 완전 종료</strong>를 누르세요.</p>
         </div>
       </li>
@@ -224,7 +224,7 @@
     </div>
 
     <ol class="g-steps" style="margin-top:12px">
-      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>서버 PC에서 실행</h3><p>포터블 ZIP을 풀고 <code>run_newsdesk_silent.vbs</code>를 실행합니다(기본이 사내망 공개 <code>0.0.0.0</code>).</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>서버 PC에서 실행</h3><p>포터블 ZIP을 풀고 <code>run_newsdesk_silent.vbs</code>를 실행합니다(기본이 같은 네트워크 공개 <code>0.0.0.0</code>).</p></div></li>
       <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>방화벽에서 8765 포트 허용</h3><p><span class="g-ui">Windows 방화벽 → 고급 설정 → 인바운드 규칙 → 새 규칙 → 포트</span> <strong>8765(TCP)</strong> 허용.</p></div></li>
       <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>다른 PC·폰에서 주소 열기</h3><p>브라우저에서 <code>http://&lt;서버IP&gt;:8765</code>로 접속합니다. 송출 서버는 서버 PC의 지정 폴더(네트워크 공유)에서 <code>cuesheet_&lt;뉴스ID&gt;_latest.json</code>을 읽습니다.</p></div></li>
     </ol>
@@ -233,7 +233,7 @@
     <div class="g-grid">
       <div class="g-card">
         <h3>☁ Supabase 클라우드 DB</h3>
-        <p>사내망 밖(폰 LTE·집 노트북)에서도 같은 기사·큐시트·공지를 쓰게 합니다. 앱은 <strong>이름 + PIN</strong>으로만 로그인합니다. 설정 화면에서 테이블 생성 SQL(<code>supabase_schema.sql</code>)을 복사해 SQL Editor에 붙여넣고, PC(메인 서버)와 기기들을 연결합니다.</p>
+        <p>같은 네트워크 밖(폰 LTE·집 노트북)에서도 같은 기사·큐시트·공지를 쓰게 합니다. 앱은 <strong>이름 + PIN</strong>으로만 로그인합니다. 설정 화면에서 테이블 생성 SQL(<code>supabase_schema.sql</code>)을 복사해 SQL Editor에 붙여넣고, PC(메인 서버)와 기기들을 연결합니다.</p>
       </div>
       <div class="g-card">
         <h3>📁 구글 드라이브</h3>
@@ -241,11 +241,11 @@
       </div>
       <div class="g-card">
         <h3>💾 로컬 전용</h3>
-        <p>인터넷·구글 연결 없이 PC 한 대 안에서 모든 기능을 씁니다. 사내망 중계는 기본 12초 간격 + 저장 즉시 동기화됩니다.</p>
+        <p>인터넷·구글 연결 없이 PC 한 대 안에서 모든 기능을 씁니다. 네트워크 중계는 기본 12초 간격 + 저장 즉시 동기화됩니다.</p>
       </div>
       <div class="g-card">
         <h3>🔐 보안 주의</h3>
-        <p>사내망 전체가 접속할 수 있으니 <strong>관리자 비밀번호를 반드시 바꾸고</strong> 기자별 PIN을 나눠 주세요. <strong>외부 인터넷에 포트를 열지 마세요</strong>(공유기 포트포워딩 금지). 이 PC만 쓸 때는 <code>--local-only</code>.</p>
+        <p>같은 네트워크의 모든 기기가 접속할 수 있으니 <strong>관리자 비밀번호를 반드시 바꾸고</strong> 기자별 PIN을 나눠 주세요. <strong>외부 인터넷에 포트를 열지 마세요</strong>(공유기 포트포워딩 금지). 이 PC만 쓸 때는 <code>--local-only</code>.</p>
       </div>
     </div>
   </section>
@@ -260,7 +260,7 @@
       <li>데이터는 전부 <code>data/</code> 폴더의 JSON 파일입니다. 폴더째 복사하면 백업이 끝납니다. 구글 드라이브를 연결하면 드라이브가 자동 백업본 역할을 합니다.</li>
       <li><code>settings.json</code>(관리자 비밀번호·송출 폴더)과 <code>drive_token.json</code>은 PC별 값이라 동기화하지 않습니다.</li>
       <li><strong>앱 내 자동 업데이트</strong> — GitHub 릴리즈를 확인해 ZIP을 내려받고 <strong>자기 프로세스만</strong> 종료·교체·재시작합니다. Android 앱도 앱 안 <span class="g-ui">업데이트 확인</span>으로 새 APK를 받습니다.</li>
-      <li>외부 의존성 0 — CDN·외부 폰트·외부 JS 라이브러리를 쓰지 않아 인터넷이 막힌 사내망에서도 그대로 동작합니다.</li>
+      <li>외부 의존성 0 — CDN·외부 폰트·외부 JS 라이브러리를 쓰지 않아 인터넷이 막힌 네트워크에서도 그대로 동작합니다.</li>
     </ul>
   </section>
 
@@ -273,19 +273,19 @@
     <div class="g-faq">
       <details>
         <summary>전용 창을 X로 닫았는데 서버가 아직 도나요?</summary>
-        <div class="g-a"><strong>네.</strong> 창을 닫아도 사내망 중계 서버는 계속 돌고, 다시 누르면 중복 서버 없이 창만 다시 열립니다. 완전히 끄려면 <strong>설정 → 서버 완전 종료</strong>를 누르세요.</div>
+        <div class="g-a"><strong>네.</strong> 창을 닫아도 중계 서버는 계속 돌고, 다시 누르면 중복 서버 없이 창만 다시 열립니다. 완전히 끄려면 <strong>설정 → 서버 완전 종료</strong>를 누르세요.</div>
       </details>
       <details>
         <summary>다른 PC 브라우저에서 접속이 안 돼요.</summary>
-        <div class="g-a">서버 PC의 방화벽에서 <strong>8765(TCP) 인바운드</strong>를 허용했는지, 주소가 <code>http://&lt;서버IP&gt;:8765</code>가 맞는지 확인하세요. 주소는 <strong>설정 → 서버 상태 · 사내망 접속</strong>에 있습니다.</div>
+        <div class="g-a">서버 PC의 방화벽에서 <strong>8765(TCP) 인바운드</strong>를 허용했는지, 주소가 <code>http://&lt;서버IP&gt;:8765</code>가 맞는지 확인하세요. 주소는 <strong>설정 → 서버 상태 · 접속 주소</strong>에 있습니다.</div>
       </details>
       <details>
         <summary>인터넷이 끊겨도 쓸 수 있나요?</summary>
-        <div class="g-a">네. 로컬 SQLite 캐시로 오프라인에서도 그대로 동작하고, 연결되면 클라우드와 다시 맞춥니다. 외부 의존성(CDN·외부 폰트 등)이 없어 사내망에서도 같은 화면이 나옵니다.</div>
+        <div class="g-a">네. 로컬 SQLite 캐시로 오프라인에서도 그대로 동작하고, 연결되면 클라우드와 다시 맞춥니다. 외부 의존성(CDN·외부 폰트 등)이 없어 네트워크에서도 같은 화면이 나옵니다.</div>
       </details>
       <details>
         <summary>폰에서도 기사를 쓸 수 있나요?</summary>
-        <div class="g-a">네. Android APK를 설치하고 <strong>사내망 PC 서버 연결</strong>로 실데이터를 쓰거나, 서버가 없을 때는 내장 화면(오프라인)에서 기사 작성·큐시트 열람·프롬프터를 씁니다.</div>
+        <div class="g-a">네. Android APK를 설치하고 <strong>같은 네트워크 PC 서버 연결</strong>로 실데이터를 쓰거나, 서버가 없을 때는 내장 화면(오프라인)에서 기사 작성·큐시트 열람·프롬프터를 씁니다.</div>
       </details>
       <details>
         <summary>기사를 잘못 고쳤어요. 되돌릴 수 있나요?</summary>

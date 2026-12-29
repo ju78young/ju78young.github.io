@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EFP 카메라 블랙·화이트 밸런스 · 주영의 홈페이지</title>
+<meta name="description" content="EFP 카메라 블랙·화이트 밸런스 실무 가이드 — Sony RCP-1500 · Ikegami OCP-300 기준. RGB Parade·Vectorscope 계측기로 확인하는 절차, 촬영 전 준비 6가지, 노브 원리(Clip·Gain·Hue·Density), 여러 대 색 맞추기(매칭), 차트·화이트 셰이딩·색교정 4축, 상황별 대응, 최종 점검 체크리스트까지 정리했습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="g-topbar">
+  <div class="g-wrap g-topbar-inner">
+    <a class="g-back" href="../index.html">← 앱 포털로 돌아가기</a>
+    <span class="g-top-title">EFP 카메라 블랙·화이트 밸런스</span>
+    <button class="g-theme" id="guideTheme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="g-wrap g-main">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="g-hero">
+    <div class="g-badges">
+      <span class="g-badge g-badge--app">📹 EFP 카메라 페인트</span>
+      <span class="g-badge">Sony RCP-1500 · Ikegami OCP-300</span>
+      <span class="g-badge g-badge--ok">계측기 RGB Parade · Vectorscope</span>
+    </div>
+    <h1>EFP 카메라<br><span class="accent">블랙 · 화이트 밸런스</span></h1>
+    <p class="g-lead">EFP 카메라의 <strong>블랙·화이트 밸런스</strong>를 계측기(RGB Parade · Vectorscope)로 확인하는 실무 절차와 상황별 대응, 여러 대를 같은 색으로 맞추는 <strong>매칭</strong>까지 한 장에 정리했어요. <strong>Sony RCP-1500 · Ikegami OCP-300</strong> 기준이고, 같은 일을 하는 계측기·패널이라면 메뉴 이름만 다르고 개념은 같습니다.</p>
+
+    <div class="g-actions">
+      <a class="g-btn" href="#summary">결론 3줄부터 보기 ↓</a>
+      <a class="g-btn g-btn--ghost" href="#checklist">최종 점검 체크리스트</a>
+      <a class="g-btn g-btn--ghost" href="index.html">📘 설명서 목록</a>
+    </div>
+    <nav class="g-toc" aria-label="목차">
+      <a href="#summary">결론 3줄</a>
+      <a href="#basics">기본 원리</a>
+      <a href="#prep">촬영 전 준비 6</a>
+      <a href="#scopes">계측기 설정</a>
+      <a href="#sony">Sony RCP-1500</a>
+      <a href="#ikegami">Ikegami OCP-300</a>
+      <a href="#compare">RCP vs OCP</a>
+      <a href="#matching">여러 대 매칭</a>
+      <a href="#reading">계측기 읽는 법</a>
+      <a href="#diamond">다이아몬드·셰이딩·차트</a>
+      <a href="#gamma">색교정 4축</a>
+      <a href="#resolve">Resolve Live</a>
+      <a href="#trouble">상황별 대응</a>
+      <a href="#led">TV·LED 화면 촬영</a>
+      <a href="#checklist">최종 체크리스트</a>
+      <a href="#glossary">용어</a>
+    </nav>
+  </section>
+
+  <!-- ===== 1. 결론 3줄 ===== -->
+  <section class="g-section" id="summary">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">1</span>
+      <h2>이 가이드의 결론 3줄</h2>
+    </div>
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>⬛ 블랙</h3>
+        <p>렌즈 닫고 <strong>ABB</strong> → <strong>0% 지점</strong>의 RGB가 <strong>한 줄로 직선</strong>.</p>
+      </div>
+      <div class="g-card">
+        <h3>⬜ 화이트</h3>
+        <p>차트 <strong>95%</strong>로 맞추고 <strong>AWB</strong> → 퍼레이드 <strong>일직선</strong> + 벡터 <strong>중앙 점</strong>.</p>
+      </div>
+      <div class="g-card">
+        <h3>⚙ 자동 NG</h3>
+        <p><strong>초록(G)을 기준으로 남기고</strong> R·B만 손으로 미세 조정.</p>
+      </div>
+      <div class="g-card">
+        <h3>🧭 전체 순서</h3>
+        <p><strong>준비(예열·0dB·필터) → BLACK(ABB) → WHITE(AWB 95%) → 매칭(여러 대)</strong>.</p>
+      </div>
+    </div>
+
+    <div class="g-flow" aria-label="전체 순서">
+      <span class="g-ui">준비 — 예열 · 0dB · 필터</span><span class="sep">→</span>
+      <span class="g-ui">BLACK — ABB</span><span class="sep">→</span>
+      <span class="g-ui">WHITE — AWB 95%</span><span class="sep">→</span>
+      <span class="g-ui">매칭 — 여러 대</span>
+    </div>
+
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">💡</span>
+      <div><strong>순서가 중요합니다.</strong> 개별 설정(크로마키·페인트)을 먼저 완성하고, 움직임을 만들고, 마지막에 묶는 순서와 같습니다. 밸런스도 <strong>블랙을 먼저</strong> 잡아야 그 위의 화이트가 맞습니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 2. 기본 원리 ===== -->
+  <section class="g-section" id="basics">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">2</span>
+      <h2>블랙과 화이트 — 무엇을 맞추는가</h2>
+    </div>
+    <p class="g-sec-lead">카메라가 <strong>흰 것을 희게, 검은 것을 검게</strong> 내보내도록 R·G·B 세 채널의 기준점을 맞추는 일입니다. 블랙은 <strong>바닥(페데스탈)</strong>, 화이트는 <strong>기울기(게인)</strong>를 맞춥니다.</p>
+
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>⬛ 블랙 = 페데스탈</h3>
+        <p>렌즈를 닫았을 때 R·G·B가 모두 <strong>0%</strong>에 오도록 맞춤. 암부의 색번짐을 없앱니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>⬜ 화이트 = 게인</h3>
+        <p>흰 차트에서 R·G·B 레벨이 같아지도록 <strong>R·B 게인</strong>을 조정. 전체 색온도가 결정됩니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>1️⃣ 블랙을 먼저</h3>
+        <p>바닥이 틀어진 상태에서 잡은 화이트는, 틀어진 바닥 위에 얹힌 값이 됩니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>📏 세 채널의 기준</h3>
+        <p>세 채널의 0%(바닥)와 100%(기울기)가 같은 높이에 있으면 균형이 맞은 상태입니다.</p>
+      </div>
+    </div>
+
+    <h3 class="g-sub">틀어졌을 때 화면에 나타나는 증상</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>증상</th><th>원인</th></tr></thead>
+        <tbody>
+          <tr><td>암부가 붉거나 푸르다</td><td>세 채널의 0% 높이가 다름 — <strong>블랙 밸런스</strong></td></tr>
+          <tr><td>하이라이트가 노랗거나 파랗다</td><td>세 채널의 기울기가 다름 — <strong>화이트 밸런스</strong></td></tr>
+          <tr><td>중간 톤만 초록 · 마젠타</td><td>CC/tint 축이나 화이트 셰이딩 — <strong>조명 스펙트럼</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">👁</span>
+      <div><strong>계측기 없이 감으로 잡지 않는다</strong> — 뷰파인더와 스튜디오 모니터는 주관적입니다. <strong>파형(RGB Parade)</strong>과 <strong>벡터스코프</strong> 두 화면으로 수치를 확인해야 카메라 여러 대를 같은 기준으로 맞출 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 3. 준비 6 ===== -->
+  <section class="g-section" id="prep">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">3</span>
+      <h2>촬영 전 준비 6가지</h2>
+    </div>
+    <p class="g-sec-lead">밸런스가 안 잡히는 원인의 절반은 카메라 설정이 아니라 <strong>‘준비’</strong>에 있습니다. 아래 순서대로 상태를 고정한 뒤 밸런스를 시작합니다.</p>
+
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>예열</h3><p>카메라·CCU 전원을 넣고 <strong>10~15분</strong>. 센서와 회로가 데워지기 전에 잡은 값은 나중에 틀어집니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>Gain 0dB 고정</h3><p>자동 게인·자동 조리개를 끄고 <strong>0dB</strong>로. 게인을 바꾸면 블랙 레벨도 함께 움직입니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>ND·CC 필터 먼저</h3><p>조명에 맞는 필터를 먼저 선택. 필터가 틀리면 화밸이 안 잡히는 것처럼 보입니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>셔터 고정</h3><p><code>1/60</code> 등 고정값. LED·모니터 아래의 플리커는 뒤에서 따로 다룹니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>계측기 두 화면</h3><p>RGB Parade와 Vectorscope를 동시에 띄워 둡니다. 한쪽만 보면 원인을 놓칩니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">6</span><div><h3>차트 · 조명 배치</h3><p>피사체가 설 자리와 같은 조명 아래에 화이트 차트를 세웁니다.</p></div></li>
+    </ol>
+
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">✅</span>
+      <div><strong>첫 세 줄</strong> — ① 계측기를 RGB Parade 상태로 설정 → ② 카메라 IRIS를 완전히 닫고 오토 블랙 실행 → ③ RGB가 직선이 되어야 정상. 현장에서 가장 먼저 하는 일입니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 계측기 설정 ===== -->
+  <section class="g-section" id="scopes">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">4</span>
+      <h2>계측기 화면 설정</h2>
+    </div>
+    <p class="g-sec-lead">WFM5200/7120 계열 기준입니다. 같은 화면을 쓰는 계측기라면 메뉴 이름만 다르고 개념은 같습니다.</p>
+
+    <h3 class="g-sub">파형 모니터 (RGB Parade)</h3>
+    <ul class="g-list">
+      <li><strong>세로축</strong> — 이미지의 검은 부분을 아래에, 밝기(루마) 레벨을 위로. <strong>0% 선이 블랙, 100% 선이 화이트</strong>.</li>
+      <li><strong>가로축</strong> — 시간. 한 라인을 왼쪽에서 오른쪽으로 그린 것입니다.</li>
+      <li><strong>패러레이드</strong> — R·G·B를 나란히 세로로 배열해 채널끼리 높이와 기울기를 직접 비교합니다.</li>
+      <li><strong>오버레이</strong> — 세 채널을 겹쳐 표시. 색이 겹치면 흰색으로 보여 균형 판단이 빠릅니다.</li>
+      <li><strong>라인 모드 / 필드 모드</strong> — 라인 모드는 모든 라인을 겹쳐 전체 크기를 보고, 필드 모드는 라인 하나하나가 시간에 따라 표시되어 이미지 전체의 변화를 봅니다.</li>
+      <li><strong>직선과 계단</strong> — 한 레벨이면 직선, 그레이스케일 차트면 계단. 계단이 고르지 않으면 그 구간이 틀어진 것입니다.</li>
+    </ul>
+
+    <h3 class="g-sub">벡터스코프</h3>
+    <ul class="g-list">
+      <li><strong>중심</strong> — 채도 0(무채색). 흰색·회색은 중심에 점으로 모입니다.</li>
+      <li><strong>방향</strong> — 색상(위상). R·Mg·B·Cy·G·Y 여섯 타겟이 격자에 표시됩니다.</li>
+      <li><strong>거리</strong> — 채도. 중심에서 멀수록 색이 진합니다.</li>
+      <li><strong>격자</strong> — 75%와 100% 중 현장 기준을 하나로 통일. 확대(5×)하면 중앙 점의 미세 편향까지 보입니다.</li>
+    </ul>
+
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">🔎</span>
+      <div><strong>판독 순서</strong> — 1 <strong>블랙</strong>: 렌즈 닫고 0% 지점의 RGB 직선 · 2 <strong>화이트</strong>: 흰 차트에서 95% 지점의 RGB 직선 + 벡터 중앙 한 점 · 3 <strong>색</strong>: 차트 컬러 패치가 벡터 타겟에 올라오는지.</div>
+    </div>
+  </section>
+
+  <!-- ===== 5. Sony RCP-1500 ===== -->
+  <section class="g-section" id="sony">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">5</span>
+      <h2>Sony RCP-1500 조작</h2>
+    </div>
+    <p class="g-sec-lead">RCP-1500 매뉴얼에서 밸런스에 실제로 쓰는 조작만 추렸습니다. 패널에는 화이트 메모리 A/B 전용 스위치가 없어, 메모리 선택은 카메라 본체(HDC 계열)의 <code>WHT BAL</code> 스위치에서 합니다.</p>
+
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>조작</th><th>위치</th><th>기능</th></tr></thead>
+        <tbody>
+          <tr><td>흑발 자동</td><td><code>AUTO SETUP · BLACK</code></td><td>렌즈를 닫고 R·B 블랙 자동 조정. 기종에 따라 Black Set 동시 수행</td></tr>
+          <tr><td>화발 자동</td><td><code>AUTO SETUP · WHITE</code></td><td>흰 피사체 기준 색온도 보정. 실행 중 점등, 완료 시 소등</td></tr>
+          <tr><td>중단 · 재실행</td><td><code>START/BREAK</code></td><td>실행 중 누르면 정지(점멸), 다시 누르면 점멸 해제</td></tr>
+          <tr><td>수동 화발</td><td><code>WHITE</code> 노브 R·G·B</td><td>채널별 게인. R·B를 미세 조정해 벡터 점을 중앙으로</td></tr>
+          <tr><td>수동 흑발</td><td><code>BLACK/FLARE</code> 노브</td><td>FLARE 버튼이 꺼져 있으면 블랙, 켜져 있으면 플레어 조정</td></tr>
+          <tr><td>절대/상대</td><td><code>ABSOLUTE</code></td><td>점등=절대값, 소등=상대값. 오토셋업이 끝나면 상대값으로 자동 전환</td></tr>
+          <tr><td>장면 저장</td><td><code>SCENE FILE + STORE</code></td><td>밸런스·페인트 값을 파일로 저장·호출(EXPAND로 32개)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g-grid" style="margin-top:12px">
+      <div class="g-card">
+        <h3>📷 카메라 본체 (HDC2500 계열)</h3>
+        <p><strong>WHT BAL</strong> — <code>PRST</code>(3200K 프리셋) / <code>A</code> / <code>B</code>. 메모리 A·B에 잡아 두고 현장에서 전환합니다.<br>
+          <strong>AUTO W/B BAL</strong> — WHT 쪽으로 밀면 자동 화발, BLK 쪽으로 밀면 자동 흑발.</p>
+      </div>
+      <div class="g-card">
+        <h3>👥 여러 대를 함께 쓸 때</h3>
+        <p><strong>MASTER / SUBORDINATE</strong> — 종속 카메라가 기준(master) 패널의 화발 조정량에 연동됩니다.<br>
+          <strong>White Link</strong> — CNU 연결(LEGACY)에서 기준 카메라 화발을 바꾸면 종속 카메라가 같은 보정량으로 따라옵니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. Ikegami OCP-300 ===== -->
+  <section class="g-section" id="ikegami">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">6</span>
+      <h2>Ikegami OCP-300 조작</h2>
+    </div>
+    <p class="g-sec-lead">OCP-300 매뉴얼 기준입니다. Sony RCP와 달리 <strong>AWB·ABB가 각각 스위치</strong>로 있고, <strong>램프 상태</strong>로 결과를 알려줍니다.</p>
+
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>조작</th><th>위치</th><th>기능</th></tr></thead>
+        <tbody>
+          <tr><td>화발/흑발</td><td><code>AWB / ABB</code> 스위치</td><td>완료되면 램프 소등, NG면 점멸. 점멸 중 다시 눌러 NG 해제</td></tr>
+          <tr><td>빠른 셋업</td><td><code>AWB · ABB</code> 길게</td><td>AWB 길게 = Quick Auto Setup, ABB 길게 = Auto Black Shade</td></tr>
+          <tr><td>게인</td><td><code>R/G/B GAIN</code> 노브</td><td>G가 R·B 대신 기준. G 노브는 MASTER 게인으로도 사용(MASTER 표시)</td></tr>
+          <tr><td>페데스탈/플레어</td><td><code>R/G/B PED/FLARE</code> 노브</td><td>FLARE CONT 스위치로 페데스탈 ↔ 플레어 전환</td></tr>
+          <tr><td>마스터 페데스탈</td><td><code>M.PED</code> 노브</td><td>전 채널 페데스탈을 동시에. MASTER PED 표시등</td></tr>
+          <tr><td>노브 해제</td><td><code>KNOB FREE</code></td><td>AWB·ABB 때 노브가 중앙에 없어 생긴 한쪽 치우침을 되돌림</td></tr>
+          <tr><td>뱅크 · 필터</td><td>패널 페이지</td><td>AWB 메모리 A/B/OFF, ND·CC·EFF, GAIN·GAMMA를 패널에서 선택</td></tr>
+          <tr><td>장면 저장</td><td><code>SCENE FILE 1~8</code></td><td>SHIFT로 5~8번. 파일 단위로 저장·호출</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="g-note">Auto Setup 메뉴에는 <strong>Full</strong>(전체·점검용), <strong>Level</strong>(일상 레벨), <strong>Quick</strong>(차트 없이 내장 신호), <strong>Black Shade</strong>(블랙 셰이드)가 있습니다. AWB를 길게 누르면 Quick Auto Setup, ABB를 길게 누르면 Auto Black Shade가 바로 실행됩니다.</p>
+
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">🎛</span>
+      <div><strong>KNOB FREE를 모르면 생기는 일</strong> — AWB·ABB를 실행할 때 R/G/B 게인 노브나 페데스탈 노브가 중앙에서 벗어나 있으면, 한쪽 방향으로만 조정이 유효해진 상태로 값이 굳을 수 있습니다. 이때는 <code>KNOB FREE</code>로 노브를 중앙으로 되돌려 치우침을 해제합니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 7. 비교 ===== -->
+  <section class="g-section" id="compare">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">7</span>
+      <h2>Sony RCP vs Ikegami OCP — 하는 일은 같고 버튼 이름이 다르다</h2>
+    </div>
+    <p class="g-sec-lead">당직이 바뀌어도 같은 순서로 잡을 수 있게 정리했습니다.</p>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>항목</th><th>Sony RCP-1500</th><th>Ikegami OCP-300</th></tr></thead>
+        <tbody>
+          <tr><td>흑발</td><td><code>AUTO SETUP BLACK</code> (ABB)</td><td><code>ABB</code> 스위치</td></tr>
+          <tr><td>화발</td><td><code>AUTO SETUP WHITE</code> (AWB)</td><td><code>AWB</code> 스위치</td></tr>
+          <tr><td>결과 표시</td><td>버튼 점등 → 소등, 중단 시 점멸</td><td>램프 소등=완료, 점멸=NG</td></tr>
+          <tr><td>화발 뱅크</td><td>카메라 본체 A/B/PRST</td><td>패널에서 A/B/OFF 선택</td></tr>
+          <tr><td>수동 화발</td><td><code>WHITE</code> R/G/B 노브</td><td><code>R/G/B GAIN</code> 노브</td></tr>
+          <tr><td>수동 흑발</td><td><code>BLACK/FLARE</code> 노브</td><td><code>R/G/B PED/FLARE</code> + <code>M.PED</code></td></tr>
+          <tr><td>중앙 복귀</td><td><code>ABSOLUTE/RELATIVE</code> 전환</td><td><code>KNOB FREE</code></td></tr>
+          <tr><td>저장</td><td><code>SCENE FILE</code> (EXPAND 32)</td><td><code>SCENE FILE 1~8</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g-flow" aria-label="공통 순서">
+      <span class="g-ui">렌즈 닫기 · IRIS Close</span><span class="sep">→</span>
+      <span class="g-ui">ABB · 자동 흑발</span><span class="sep">→</span>
+      <span class="g-ui">0% 직선 · Parade</span><span class="sep">→</span>
+      <span class="g-ui">AWB · 95% 차트</span><span class="sep">→</span>
+      <span class="g-ui">중앙 점 · Vector</span><span class="sep">→</span>
+      <span class="g-ui">저장 · Scene file</span>
+    </div>
+
+    <ul class="g-list" style="margin-top:10px">
+      <li><strong>자동 버튼</strong> — 이름만 다르고, 결과는 램프·버튼 상태로 알려 줍니다.</li>
+      <li><strong>수동 조정</strong> — 어느 패널이든 R·B 게인/페데스탈로, G는 기준으로 둡니다.</li>
+      <li><strong>저장</strong> — 맞춘 값은 장면 파일로 남겨 다음 촬영의 출발점으로 씁니다.</li>
+    </ul>
+
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">🚐</span>
+      <div><strong>두 회사 장비가 섞인 중계차</strong> — 기준 카메라 한 대(Sony)를 정하고, 같은 차트로 나머지를 붙이면 설명이 짧아집니다. 화발 뱅크는 Sony가 카메라 본체, Ikegami가 패널 — 바꾸는 위치가 다릅니다. 맞춘 값은 각자의 장면 파일(scene file)로 저장해 두고 다음 촬영에서 호출합니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 8. 매칭 ===== -->
+  <section class="g-section" id="matching">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">8</span>
+      <h2>여러 대를 같은 색으로 — 매칭</h2>
+    </div>
+    <p class="g-sec-lead">카메라 한 대씩 완벽해도 서로 다르면 컷이 바뀔 때 색이 튑니다. 매칭은 <strong>‘같은 조건’을 만든 뒤 ‘한 대를 기준’으로 나머지를 붙이는</strong> 작업입니다.</p>
+
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>기준 카메라 결정</h3><p>앵커 피부가 가장 크게 보이는 카메라를 기준으로.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>조건 통일</h3><p>Gain 0dB, 감마, 셔터, ND·CC를 전 카메라 동일하게.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>같은 차트</h3><p>같은 조명 · 같은 차트를 각 카메라에 같은 크기로.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>ABB → AWB</h3><p>각 카메라에서 블랙 먼저, 그다음 화이트. 순서를 바꾸지 않습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>비교 후 미세 조정</h3><p>파형·벡터를 기준 카메라와 비교해 벗어난 카메라만 R·B 조정.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">6</span><div><h3>피부로 최종 확인</h3><p>차트가 맞아도 피부가 다르면 스킨톤 라인으로 마무리.</p></div></li>
+    </ol>
+
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">⚡</span>
+      <div><strong>현장에서 실제로 쓰는 지름길</strong><br>
+        <strong>Master/Subordinate</strong> — Sony RCP는 종속 카메라를 기준 패널의 화발 조정에 연동할 수 있습니다.<br>
+        <strong>CaptureVu</strong> — Tektronix 계측기는 카메라 출력 프레임을 저장해 두고 나중에 나란히 비교할 수 있습니다.<br>
+        <strong>Scene file</strong> — 맞춘 값을 파일로 저장해 두면 다음 촬영에서 같은 기준으로 시작합니다.</div>
+    </div>
+    <p class="g-note">Sony·Ikegami가 섞여 있으면 기준 카메라 한 대를 정하는 편이 설명이 짧아집니다. 매칭에서 흔한 실수는 ‘차트는 맞는데 피부가 다른’ 상태를 넘기는 것이고, 마지막 판단은 얼굴로 합니다.</p>
+  </section>
+
+  <!-- ===== 9. 계측기 읽는 법 ===== -->
+  <section class="g-section" id="reading">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">9</span>
+      <h2>RGB Parade · Vectorscope 읽는 법</h2>
+    </div>
+
+    <h3 class="g-sub">RGB Parade로 읽는 법</h3>
+    <p class="g-p">세 채널을 나란히 세우면 <strong>‘어느 채널이 어디서 틀어졌는지’</strong>가 한눈에 보입니다. 같은 지점의 높이와 기울기를 채널끼리 비교하는 것이 핵심입니다.</p>
+    <ul class="g-list">
+      <li><strong>바닥(0%)이 다르면</strong> — 암부에 색이 낀 상태. 렌즈를 닫고 블랙 밸런스부터.</li>
+      <li><strong>천장(95~100%)이 다르면</strong> — 하이라이트에 색이 낀 상태. 화이트 밸런스와 R·B 게인.</li>
+      <li><strong>기울기가 다르면</strong> — 중간 밝기에서 색이 이동. 화이트 셰이딩이나 매트릭스 문제.</li>
+      <li><strong>루마 필터로 교차 확인</strong> — 크로마를 끄고 루마만 보면 흰 차트에서 세 채널이 같은 파형이어야 합니다.</li>
+    </ul>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">📐</span>
+      <div><strong>파형을 읽을 때 걸리는 점</strong> — <strong>차트가 작으면</strong> 계단이 여러 겹으로 겹쳐 보여 한 줄인지 판단이 어렵습니다(차트를 화면에 크게 채움). <strong>위로 잘리면</strong> 100%를 넘어 클리핑된 상태 — 노출이나 게인을 내리고 다시 봅니다.</div>
+    </div>
+
+    <h3 class="g-sub">Vectorscope로 읽는 법</h3>
+    <p class="g-p">벡터스코프는 색의 ‘양’이 아니라 <strong>‘비율’</strong>을 보여 줍니다. 색차 신호를 X·Y로 그려, 중심에서의 방향이 색상, 거리가 채도가 됩니다.</p>
+    <ul class="g-list">
+      <li><strong>중심 = 무채색</strong> — 흰색·회색은 중심에 뭉친 점. 퍼지면 채도가 섞였다는 뜻.</li>
+      <li><strong>6개 타겟</strong> — R·Mg·B·Cy·G·Y. 컬러 패치가 각 박스에 들어오면 색이 기준대로.</li>
+      <li><strong>화발 확인</strong> — 흰 차트에서 점이 중심에 모이면 화발 정상. 흰 화면은 색이 없어야 하므로.</li>
+      <li><strong>확대 사용</strong> — 가변 게인으로 확대해야 중심에서의 작은 편향이 보입니다.</li>
+    </ul>
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">🩷</span>
+      <div><strong>피부톤 라인 (-I)</strong> — 피부는 피부색이 어둡든 밝든 벡터스코프에서 거의 같은 방향, 곧 빨강과 노랑 사이(<strong>-I 라인</strong>, 11시 방향에서 5시 방향)에 놓입니다. 이 선을 기준으로 얼굴이 어느 쪽으로 떴는지 봅니다. 노랑·초록 쪽이면 병색, 마젠타 쪽이면 상기된 색입니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 10. 다이아몬드 · 셰이딩 · 차트 ===== -->
+  <section class="g-section" id="diamond">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">10</span>
+      <h2>다이아몬드 디스플레이 · 화이트 셰이딩 · 차트</h2>
+    </div>
+
+    <h3 class="g-sub">Diamond 디스플레이</h3>
+    <ul class="g-list">
+      <li>R·G·B 신호를 두 개의 2차원 그림으로 나눠 그린 것입니다. 회색 계단이 중앙에 수직 일직선으로 서면 균형이 맞은 상태이고, 대각선 밖으로 벗어나면 컬러 범위를 넘어선(클리핑) 상태입니다.</li>
+      <li><strong>위 다이아몬드</strong> — G와 B의 조합(R 없음). 파랑 계열 오류가 여기서 보입니다.</li>
+      <li><strong>아래 다이아몬드</strong> — G와 R의 조합(B 없음). 빨강 계열 오류가 여기서 보입니다.</li>
+      <li><strong>대각선 밖</strong> — 컬러 범위를 벗어나 신호가 눌린 상태. 화이트 밸런스보다 먼저 노출·게인을 의심.</li>
+      <li><strong>화이트 확인</strong> — 회색 계단의 위(화이트)와 아래(블랙)가 모두 수직선에 맞는지 봅니다.</li>
+      <li><strong>스플릿 다이아몬드</strong> — G/B와 G/R을 분리해 그리는 보강 화면. 암부에서 생기는 작은 오류를 더 쉽게 볼 수 있어, 화이트 밸런스가 아니라 ‘루마(밝기) 조정’을 점검할 때 유용합니다.</li>
+    </ul>
+
+    <h3 class="g-sub">화이트 셰이딩</h3>
+    <p class="g-p">화면 한가운데는 맞는데 모서리가 어둡거나 색이 도는 현상입니다. 조명의 불균일과 렌즈·센서 특성이 겹쳐 생기며, 화발(한 점)과 달리 화면 전체를 맞추는 작업입니다.</p>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>조명 균일화</h3><p>무그림자 조명 상자에 차트를 놓고, 반사판으로 얼룩을 확인합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>카메라 고정</h3><p>ND 0dB, 렌즈 조리개·줌·포커스를 고정. 지브라를 95%에 두고 노출 확인.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>채널별 조정</h3><p>파형에서 블루 채널만 켜고 그린·레드를 끈 뒤 수평(Saw)·포물선(Par)을 조정, 다음 레드.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>평평해지면 저장</h3><p>화면 전체 파형이 평평해지면 값을 저장. 렌즈나 필터를 바꾸면 다시 확인.</p></div></li>
+    </ol>
+    <p class="g-note">현장에서는 조명 상자가 없으므로, 흰 차트를 화면 네 모서리와 중앙에 옮겨 가며 파형 높이가 같은지 보는 방식으로 대신합니다. 렌즈를 바꾸거나 ND·CC 필터를 갈았으면 모서리 특성이 달라지므로 그 상태에서 다시 확인합니다.</p>
+
+    <h3 class="g-sub">그레이스케일 · 컬러 차트</h3>
+    <p class="g-p">차트는 카메라와 계측기를 잇는 공통 언어입니다. 같은 조명, 같은 차트, 같은 크기로 찍어야 카메라끼리 비교가 성립합니다.</p>
+    <ul class="g-list">
+      <li><strong>회색 계단</strong> — 가운데 11단계. 밝기·감마·블랙을 동시에 판독하는 기준.</li>
+      <li><strong>컬러 패치</strong> — 둘레의 색. 벡터 타겟과 비교해 매트릭스·채도를 확인.</li>
+      <li><strong>피부 패치</strong> — 얼굴색 4종. 카메라 간 피부 매칭에 직접 사용.</li>
+      <li><strong>9단계와 11단계</strong> — 9단계 차트는 60% 반사, 11단계는 90% 반사 기준. 섞어 쓰면 비교가 어긋납니다.</li>
+    </ul>
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">🖼</span>
+      <div><strong>차트 찍을 때 지킬 것</strong> — 프레임을 차트로 채우고, 반사가 생기지 않게 조명 각도를 조정. 초점을 정확히(흐리면 패치 경계가 뭉개져 판독이 틀어짐). 카메라마다 같은 거리·같은 크기로 찍어야 비교가 됩니다. 차트 없이 찍은 화면은 ‘느낌’으로만 맞출 수 있으니, 무광 회색 카드 한 장은 가방에 넣어 두는 편이 좋습니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 11. 색교정 4축 ===== -->
+  <section class="g-section" id="gamma">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">11</span>
+      <h2>색교정 4개 축 — Lift · Gamma · Gain · Offset</h2>
+    </div>
+    <p class="g-sec-lead">계측기로 맞춘 밸런스 위에서 색을 다듬는 단계입니다. 네 축은 <strong>‘화면의 어느 밝기 구간에 영향을 주는가’</strong>로 구분합니다.</p>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>축</th><th>영향 구간</th><th>만지면</th></tr></thead>
+        <tbody>
+          <tr><td>Lift</td><td>어두운 부분</td><td>암부를 들어 올리거나 내림. 그림자 색이 바뀜</td></tr>
+          <tr><td>Gamma</td><td>중간 부분</td><td>얼굴·피부가 주로 여기 있음</td></tr>
+          <tr><td>Gain</td><td>밝은 부분</td><td>하이라이트를 밀거나 당김</td></tr>
+          <tr><td>Offset</td><td>전체</td><td>전체를 같은 양만큼. 노출을 통째로 올리는 느낌</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="g-sub">증상별로 만질 축</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>증상</th><th>만질 축</th></tr></thead>
+        <tbody>
+          <tr><td>암부가 떠 보인다</td><td>Lift (또는 마스터 블랙)</td></tr>
+          <tr><td>얼굴만 어둡다</td><td>Gamma</td></tr>
+          <tr><td>하이라이트가 날아간다</td><td>Gain</td></tr>
+          <tr><td>화면 전체가 어둡다</td><td>Offset</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">🎯</span>
+      <div><strong>네 축 모두 ‘화면 전체’에 영향을 주지만</strong>, 각각 영향이 가장 큰 밝기 구간이 다릅니다. 이걸 알고 만져야 한 곳을 고치다 다른 곳이 틀어지는 실수를 줄일 수 있습니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 12. Resolve Live ===== -->
+  <section class="g-section" id="resolve">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">12</span>
+      <h2>DaVinci Resolve Live — 현장 신호로 라이브 색 보기</h2>
+    </div>
+    <p class="g-sec-lead">현장 신호를 Resolve로 받아 라이브로 색을 보는 방식입니다. 시작 전에 프로젝트와 타임라인의 형식이 입력 신호와 맞아야 합니다.</p>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>프로젝트 형식</h3><p>Master Settings에서 해상도·프레임레이트를 입력(카메라) 신호와 동일하게.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>타임라인 먼저</h3><p>빈 타임라인을 하나 만들어 두어야 Live 화면으로 들어갈 수 있습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>입력 확인</h3><p>캡처 카드(UltraStudio 등)의 Desktop Video Setup에서 입력 신호가 잡히는지 확인.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Live 진입</h3><p>Resolve에서 Live를 열고 신호를 받아 모니터로 색을 판단.</p></div></li>
+    </ol>
+    <ul class="g-list">
+      <li><strong>프레임레이트 불일치</strong> — 화면이 끊기거나 색이 다르게 보임. 프로젝트·타임라인·입력 셋을 맞춤.</li>
+      <li><strong>모니터 기준</strong> — 색 판단은 calibrated 모니터로. 노트북 화면으로 판단하지 않음.</li>
+      <li><strong>현장 적용</strong> — 여기서 정한 값을 카메라 페인트(R·B 게인, Lift/Gamma)로 되돌려 넣어야 최종 화면에 반영됨.</li>
+    </ul>
+    <div class="g-callout g-callout--info">
+      <span class="g-ico" aria-hidden="true">🔬</span>
+      <div><strong>계측기와 다른 점</strong> — 계측기는 ‘기준에서 벗어났는가’를 수치로 보여 주고, Resolve Live는 ‘결과가 어떻게 보이는가’를 보여 줍니다. 밸런스는 계측기로, 룩은 Resolve로 나눠 쓰는 편이 안전합니다.</div>
+    </div>
+  </section>
+
+  <!-- ===== 13. 상황별 대응 ===== -->
+  <section class="g-section" id="trouble">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">13</span>
+      <h2>상황별 대응 — 증상 → 원인 → 이렇게</h2>
+    </div>
+
+    <div class="g-faq">
+      <details>
+        <summary>① AWB를 눌렀는데 NG가 뜰 때</summary>
+        <div class="g-a"><strong>증상</strong> — 버튼이 점멸하거나 NG 표시. ‘NG: HIGH LIGHT / LOW LIGHT’, ‘C.TEMP HIGH / LOW’ 같은 메시지.<br>
+          <strong>원인</strong> — ① 흰 차트가 95%를 넘어 포화 ② 너무 어둡거나 프레임에서 차트가 작음 ③ ND·CC 필터 불일치 ④ 광원 색온도가 카메라 보정 범위 밖.<br>
+          <strong>이렇게</strong> — IRIS를 낮춰 흰 부분을 90% 근처로 → 필터를 조명에 맞게 → 차트를 프레임 30% 이상, 초점 맞춰 재배치 → 다시 AWB. 계속 NG면 프리셋(3200/5600K)에서 R·B 게인 수동으로.<br>
+          <br>· <strong>고광량·저광량 NG</strong> — 흰 것이 너무 밝거나 어두울 때 나오는 대표 메시지. 노출부터 다시 잡습니다.<br>
+          · <strong>색온도 초과</strong> — 카메라 보정 범위를 넘은 경우. 매뉴얼은 필터를 바꾸라고 안내합니다.<br>
+          · <strong>90%의 이유</strong> — 100%에 붙이면 하이라이트가 눌려 색차가 사라지고, 화발 계산에 쓸 정보가 없어집니다.<br>
+          <span class="g-flow"><span class="g-ui">차트 95% · IRIS 조정</span><span class="sep">→</span><span class="g-ui">AWB 실행</span><span class="sep">→</span><span class="g-ui">확인 · 파형·벡터</span><span class="sep">→</span><span class="g-ui">NG면 R·B 수동</span></span></div>
+      </details>
+
+      <details>
+        <summary>② LED·형광등 아래에서 초록·마젠타가 돌 때</summary>
+        <div class="g-a"><strong>증상</strong> — AWB는 통과했는데 얼굴이 초록이나 마젠타로 뜨고, 벡터 점이 중앙에서 그쪽으로 벗어남.<br>
+          <strong>원인</strong> — 색온도(켈빈) 조정은 노랑-파랑만 움직입니다. 초록-마젠타는 별도 CC/tint 축입니다. LED·형광등은 스펙트럼에 구멍이 있어 눈에는 흰색, 카메라에는 다르게 보입니다(메타머리즘).<br>
+          <strong>이렇게</strong> — AWB 후 벡터스코프로 확인 → R·B 게인 미세 조정 → 그래도 남으면 CC/tint(G-M)로 초록-마젠타 보정 → 조명 자체가 원인이면 카메라 설정으로 완전히 해결되지 않으므로 조명·확산·CC 필터로.</div>
+      </details>
+
+      <details>
+        <summary>③ 야외에서 구름·해넘이로 색이 계속 바뀔 때</summary>
+        <div class="g-a"><strong>증상</strong> — 구름이 지나가면 파랗게, 해 질 무렵 주황으로. 컷마다 색이 달라 편집에서 이어 붙이기 어려움.<br>
+          <strong>원인</strong> — 태양광 색온도가 계속 변합니다. ATW는 자동으로 따라가지만, 하늘·바다가 화면을 지배하거나 극단 색온도에서는 판단이 틀어집니다.<br>
+          <strong>이렇게</strong> — A/B 뱅크를 주광용·실내용으로 나눠 저장(예: B=주광, A=인공광) → 필요하면 프리셋 5600K에서 R·B 게인만 미세 조정 → 구름이 지나간 직후 AWB 한 번, 벡터로 확인 → 일관성이 중요한 컷은 ATW 대신 고정값.</div>
+      </details>
+
+      <details>
+        <summary>④ 여러 대 중 한 대만 색감·블랙이 틀 때</summary>
+        <div class="g-a"><strong>증상</strong> — 같은 세트인데 한 카메라만 피부가 붉거나 초록, 암부가 떠 보임.<br>
+          <strong>원인</strong> — 게인·감마·셔터·필터가 다르거나, 블랙을 건너뛰고 화발만 잡았거나, 노출이 다름.<br>
+          <strong>이렇게</strong> — 기준 카메라 1대 결정 → 전 카메라 Gain 0dB·감마·셔터·필터 통일 → 같은 차트를 같은 크기로 → 각 카메라 ABB 후 AWB → 파형·벡터로 기준과 비교 → 벗어난 카메라만 R·B 조정 → 피부로 마무리.</div>
+      </details>
+
+      <details>
+        <summary>⑤ 현장에 정식 화이트 차트가 없을 때</summary>
+        <div class="g-a"><strong>증상</strong> — 차트 없이 AWB를 했더니 나중에 보니 얼굴이 파랗거나 노랗게.<br>
+          <strong>원인</strong> — 형광증백제가 든 복사용지는 흰색이 살짝 푸르게 보입니다. 유광 카드는 반사가 섞이고, 구름·흰 자동차를 기준으로 삼으면 색이 치우칩니다.<br>
+          <strong>이렇게</strong> — 무광 흰 종이나 회색 카드를 피사체와 같은 조명·같은 위치에 세우고, 프레임 30% 이상 채우고 초점을 맞춘 뒤 AWB → 벡터 중앙 확인. 회색 카드는 중간 톤에서 색이 더 진하게 측정되어 더 정확합니다.</div>
+      </details>
+
+      <details>
+        <summary>⑥ 그린 스크린 키가 지저분할 때</summary>
+        <div class="g-a"><strong>증상</strong> — 키 가장자리가 남거나 얼굴·옷에 초록이 들고, 장면마다 키 결과가 달라짐.<br>
+          <strong>원인</strong> — 스크린 조명이 균일하지 않거나, 피사체와 스크린을 같은 조명으로 처리했거나, 프레임에 그린이 많이 들어와 AWB가 흔들린 경우.<br>
+          <strong>이렇게</strong> — 스크린은 피사체와 분리해 따로 조명하고 40~50 IRE에 균일하게(파형에서 평평한 선) → 화발은 스크린을 비추는 조명 기준으로 고정값 사용 → 피사체를 스크린에서 떨어뜨려 초록 번짐·그림자 감소.</div>
+      </details>
+
+      <details>
+        <summary>⑦ 프롬프터 화면이 반사되거나 얼굴만 어두울 때</summary>
+        <div class="g-a"><strong>증상</strong> — 앵커 안경·얼굴에 프롬프터 유리 반사가 맺히거나, 프롬프터를 켜면 얼굴만 어두워 보임.<br>
+          <strong>원인</strong> — 유리 반사와 통과 광량 손실, 프롬프터 밝기와 조명의 균형 문제.<br>
+          <strong>이렇게</strong> — 프롬프터 유리에 비치는 조명 위치를 먼저 확인해 플래그·각도로 피하고, 프롬프터 밝기를 낮추거나 얼굴 조명을 올려 균형을 맞춤. 반사가 남으면 화발이 아니라 조명·각도 문제로 봅니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 14. TV·LED 월 ===== -->
+  <section class="g-section" id="led">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">14</span>
+      <h2>TV · LED 월 화면 촬영</h2>
+    </div>
+    <p class="g-sec-lead">화면은 ‘빛나는 물체’입니다. 스튜디오 조명과 색온도가 다르고, 리프레시와 픽셀 격자 때문에 색·줄무늬 문제가 함께 옵니다.</p>
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>🔵 왜 시퍼렇게</h3>
+        <p>TV·모니터는 보통 6500K 기준이고, 출고 설정은 그보다 더 푸른 경우가 많습니다. 3200K 조명 아래에서는 화면만 파랗게 뜹니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>〰 밴딩 (줄무늬)</h3>
+        <p>화면 리프레시와 셔터가 어긋나면 위아래로 흐르는 띠가 생깁니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🌊 모아레 (물결)</h3>
+        <p>화면 픽셀 격자와 센서 격자가 겹쳐 생기는 무늬. 거리·각도·초점에 따라 달라집니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🛠 이렇게</h3>
+        <p><strong>색온도</strong> — 모니터 색온도를 낮춰 스튜디오 조명에 맞추거나, 카메라를 5600K로 두고 모니터도 5600K로. 화면 밝기·콘트라스트는 카메라 다이내믹 레인지 안으로.<br>
+          <strong>밴딩</strong> — 셔터를 리프레시에 맞춤(60Hz → 1/60). ECS·클리어스캔으로 미세 조정하며 띠가 멈추는 지점을 찾고, 가능하면 프레임레이트 2배 근처를 유지.<br>
+          <strong>모아레</strong> — 거리나 줌을 10~20% 바꾸고, 2~5도 틀고, 아주 살짝 디포커스. 조리개를 조이는 방법도 보조적으로.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 15. 최종 체크리스트 ===== -->
+  <section class="g-section" id="checklist">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">15</span>
+      <h2>최종 점검 체크리스트</h2>
+    </div>
+    <p class="g-sec-lead">촬영 직전과 조명이 바뀐 직후에 이 순서만 확인하면 대부분의 사고를 막을 수 있습니다.</p>
+
+    <h3 class="g-sub">촬영 5분 전</h3>
+    <ul class="g-check">
+      <li>예열 10분 이상, Gain 0dB, 자동 조리개·자동 게인 OFF</li>
+      <li>조명에 맞는 ND·CC 필터 선택, 셔터 고정</li>
+      <li>계측기 RGB Parade + Vectorscope 두 화면</li>
+      <li>흰 차트를 피사체 자리와 같은 조명에 배치</li>
+    </ul>
+
+    <h3 class="g-sub">밸런스</h3>
+    <ul class="g-check">
+      <li>렌즈 닫고 ABB → 0% 지점 RGB 직선</li>
+      <li>흰 차트 95% → AWB → 파레이드 일직선 + 벡터 중앙 점</li>
+      <li>카메라 본체 WHT BAL이 A 또는 B (프리셋 아님)</li>
+      <li>값 저장(Scene file) 및 카메라별 색온도·R/B 게인 메모</li>
+    </ul>
+
+    <h3 class="g-sub">여러 대 · 이동 후</h3>
+    <ul class="g-check">
+      <li>기준 카메라 1대, 전 카메라 조건 통일 후 같은 차트로 비교</li>
+      <li>피부(앵커 얼굴)로 최종 확인</li>
+      <li>ND·CC를 바꿨거나 조명이 바뀌면 화발 재확인</li>
+      <li>TV·모니터가 화면에 들어오면 셔터·색온도 다시 점검</li>
+    </ul>
+
+    <div class="g-callout g-callout--ok">
+      <span class="g-ico" aria-hidden="true">📌</span>
+      <div><strong>한 줄 원칙</strong> — 블랙은 ‘바닥’, 화이트는 ‘기울기’. 자동이 실패하면 초록을 기준으로 R·B만. 확인은 항상 계측기 두 화면으로.</div>
+    </div>
+  </section>
+
+  <!-- ===== 16. 용어 ===== -->
+  <section class="g-section" id="glossary">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">16</span>
+      <h2>용어 미니 사전</h2>
+    </div>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>용어</th><th>쉬운 풀이</th><th>용어</th><th>쉬운 풀이</th></tr></thead>
+        <tbody>
+          <tr><td>화발 · 흑발</td><td>화이트 밸런스 · 블랙 밸런스의 준말</td><td>화이트 셰이딩</td><td>화면 전체(모서리까지)의 밝기·색을 고르게 맞추는 것</td></tr>
+          <tr><td>ABB · AWB</td><td>자동 블랙 · 자동 화이트 밸런스</td><td>클리핑</td><td>신호가 범위를 넘어 하이라이트가 눌려 색이 사라지는 것</td></tr>
+          <tr><td>페데스탈</td><td>블랙의 기준 높이(바닥)</td><td>화발 뱅크</td><td>화이트 밸런스 값을 A·B 등에 저장해 두고 고르는 것</td></tr>
+          <tr><td>게인</td><td>밝기 증폭. 화이트의 기울기</td><td>프리셋</td><td>3200K(텅스텐)·5600K(주광) 등 색온도 고정값</td></tr>
+          <tr><td>ND · CC 필터</td><td>빛을 줄이는 필터 · 색을 보정하는 필터</td><td>화이트 밸런스</td><td>흰 차트가 희게 보이도록 R·G·B 게인을 맞추는 것</td></tr>
+          <tr><td>RMS · IRE · dBFS</td><td>레벨을 나타내는 눈금</td><td>초록(G) 기준</td><td>세 채널 중 G는 두고 R·B만 미세 조정하는 방법</td></tr>
+          <tr><td>RGB Parade</td><td>R·G·B 파형을 나란히 배열한 파형 화면</td><td>벡터스코프</td><td>색상(방향)과 채도(거리)를 보여 주는 계측기</td></tr>
+          <tr><td>-I 라인</td><td>피부톤이 모이는 벡터스코프의 기준선</td><td>다이아몬드</td><td>R·G·B를 2차원으로 나눠 보여 주는 보조 화면</td></tr>
+          <tr><td>Gain 0dB</td><td>게인 증폭 없음 — 밸런스의 기준 조건</td><td>씬 파일</td><td>밸런스·페인트 값을 저장하는 파일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">참고 — Sony RCP-1500/1501/1530·HDC2500·PXW-Z200/HXR-NX800 매뉴얼, Ikegami OCP-300 매뉴얼, Tektronix WFM5000/7120 카메라 측정 노트, Telestream 『Color Correction for Video』, ProVideo Coalition(Art Adams), TV Technology, XDCAM-USER, Ross Video, Adobe·Maxima LED 그린스크린 자료 등 공개 기술 문서를 바탕으로 정리했습니다. 기능과 메뉴 이름은 기기·펌웨어에 따라 다를 수 있으니 장비 화면을 우선하세요.</p>
+  </section>
+
+  <footer class="g-foot">
+    <nav class="g-foot-links" aria-label="관련 링크">
+      <a href="../index.html">← 앱 포털</a>
+      <a href="index.html">📘 설명서 목록</a>
+      <a href="broadcast-basics.html">📚 방송기술 기초 입문</a>
+      <a href="sony-mvs-8000.html">🎛 소니 MVS-8000 요약</a>
+    </nav>
+    <p>주영의 홈페이지 · EFP 카메라 블랙·화이트 밸런스 (Sony RCP-1500 · Ikegami OCP-300 기준)</p>
+  </footer>
+
+</main>
+
+<script src="guide.js"></script>
+</body>
+</html>

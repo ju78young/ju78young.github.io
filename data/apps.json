@@ -95,6 +95,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/Play-Recoder",
       "issuesUrl": "https://github.com/ju78young/Play-Recoder/issues",
+      "guide": "guides/play-recoder.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v2.3.14",
         "version": "2.3.14",
@@ -478,6 +480,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/Shortmaker",
       "issuesUrl": "https://github.com/ju78young/Shortmaker/issues",
+      "guide": "guides/shortmaker.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v2.3.1",
         "version": "2.3.1",
@@ -678,6 +682,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/Master-Control-Room",
       "issuesUrl": "https://github.com/ju78young/Master-Control-Room/issues",
+      "guide": "guides/master-control-room.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v1.2.3",
         "version": "1.2.3",
@@ -888,6 +894,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/Auto-News",
       "issuesUrl": "https://github.com/ju78young/Auto-News/issues",
+      "guide": "guides/auto-news.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v2.1.8",
         "version": "2.1.8",
@@ -1083,6 +1091,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/CUSTOM-WINDOW",
       "issuesUrl": "https://github.com/ju78young/CUSTOM-WINDOW/issues",
+      "guide": "guides/custom-window.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v1.2.0",
         "version": "1.2.0",
@@ -1192,6 +1202,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/Card-remain",
       "issuesUrl": "https://github.com/ju78young/Card-remain/issues",
+      "guide": "guides/card-remain.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v1.1.0",
         "version": "1.1.0",
@@ -1280,6 +1292,8 @@
       ],
       "repoUrl": "https://github.com/ju78young/travel-budget",
       "issuesUrl": "https://github.com/ju78young/travel-budget/issues",
+      "guide": "guides/travel-budget.html",
+      "guideLabel": "📘 사용 설명서",
       "latest": {
         "tag": "v1.1.0",
         "version": "1.1.0",

@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소니 MVS-8000 사용 매뉴얼 (요약) · 주영의 홈페이지</title>
+<meta name="description" content="소니 MVS-8000 시리즈 사용 매뉴얼 요약 — Region·Snapshot·Effect·Shotbox 개념, 크로마키 원리와 Clip·Gain·Hue·Density 노브, DME와 키프레임·Path, Shotbox 만들기와 실행, 실전 박스 두 개·DME Wipe·선거토론 좌우 분할·수화 DSK, 체크리스트와 용어까지 한 장에 정리했습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="g-topbar">
+  <div class="g-wrap g-topbar-inner">
+    <a class="g-back" href="../index.html">← 앱 포털로 돌아가기</a>
+    <span class="g-top-title">소니 MVS-8000 사용 매뉴얼 (요약)</span>
+    <button class="g-theme" id="guideTheme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="g-wrap g-main">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="g-hero">
+    <div class="g-badges">
+      <span class="g-badge g-badge--app">🎛 SONY MVS-8000 시리즈</span>
+      <span class="g-badge">크로마키 · DME 키프레임 · Shotbox</span>
+      <span class="g-badge g-badge--ok">실전: 박스 두 개 · DME Wipe · 토론 분할</span>
+    </div>
+    <h1>소니 MVS-8000<br><span class="accent">사용 매뉴얼 요약</span></h1>
+    <p class="g-lead">대충은 아는데 정확한 개념이 헷갈릴 때 보는 요약입니다. <strong>Region → Snapshot → Effect → Shotbox</strong> 개념부터 크로마키 노브 원리, DME 키프레임, Shotbox 만들기·실행, 실전 시나리오(박스 두 개·DME Wipe·토론 좌우 분할·수화 DSK)까지 한 장으로 정리했어요. <strong>순서</strong>가 중요합니다 — 개별 설정(크로마키)을 먼저 완성하고, 움직임(Effect)을 만들고, 마지막에 Shotbox로 묶으세요.</p>
+
+    <div class="g-actions">
+      <a class="g-btn" href="#concept">개념 지도부터 보기 ↓</a>
+      <a class="g-btn g-btn--ghost" href="#checklist">방송 전 체크리스트</a>
+      <a class="g-btn g-btn--ghost" href="index.html">📘 설명서 목록</a>
+    </div>
+    <nav class="g-toc" aria-label="목차">
+      <a href="#concept">개념 지도</a>
+      <a href="#menu">메뉴 갈림길</a>
+      <a href="#chroma">크로마키 원리</a>
+      <a href="#chroma-fix">키 안 빠질 때</a>
+      <a href="#chroma-steps">조정 순서 11단계</a>
+      <a href="#dme">DME</a>
+      <a href="#keyframe">DME 키프레임</a>
+      <a href="#shotbox">Shotbox</a>
+      <a href="#scene1">실전 ① 박스 두 개</a>
+      <a href="#dmewipe">실전 ② DME Wipe</a>
+      <a href="#debate">실전 ③ 토론 좌우</a>
+      <a href="#wipesplit">실전 ③-2 와이프 분할</a>
+      <a href="#resizer">실전 ③-3 키 + Resizer</a>
+      <a href="#sign">실전 ④ 수화 DSK</a>
+      <a href="#checklist">체크리스트 · 문제 해결</a>
+      <a href="#glossary">용어</a>
+    </nav>
+  </section>
+
+  <!-- ===== 1. 개념 지도 ===== -->
+  <section class="g-section" id="concept">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">1</span>
+      <h2>개념 잡기 — 전체 그림은 이것 하나입니다</h2>
+    </div>
+    <div class="g-flow" aria-label="개념 지도">
+      <span class="g-ui">Region — 저장·호출하는 구역</span><span class="sep">→</span>
+      <span class="g-ui">Snapshot — 사진 한 장(한 순간의 상태)</span><span class="sep">→</span>
+      <span class="g-ui">Effect — 동영상(키프레임 + 움직임)</span><span class="sep">→</span>
+      <span class="g-ui">Shotbox — 버튼 하나로 여러 Region 동시 호출</span>
+    </div>
+    <p class="g-sec-lead" style="margin-top:12px">헷갈리는 이유는 저장 방식이 세 가지이기 때문입니다. <strong>무엇을(Region)</strong>, <strong>어떤 형태로(Snapshot/Effect)</strong>, <strong>몇 개를 묶어(Shotbox)</strong> 저장하는지 나누어 보세요.</p>
+
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>🚪 Region = 방</h3>
+        <p>집 전체를 한 번에 바꾸는 게 아닙니다. 방마다 따로 저장하고 따로 불러옵니다. <strong>M/E-1~3 · P/P · 각 Sub · User1~8 · DME1~8 · DEV1~12 · PBUS·GPI·RTR·MCRO</strong>. 어느 Region의 Snapshot인지가 항상 같이 따라다닙니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🗄 Register = 서랍 번호</h3>
+        <p>Region이 방이면 Register는 그 방 안 서랍 번호입니다. 빈 서랍은 <strong>E</strong>로 표시. 이미 쓰는 번호에 저장하면 덮어써집니다. 방송용 번호는 Lock을 걸어 두고, 작업 전에는 현재 상태를 빈 Snapshot 번호에 백업합니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>📷 Snapshot = 사진 한 장</h3>
+        <p>버스 선택, 키 ON/OFF, 크로마키 값처럼 ‘지금 이 모습’을 저장합니다. 불러오면 즉시 교체되고 움직임은 없습니다. 종류: Master Snapshot · Snapshot · Wipe Snapshot · DME Snapshot · Key Snapshot.</p>
+      </div>
+      <div class="g-card">
+        <h3>🎞 Effect = 동영상</h3>
+        <p>시간축 위에 놓인 여러 상태와 그 사이 움직임입니다. 각 순간 상태가 <strong>키프레임</strong>이고, 사이는 스위처가 자동으로 이어 줍니다(보간). 번호: Master Timeline, Effect 1-99 / 101-199 / 201-299 / 301-399.</p>
+      </div>
+      <div class="g-card">
+        <h3>🎛 Shotbox = 세트 메뉴</h3>
+        <p>Snapshot·Effect를 각각 주문하는 대신, 세트 메뉴 번호 하나로 한 번에 시키는 것입니다. 예: <code>M/E-1 → Snapshot 1</code>, <code>DME3 → Effect 1 (Auto Run)</code>, <code>User1 → Snapshot 5</code>. 설정을 새로 만드는 게 아니라 <strong>조합표</strong>입니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🧩 원본과의 관계</h3>
+        <p>원본 Snapshot/Effect를 지우면 Shotbox를 눌러도 그 부분은 무효가 됩니다. 반대로 Shotbox를 지워도 원본은 남습니다.</p>
+      </div>
+    </div>
+
+    <h3 class="g-sub">이렇게 판단하세요</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>상황</th><th>고를 것</th><th>불러오면</th></tr></thead>
+        <tbody>
+          <tr><td>장면 세팅만 되돌리면 된다</td><td><strong>Snapshot</strong></td><td>즉시 그 모습으로 교체</td></tr>
+          <tr><td>박스가 움직여야 한다</td><td><strong>Effect</strong></td><td>RUN으로 재생되며 움직임</td></tr>
+          <tr><td>장면 전환과 DME 효과가 같이 나가야 한다</td><td><strong>Shotbox</strong></td><td>여러 Region이 동시에 호출</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">실무 순서: 크로마키 완성 → Snapshot 저장 → 움직임은 Effect → 마지막에 Shotbox로 묶기.</p>
+  </section>
+
+  <!-- ===== 2. 메뉴 ===== -->
+  <section class="g-section" id="menu">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">2</span>
+      <h2>메뉴는 여기서 갈라집니다</h2>
+    </div>
+    <p class="g-sec-lead">홈 화면(Page 0011 · Home &gt; Top Menu List)에서 목적지부터 고릅니다. 화면 왼쪽 위 숫자가 Page 번호입니다.</p>
+    <div class="g-grid">
+      <div class="g-card"><h3>M/E 1</h3><p>크로마키 같은 키 설정 (Page 1111, 1115)</p></div>
+      <div class="g-card"><h3>KEY FRAME</h3><p>키프레임 시간·Path·Region (Page 6111~6117)</p></div>
+      <div class="g-card"><h3>EFF</h3><p>Effect 서랍 관리 (Page 6211)</p></div>
+      <div class="g-card"><h3>SNAP SHOT</h3><p>Snapshot 서랍 관리 (Page 6311)</p></div>
+      <div class="g-card"><h3>SHOT BOX</h3><p>조합표 만들기 (Page 6411)</p></div>
+      <div class="g-card"><h3>DME Wipe · Wipe</h3><p>전환 패턴 (Page 1161~1167 · 1151~1157)</p></div>
+    </div>
+    <p class="g-note">아래 Page 번호는 MVS-8000/A/G 메뉴 화면 기준입니다. 장비 버전에 따라 메뉴 위치가 다를 수 있으니, 화면과 다르면 장비 화면이 맞습니다.</p>
+  </section>
+
+  <!-- ===== 3. 크로마키 원리 ===== -->
+  <section class="g-section" id="chroma">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">3</span>
+      <h2>크로마키 — 원리와 노브</h2>
+    </div>
+    <p class="g-sec-lead">크로마키는 전경에서 배경색(초록/파랑)만 빼고, 그 자리에 다른 배경 영상을 넣는 키입니다. 사람을 오려 붙이는 게 아니라 <strong>색을 보고 “여기는 배경, 여기는 사람”을 가르는</strong> 것입니다. 그래서 의상에 배경색과 같은 색이 있으면 그 부분도 뚫립니다.</p>
+
+    <div class="g-flow" aria-label="크로마키 3층">
+      <span class="g-ui">① 배경 영상</span><span class="sep">+</span>
+      <span class="g-ui">② 전경 (사람 + 초록 배경)</span><span class="sep">→</span>
+      <span class="g-ui">합치면 크로마키 합성</span>
+    </div>
+
+    <h3 class="g-sub">키 신호 = 흑백 가면</h3>
+    <p class="g-p">전경 영상에서 스위처가 먼저 <strong>흑백 키 신호</strong>를 만듭니다. <strong>흰 곳 = 전경을 보여라 / 검은 곳 = 배경을 보여라</strong>. 이 가면의 경계가 깨끗해야 합성도 깨끗합니다. 조정이란 결국 이 흑백 가면의 경계를 다듬는 일입니다 — 머리카락이 사라지면 가면이 사람을 먹은 것입니다.</p>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>노브</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>Clip</td><td>어디부터 배경으로 볼지 정하는 기준선</td></tr>
+          <tr><td>Gain</td><td>경계를 얼마나 가파르게 자를지 (키 감도)</td></tr>
+          <tr><td>Hue</td><td>빼낼 색의 중심</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="g-sub">조정보다 촬영 조건이 먼저</h3>
+    <ul class="g-list">
+      <li>배경막이 고르게 조명되고 그림자·주름이 없을 것</li>
+      <li>출연자와 배경막 사이 거리를 확보해 색 번짐(스필)을 줄일 것</li>
+      <li>의상·소품에 배경색과 같은 색이 없을 것</li>
+      <li>전경 카메라와 배경 영상 모두 스위처 입력으로 들어와 있을 것</li>
+      <li>흰 샘플 박스 안에는 순수한 배경색만 — 잘 안 되면 박스를 배경막 중앙의 가장 고른 색 영역으로 옮기고 크기를 줄여 다시. 사람·그림자·가장자리는 피합니다.</li>
+    </ul>
+
+    <h3 class="g-sub">메뉴 경로</h3>
+    <div class="g-flow">
+      <span class="g-ui">Page 1111 · M/E-1 › Key1 › Type</span><span class="sep">→</span>
+      <span class="g-ui">Key Type [Chroma]</span><span class="sep">→</span>
+      <span class="g-ui">[Chroma Adjust]</span>
+    </div>
+    <p class="g-note">아래쪽 Key Fill은 보통 [Key Bus]로 둡니다. 패널의 CRK 버튼, Flexi Pad의 SMPL MARK · AUTO STRT로도 조작합니다.</p>
+
+    <h3 class="g-sub">Auto로 70% 만들기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>배경·전경 선택</h3><p>쓸 M/E의 배경(Bkgd)에 배경 영상, Key Fill 버스에 전경 카메라를 선택합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>Chroma Adjust 열기</h3><p>Page 1111에서 Key Type을 [Chroma]로 고르고 [Chroma Adjust]를 엽니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>Sample Mark</h3><p>&lt;Auto&gt; 그룹에서 [Sample Mark]를 켜면 흰 샘플 박스가 나타납니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>박스 위치·크기</h3><p>노브로 Position H/V와 Size를 맞춰 순수한 배경색만 넣습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>Auto Start</h3><p>[Auto Start]를 누릅니다. 샘플 색 기준으로 키가 자동 생성됩니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">6</span><div><h3>수동으로 다듬기</h3><p>머리카락·어깨선·반투명 부분·발밑 그림자를 확인하고 수동으로 다듬습니다.</p></div></li>
+    </ol>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>Auto는 값을 다시 잡습니다.</strong> Auto는 항상 수동 조정 전에. 다 맞춰 놓고 Auto를 다시 누르면 처음부터입니다.</div>
+    </div>
+
+    <h3 class="g-sub">노브 6개 — 돌리면 무엇이 바뀌나</h3>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>노브</th><th>돌리면</th><th>과하면</th></tr></thead>
+        <tbody>
+          <tr><td>Clip</td><td>↑ 배경을 더 많이 지움 / ↓ 전경을 더 남김</td><td>높으면 머리카락·옷이 먹힘, 낮으면 배경이 얼룩덜룩 남음</td></tr>
+          <tr><td>Gain</td><td>↑ 경계가 가팔라짐 / ↓ 부드러워짐</td><td>높으면 딱딱하게 잘림, 낮으면 경계가 뭉개짐</td></tr>
+          <tr><td>Hue</td><td>빼낼 색의 중심이 이동</td><td>엉뚱한 색이 빠짐. Auto 후엔 크게 건드리지 않기</td></tr>
+          <tr><td>Density</td><td>↑ 전경이 진해짐 / ↓ 비쳐 보임</td><td>반투명 표현이 사라짐. 보통 최대 근처</td></tr>
+          <tr><td>Filter 1~9</td><td>↑ 경계 노이즈 감소 (1은 필터 없음)</td><td>경계가 뭉개져 흐릿해짐</td></tr>
+          <tr><td>Color Cancel</td><td>옷·피부에 비친 배경색 기운이 빠짐</td><td>피부·옷 색이 죽고 회색 기운</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="g-list" style="margin-top:10px">
+      <li><strong>Clip 요령</strong> — 배경 얼룩이 사라지는 지점 직전에서 멈추세요. 머리카락이 유지되는지가 통과 기준입니다.</li>
+      <li><strong>Gain 요령</strong> — Clip을 먼저 잡고, Gain은 윤곽이 또렷해지는 만큼만. 경계가 지글거리면 Gain부터 내리세요.</li>
+      <li><strong>한 번에 한 노브만, 조금씩.</strong> 두 개를 같이 돌리면 어느 쪽 때문에 좋아졌는지 알 수 없습니다.</li>
+      <li><strong>Key Active</strong> — 켜면 합성 화면을 보며 조정, 끄면 전경만 보여 Color Cancel 조정에 씁니다.</li>
+    </ul>
+
+    <h3 class="g-sub">Color Cancel — 색 번짐 지우기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>Key Active 끄기</h3><p>전경만 보입니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>Color Cancel 켜기</h3><p>&lt;Color Cancel&gt; 그룹에서 [Color Cancel]을 켭니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>범위 맞추기</h3><p>Luminance / Saturation / Hue / Filter로 배경색 기운만 빠지게 합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Key Active 다시 켜기</h3><p>합성 화면으로 최종 확인합니다.</p></div></li>
+    </ol>
+    <p class="g-note">더 세밀하게는 [Cancel Key]를 켜 Cancel용 키의 Clip/Gain과 가장자리 위치(Key Position: H Phase, Left, Right)를 따로 조정합니다.</p>
+
+    <h3 class="g-sub">Mix Mode — 두 가지 합치는 법</h3>
+    <div class="g-grid">
+      <div class="g-card"><h3>Normal Mix</h3><p>전경과 배경을 모두 키로 잘라 합침. 일반적인 선택.</p></div>
+      <div class="g-card"><h3>Additive Mix</h3><p>배경만 잘라 자르지 않은 전경과 더함. 반투명·유리 표현에 유리. 전경의 배경 부분을 Color Cancel로 검게 만들어야 하고, 필요하면 [Plane]으로 배경 휘도 기준을 정해 그 아래를 강제로 잘라냅니다.</p></div>
+    </div>
+    <p class="g-note">전경 밝기·색은 Page 1117 Video Process에서 조정합니다.</p>
+  </section>
+
+  <!-- ===== 4. 키 안 빠질 때 ===== -->
+  <section class="g-section" id="chroma-fix">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">4</span>
+      <h2>키가 안 빠질 때 — 증상별 문제 해결</h2>
+    </div>
+
+    <div class="g-faq">
+      <details>
+        <summary>① 배경이 얼룩덜룩 남는다</summary>
+        <div class="g-a"><strong>원인 순서</strong> — 배경막 조명이 고르지 않음 → 샘플 박스가 잘못된 색을 잡음 → Clip이 낮음.<br>
+          <strong>1</strong> 배경막 조명 균일도부터 확인(그림자·주름 제거) → <strong>2</strong> 샘플 박스를 가장 고른 색으로 옮기고 [Auto Start] 다시 → <strong>3</strong> Clip을 조금씩 올리기(얼룩이 사라지는 지점 직전에서 멈춤).<br>
+          Clip부터 확 올리면 배경은 빠지지만 머리카락도 같이 먹힙니다. <strong>조명 → 샘플 → Clip</strong> 순서가 좋은 방법입니다.</div>
+      </details>
+      <details>
+        <summary>② 사람이 먹힌다 — 머리카락이 사라지거나 인물까지 투명해진다</summary>
+        <div class="g-a"><strong>원인</strong> — Clip이 높거나 Gain이 높아, 사람 가장자리까지 배경으로 오인하는 상태.<br>
+          Clip 내리기(전경을 더 남김) → Gain 내리기(경계를 부드럽게) → 전경이 비쳐 보이면 Density 올리기 + Normal Mix인지 확인 → 배경막과 출연자 거리 확보로 색 번짐 자체를 줄임. 옷의 특정 색만 뚫리면 의상 교체가 정답입니다.</div>
+      </details>
+      <details>
+        <summary>③ 가장자리가 지저분하다</summary>
+        <div class="g-a"><strong>윤곽에 파란/초록 테두리</strong> — 색 번짐 → Color Cancel 켜기, Cancel Key 가장자리 위치 조정.<br>
+          <strong>경계가 지글거림</strong> — Gain 과다·노이즈 → Gain 내리기, Filter 조금 올리기, 카메라 게인 확인.<br>
+          <strong>경계가 뭉개짐</strong> — Gain 부족·Filter 과다 → Gain 올리기, Filter 내리기.<br>
+          <strong>전경이 반투명하게 비침</strong> — Density 부족 → Density 올리기.<br>
+          <em>외우는 법: 색이 남으면 Color Cancel, 모양이 깨지면 Clip/Gain, 비치면 Density, 지글거리면 Filter.</em></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 5. 조정 순서 ===== -->
+  <section class="g-section" id="chroma-steps">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">5</span>
+      <h2>정확한 조정 순서 — 11단계</h2>
+    </div>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>#</th><th>조작</th><th>통과 기준</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>조명·거리·의상 확인</td><td>배경색이 고름, 그림자 없음</td></tr>
+          <tr><td>2</td><td>Bkgd 배경, Key Fill 전경, 키 ON</td><td>합성 화면이 나옴</td></tr>
+          <tr><td>3</td><td>Page 1111 [Chroma] → [Chroma Adjust]</td><td>조정 메뉴 열림</td></tr>
+          <tr><td>4</td><td>[Sample Mark] ON, 박스 맞춤</td><td>박스 안에 순수 배경색만</td></tr>
+          <tr><td>5</td><td>[Auto Start]</td><td>대체로 빠짐, 70% 완성</td></tr>
+          <tr><td>6</td><td>Clip 미세 조정</td><td>얼룩 사라짐 직전, 머리카락 유지</td></tr>
+          <tr><td>7</td><td>Gain 조정</td><td>또렷하되 딱딱하지 않음</td></tr>
+          <tr><td>8</td><td>Density 확인</td><td>전경이 비치지 않음</td></tr>
+          <tr><td>9</td><td>Key Active OFF → Color Cancel</td><td>배경색 기운만 빠짐</td></tr>
+          <tr><td>10</td><td>Key Active ON, Mix Mode 선택</td><td>최종 합성 확인</td></tr>
+          <tr><td>11</td><td>Snapshot으로 저장</td><td>번호 기록</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">잘 맞춘 크로마키는 그 M/E의 Snapshot으로 저장해 두세요. 다음 방송에서 조명이 같으면 불러와 미세 조정만 하면 됩니다.</p>
+  </section>
+
+  <!-- ===== 6. DME ===== -->
+  <section class="g-section" id="dme">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">6</span>
+      <h2>DME — 영상을 움직이는 장치</h2>
+    </div>
+    <p class="g-sec-lead">DME(Digital Multi Effects)는 영상을 축소·이동·회전시키는 효과 장치입니다. 키에 DME를 걸면 자막 박스나 PiP 영상을 움직일 수 있습니다. 크로마키가 “오려 붙이기”라면, DME는 오려 붙인 조각을 손으로 잡고 움직이는 것입니다.</p>
+
+    <h3 class="g-sub">키에 DME 걸기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>대상 정하기</h3><p>키 컨트롤 블록에서 대상을 정합니다. 예: <code>M/E1 + KEY1</code>.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>DME 채널 누르기</h3><p>DME1~DME8 중 쓸 채널을 누릅니다. 걸린 채널은 녹색으로 켜집니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>메뉴로도</h3><p>Page 1115, Processed Key의 DME Select에서 고릅니다. Resizer / Border·Crop은 별개 항목입니다.</p></div></li>
+    </ol>
+    <p class="g-note">Device Control 블록(트랙볼)에서 같은 채널을 선택하면 3D 변형 모드가 됩니다. Page 1161~1167의 <strong>DME Wipe</strong>는 전환 패턴이라 키프레임 DME 효과와 다릅니다.</p>
+
+    <h3 class="g-sub">조정값 — 돌리면 / 과하면</h3>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>값</th><th>올리면 / 움직이면</th><th>과하면</th></tr></thead>
+        <tbody>
+          <tr><td>Size</td><td>박스가 커짐</td><td>화면을 가리고 화질이 떨어져 보임</td></tr>
+          <tr><td>Loc X / Y</td><td>좌우 / 상하 이동</td><td>세이프 에어리어를 벗어남</td></tr>
+          <tr><td>Loc Z</td><td>앞으로 다가오는 느낌</td><td>원근 왜곡이 심해짐</td></tr>
+          <tr><td>Rot X / Y</td><td>앞뒤 / 좌우로 기울어짐</td><td>글자가 읽히지 않음</td></tr>
+          <tr><td>Rot Z</td><td>화면 안에서 빙글 회전</td><td>수평이 무너져 보임</td></tr>
+          <tr><td>Border / Edge</td><td>테두리가 생김</td><td>두꺼우면 촌스러워 보임</td></tr>
+          <tr><td>Shadow</td><td>그림자로 입체감</td><td>화면이 지저분해짐</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">자막 박스는 Rot을 거의 안 쓰는 게 안전합니다. 기울어진 글자는 읽히지 않습니다.</p>
+
+    <h3 class="g-sub">트랙볼 조작</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>버튼</th><th>트랙볼 · Z-링</th></tr></thead>
+        <tbody>
+          <tr><td>LOC XYZ</td><td>X·Y축 이동 / Z축 이동(앞뒤)</td></tr>
+          <tr><td>LOC SIZE</td><td>X·Y축 이동 / 크기 확대·축소</td></tr>
+          <tr><td>ROT</td><td>X·Y축 회전 / Z축 회전</td></tr>
+          <tr><td>AXIS LOC</td><td>회전축 위치 이동 (SRC 공간 선택 시)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">공간 선택 — LOCAL은 채널 자체 기준, GLB는 전체 공간 기준, SRC/TRGT는 원본/대상 기준입니다. 처음에는 LOCAL만으로 충분합니다. 현재 수치는 DME 메뉴 상태 화면에서 확인합니다.</p>
+  </section>
+
+  <!-- ===== 7. DME 키프레임 ===== -->
+  <section class="g-section" id="keyframe">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">7</span>
+      <h2>DME 키프레임 — 시작과 끝만 찍으면 사이는 자동</h2>
+    </div>
+    <p class="g-sec-lead">여러분은 시작 모습과 끝 모습만 키프레임으로 찍습니다. 그 사이 움직임은 스위처가 자동으로 이어 줍니다(보간). 예: 전체 화면 영상이 오른쪽 아래 작은 박스(PiP)로 줄어드는 효과.</p>
+
+    <h3 class="g-sub">키프레임 효과 만들기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>Region 선택</h3><p>Page 6117에서 Ref Region과 Region을 구분해 고르고, Page 6111에서 시간축을 확인합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>빈 레지스터 호출</h3><p><code>EFF</code>를 켜고 빈 레지스터를 호출합니다. 빈 번호는 뒤에 <strong>E</strong>가 붙습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>EDIT ENBL 켜기</h3><p>편집이 가능해집니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>시작 상태 INS</h3><p>시작 상태(전체 화면)를 만들고 <code>INS</code>를 누릅니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>끝 상태 INS</h3><p>끝 상태(작은 박스, 오른쪽 아래)를 만들고 <code>INS</code>를 누릅니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">6</span><div><h3>중간 상태 반복</h3><p>중간 상태는 반복해서 넣습니다. 현재 키프레임 앞에 넣을 때는 <code>SHIFT + INS</code>.</p></div></li>
+    </ol>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>자주 하는 실수</strong> — EDIT ENBL을 켜지 않고 INS를 누르는 것, 기존 효과 위에 덮어쓰는 것. 시작 전에 번호와 E 표시를 확인하세요.</div>
+    </div>
+
+    <h3 class="g-sub">시간 정하기</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>설정</th><th>바꾸면</th></tr></thead>
+        <tbody>
+          <tr><td>KF DUR</td><td>이 키프레임에서 다음까지 시간. 그 구간만 빨라지거나 느려짐</td></tr>
+          <tr><td>EFF DUR</td><td>효과 전체 시간. 모든 구간이 비례해 늘거나 줄어듦</td></tr>
+          <tr><td>Pause</td><td>특정 키프레임에서 멈춤. RUN을 다시 눌러야 계속</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">입력 예 — KF DUR 9초 20프레임은 <code>920</code>, EFF DUR 3분 7초 15프레임은 <code>30715</code>로 입력하고 ENTER. EDIT ENBL이 켜져 있어야 합니다. Duration 모드: Variable은 키프레임을 넣고 빼면 전체 시간이 변하고, Constant는 유지됩니다. 처음에는 Variable이 이해하기 쉽습니다.</p>
+
+    <h3 class="g-sub">Path — 움직임의 성격</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>Path</th><th>어울리는 경우</th></tr></thead>
+        <tbody>
+          <tr><td><strong>S-Curve</strong></td><td>처음·끝 느리고 중간 빠름. 대부분 방송 효과의 기본 추천</td></tr>
+          <tr><td>Spline</td><td>부드러운 곡선. Tens/Bias/Cont로 조정</td></tr>
+          <tr><td>Linear / Step / OFF</td><td>기계적 이동 / 상태만 교체 / 그 항목은 고정</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Path는 Page 6113 Key Frame &gt; Path에서 Region 그룹을 먼저 선택한 뒤 고릅니다. 상세 화면은 Loc Size / Loc XYZ / Rot / Asp / Skew / Pers / Axis Loc 행과 Curve / Tens / Bias / Cont 열로 되어 있습니다. <strong>Path를 바꾼 뒤에는 반드시 MOD를 눌러야 반영</strong>됩니다. Xpt Path의 Hold를 켜면 재생 시 입력 선택이 바뀌지 않습니다.</p>
+
+    <h3 class="g-sub">편집 버튼</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>버튼</th><th>동작</th></tr></thead>
+        <tbody>
+          <tr><td>INS</td><td>현재 상태를 키프레임으로 삽입 (SHIFT+INS는 앞쪽에)</td></tr>
+          <tr><td>MOD</td><td>현재 키프레임을 지금 상태로 수정</td></tr>
+          <tr><td>DEL</td><td>키프레임 삭제 (붙여넣기로 복구 가능)</td></tr>
+          <tr><td>COPY / PASTE</td><td>복사 후 원하는 위치에 삽입 (SHIFT+PASTE는 앞쪽에)</td></tr>
+          <tr><td>FROM TO / ALL</td><td>범위 지정해 한꺼번에 수정·복사·삭제</td></tr>
+          <tr><td>PREV KF / NEXT KF</td><td>키프레임 사이 이동</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="g-list" style="margin-top:10px">
+      <li><strong>되돌아오는 효과</strong>(박스 → 전체 화면)는 새로 만들지 말고, KF1을 복사해 끝에 붙여넣으세요.</li>
+      <li><strong>수정 순서</strong> — 호출 → EDIT ENBL → PREV/NEXT KF로 멈춤 → 변경 → MOD → RUN 확인.</li>
+    </ul>
+
+    <h3 class="g-sub">Effect 서랍과 재생 순서</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>호출</h3><p>Region 선택 → EFF ON → 번호 입력 → ENTER (Page 6211 Effect &gt; Master Timeline &gt; Store).</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>리와인드 후 RUN</h3><p>처음으로 되돌린 뒤 RUN.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>Pause</h3><p>Pause 키프레임에서는 멈춤. 다시 RUN을 눌러 계속.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- ===== 8. Shotbox ===== -->
+  <section class="g-section" id="shotbox">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">8</span>
+      <h2>Shotbox — 버튼 하나로 묶기</h2>
+    </div>
+    <div class="g-grid">
+      <div class="g-card"><h3>뉴스 오프닝 = Shotbox 1</h3><p>M/E-1 Snapshot + DME 타이틀 Effect. Auto Run ON → 누르면 바로 재생.</p></div>
+      <div class="g-card"><h3>인터뷰 PiP = Shotbox 2</h3><p>DME Effect만. Auto Run OFF → RUN 타이밍을 직접 조절.</p></div>
+    </div>
+
+    <h3 class="g-sub">Auto Run · Region 추가</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>설정</th><th>켜면 / 바꾸면</th><th>주의</th></tr></thead>
+        <tbody>
+          <tr><td>Auto Run ON</td><td>호출 즉시 Effect 재생</td><td>준비 안 된 상태에서 눌리면 바로 나감</td></tr>
+          <tr><td>Auto Run OFF</td><td>호출만 하고 대기</td><td>RUN을 잊으면 화면이 안 움직임</td></tr>
+          <tr><td>Region 추가</td><td>함께 바뀌는 범위 확대</td><td>의도치 않은 M/E까지 바뀔 수 있음</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="g-sub">Shotbox 만들기 (메뉴 — 가장 확실)</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>번호 고르기</h3><p>Page 6411 Shotbox &gt; Register &gt; Store/Recall → 번호 선택 → [Edit] → Page 6411.1. 빈 번호인지 먼저 확인(이미 쓰는 번호는 덮어써짐). 우측 노브 Shotbox Reg로도 고를 수 있습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>Region 선택</h3><p>Page 6411.1 편집 화면 위쪽 격자에서 Region(ME1~3, P/P, PBUS, GPI, RTR, Sub, USR1~8, DME1~8, DEV1~12, MCRO)을 고릅니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>Assign</h3><p>&lt;Assign&gt;에서 [Snapshot] 또는 [Effect]를 고르고 번호를 지정합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Auto Run · Store</h3><p>호출 즉시 재생하려면 [Auto Run]을 켜고, Region마다 반복한 뒤 [Store]로 저장합니다. [Undo]와 [Recall]도 같은 화면에 있습니다.</p></div></li>
+    </ol>
+
+    <h3 class="g-sub">패널로 만들고 실행하기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>SNAPSHOT 준비</h3><p><code>SNAPSHOT</code>을 켜고 Region별 Snapshot 번호를 호출해 둡니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>STORE</h3><p><code>SHOTBOX</code>를 켜고 <code>STORE</code>를 켭니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>Snapshot 저장</h3><p>Region 버튼을 켜고 Shotbox 번호 입력 후 ENTER.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Effect 저장</h3><p><code>EFF</code>를 켜고 Effect를 호출한 뒤 같은 번호에 같은 순서로 저장합니다.</p></div></li>
+    </ol>
+    <p class="g-note">Flexi Pad 방식도 비슷합니다: SHOTBOX → EDIT ENBL → STOR → Region·번호 → ENTR. 간이형 Flexi Pad는 Shotbox 조작이 안 될 수 있습니다. 실행은 <code>SHOTBOX ON</code>(RCALL 황색) → 번호 입력 → ENTER. Auto Run이 꺼져 있으면 RUN을 눌러야 하고, 빈 번호(E)를 호출하면 아무 일도 일어나지 않습니다.</p>
+
+    <h3 class="g-sub">확인 · 수정 · 삭제</h3>
+    <ul class="g-list">
+      <li><strong>확인</strong> — SHOTBOX + STORE 상태에서 SNAPSHOT을 길게 누르면 Snapshot Region, EFF를 길게 누르면 Effect Region이 표시됩니다.</li>
+      <li><strong>수정</strong> — 바꿀 Shotbox를 먼저 호출한 뒤, 등록 순서대로 내용을 바꾸고 같은 번호에 다시 저장합니다.</li>
+      <li><strong>삭제</strong> — Page 6416 Shotbox &gt; Register &gt; Delete에서 선택 후 [Delete]. Register 메뉴에는 Lock(6412) · Copy(6413) · Move(6414) · Swap(6415) · Delete(6416) · Rename(6417)이 나란히 있습니다.</li>
+      <li><strong>단축 할당</strong> — 자주 쓰는 Shotbox는 Prefs/Utility Assign(20쪽)에서 PREFS1~PREFS8에 할당할 수 있습니다.</li>
+      <li>Lock이 걸려 있으면 먼저 해제해야 수정·삭제됩니다.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 9. 실전 1 ===== -->
+  <section class="g-section" id="scene1">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">9</span>
+      <h2>실전 ① 배경 위에 박스 두 개 올리기</h2>
+    </div>
+    <p class="g-sec-lead">배경을 깔고 키 입력 2개에 각각 DME를 걸어 움직이는 방식입니다. 층으로 생각하세요 — 맨 아래 배경, 그 위에 박스 두 개, 맨 위에 자막. 박스를 움직이는 손이 DME입니다.</p>
+
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>층</th><th>맡는 것</th><th>예</th></tr></thead>
+        <tbody>
+          <tr><td>Background</td><td>맨 아래 배경</td><td>토론 배경 그래픽, 지도</td></tr>
+          <tr><td>Key1 + DME1</td><td>왼쪽 박스</td><td>CAM A (후보 1)</td></tr>
+          <tr><td>Key2 + DME2</td><td>오른쪽 박스</td><td>CAM B (후보 2)</td></tr>
+          <tr><td>Key3 / Key4</td><td>이름·로고 자막</td><td>CG (DME 안 걸음)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>한 M/E에서 DME는 최대 두 곳까지</strong>입니다. Key1·Key2에 걸면 그 M/E의 DME는 다 쓴 것입니다. 배경 전환에 DME Wipe까지 같이 쓰면 한 곳을 빼야 합니다. 그래서 자막 키에는 DME를 걸지 않는 것이 기본이고, 자막까지 움직여야 하면 다른 M/E나 P/P의 DSK를 쓰세요.</div>
+    </div>
+
+    <h3 class="g-sub">순서 1 — 배경 깔고 키 두 개 올리기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>배경</h3><p>M/E-1 Background 버스에 배경 그래픽을 고릅니다. 배경은 DME 없이 전체 화면 그대로입니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>Key Fill</h3><p>Key1 Fill에 CAM A, Key2 Fill에 CAM B를 고릅니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>키 타입</h3><p>카메라를 네모 박스로 만들려면 키 모양이 전체 흰색이어야 합니다. 키 타입은 <code>Linear/Luma</code>, Key Source는 <code>WHITE</code>. Key Source를 카메라 자신(Self)으로 두면 어두운 부분이 뚫려 박스가 깨집니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>키 ON</h3><p>Key1·Key2를 ON 합니다. 아직 DME 전이라 카메라가 전체 화면을 덮는 게 정상입니다.</p></div></li>
+    </ol>
+
+    <h3 class="g-sub">순서 2 — DME 할당 (Key1엔 DME1, Key2엔 DME2)</h3>
+    <ul class="g-list">
+      <li>키 컨트롤 블록에서 <code>M/E1 + KEY1</code>을 고르고 <code>DME1</code>을 누릅니다. <code>KEY2</code>로 바꿔 <code>DME2</code>를 누릅니다. 서로 다른 채널이어야 따로 움직입니다.</li>
+      <li>버튼 색 — 녹색=지금 키에 걸림, 황색=다른 키가 쓰는 중, 꺼짐=비어 있음. 황색 채널을 가져오려면 <code>OVER RIDE</code>를 누른 채 누릅니다(원래 키의 DME는 풀림).</li>
+    </ul>
+
+    <h3 class="g-sub">순서 3 — 두 박스를 한 Effect로 짜기</h3>
+    <p class="g-p"><strong>핵심</strong> — 채널마다 따로 짜지 말고, 한 Effect 안에 DME1·DME2를 같이 넣으세요. 그래야 동시에 움직입니다.</p>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>Region 포함</h3><p>Effect Region에 DME1과 DME2를 모두 포함시킵니다. 키 ON/OFF까지 움직이려면 M/E-1도 포함합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>빈 Effect 호출</h3><p>빈 Effect 번호를 호출하고 EDIT ENBL을 켭니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>KF1 (시작)</h3><p>두 박스를 화면 밖이나 작은 크기로 두고 INS.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>KF2 (끝)</h3><p>두 박스를 최종 위치·크기로 맞추고 INS. 한쪽만 맞추고 INS를 누르면 그 상태가 찍힙니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>시간·Path·확인</h3><p>KF DUR(예: 20프레임~1초)와 Path(S-Curve 기본)를 정하고 리와인드 후 RUN으로 확인합니다.</p></div></li>
+    </ol>
+
+    <h3 class="g-sub">순서 4 — 저장·실행</h3>
+    <p class="g-p">Snapshot(배경·키 ON/OFF·자막 세팅) + Effect(DME1·DME2 박스 움직임, Auto Run ON) → <strong>Shotbox 1번</strong>. 누르면 세팅 호출 + 박스 등장 재생. 고정 배치(움직임 없음)만 필요하면 Effect 없이 최종 위치를 Snapshot으로 저장해도 됩니다.</p>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>실수</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>Region에 DME2 누락</td><td>오른쪽 박스만 안 움직임</td></tr>
+          <tr><td>두 채널 같은 DME</td><td>박스가 같이 움직임</td></tr>
+          <tr><td>Key Source가 Self</td><td>어두운 곳이 뚫림</td></tr>
+          <tr><td>Auto Run OFF</td><td>호출만 되고 RUN을 잊음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 10. DME Wipe ===== -->
+  <section class="g-section" id="dmewipe">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">10</span>
+      <h2>실전 ② DME Wipe — 키 + DME와 헷갈리지 않기</h2>
+    </div>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th></th><th>키 + DME</th><th>DME Wipe</th></tr></thead>
+        <tbody>
+          <tr><td>하는 일</td><td>배경 위에 박스를 얹어 배치</td><td>장면 A에서 B로 넘어가는 전환</td></tr>
+          <tr><td>예</td><td>토론 좌우 박스, PiP</td><td>화면이 밀리며·접히며 바뀜</td></tr>
+          <tr><td>조작</td><td>키프레임 Effect RUN</td><td>전환 타입 DME + AUTO TRANS/페이더</td></tr>
+          <tr><td>메뉴</td><td>Page 1115</td><td>Page 1161~1167</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">키+DME는 가구 배치, DME Wipe는 방을 바꾸는 문입니다. 둘 다 DME 자원을 쓰고 한 M/E에서 두 곳까지이므로, <strong>2채널 DME Wipe와 박스 두 개를 동시에 유지할 수 없습니다.</strong></p>
+
+    <h3 class="g-sub">패턴 고르기 (Page 1161~1163)</h3>
+    <ul class="g-list">
+      <li><strong>1ch / 2ch / 3ch</strong> 선택 — 채널이 많을수록 DME를 더 씁니다.</li>
+      <li><strong>그룹</strong> — Slide/Squeeze(밀기) · Split/Door(갈라지기) · Flip Tumble(뒤집기) · Page Turn 등.</li>
+      <li><strong>패턴 그림</strong> — 그림을 눌러 선택합니다. 그림의 화살표가 움직이는 방향입니다. 처음엔 1ch Slide/Squeeze가 안전하고, 글자 화면은 Flip·Mirror에서 뒤집혀 보일 수 있습니다.</li>
+    </ul>
+
+    <h3 class="g-sub">Modify (Page 1165) — 위치·크기·자르기</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>항목</th><th>바꾸면</th></tr></thead>
+        <tbody>
+          <tr><td>Ch Select</td><td>조정할 채널 선택 (2ch는 채널마다 따로)</td></tr>
+          <tr><td>Position / Center</td><td>중심 이동(노브 H/V) / 가운데로 복귀</td></tr>
+          <tr><td>Size</td><td>일부 패턴만 가능</td></tr>
+          <tr><td>Crop</td><td>영상 자르기 (4:3 Crop = 양옆 자름)</td></tr>
+          <tr><td>Position Select</td><td>네 모서리로 한 번에 이동</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">Edge/Direction에서는 테두리와 진행 방향을 바꿉니다.</p>
+
+    <h3 class="g-sub">실행하고 저장해 두기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>전환 타입 DME</h3><p>전환 타입에서 DME를 고릅니다. 메뉴는 전환 블록의 DME 버튼을 두 번 눌러 열 수도 있습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>PST 준비</h3><p>다음 장면을 PST(프리셋) 버스에 준비하고 전환 시간을 정합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>AUTO TRANS / 페이더</h3><p>AUTO TRANS를 누르거나 페이더를 밀어 실행합니다. 페이더를 중간에 멈추면 그 상태로 고정됩니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Wipe Snapshot 저장</h3><p>마음에 드는 패턴+Modify 조합은 Page 1167 DME Wipe Snapshot에 [Store]로 저장합니다.</p></div></li>
+    </ol>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>실행 전에 확인할 것</strong> — 이 전환이 DME를 몇 채널 쓰는지. 박스 두 개(Key1·Key2 DME)가 떠 있는 M/E에서는 DME Wipe를 겹쳐 쓸 수 없습니다. 전환은 다른 M/E에서 하거나, 박스 등장 자체를 키프레임으로 만드세요.</div>
+    </div>
+  </section>
+
+  <!-- ===== 11. 토론 좌우 ===== -->
+  <section class="g-section" id="debate">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">11</span>
+      <h2>실전 ③ 쌍방토론 좌우 배치 (DME 박스)</h2>
+    </div>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>층</th><th>할당</th></tr></thead>
+        <tbody>
+          <tr><td>Background</td><td>토론 배경 그래픽 (제목은 배경에 포함하면 키 절약)</td></tr>
+          <tr><td>Key1 + DME1</td><td>왼쪽 후보 CAM</td></tr>
+          <tr><td>Key2 + DME2</td><td>오른쪽 후보 CAM</td></tr>
+          <tr><td>Key3 / Key4</td><td>이름 자막 CG (좌/우 분리하면 개별 ON/OFF 가능)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">이름 자막을 한 장 CG로 받으면 Key3 하나로 충분하고, Key4는 로고·시계용으로 남습니다. 아래 여백은 진행자 멘트·하단 자막 자리로 둡니다.</p>
+
+    <h3 class="g-sub">대칭으로 맞추는 법</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>왼쪽부터 완성</h3><p>DME1 Size를 약 45~48%로 줄이고 Loc X/Y로 왼쪽 자리에 둡니다(시작값 예시, 화면 보고 조정).</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>오른쪽 대칭</h3><p>DME2는 Size·Loc Y를 같은 값, Loc X만 부호 반대로 맞춥니다. 대칭의 핵심은 이 세 가지입니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>간격·여백 확인</h3><p>사이 간격·양쪽 여백·윗변 수평을 확인하고 세이프 에어리어 안에 둡니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Border</h3><p>Border를 얇게 주면 배경과 박스가 분리돼 보입니다. 두 채널 같은 두께·색으로.</p></div></li>
+    </ol>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>방법</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>비율 유지 축소 (기본 추천)</td><td>얼굴 안 찌그러짐. 위아래 여백 생김</td></tr>
+          <tr><td>Crop으로 양옆 자르기</td><td>박스가 세로로 길어짐. 어깨·손이 잘릴 수 있음</td></tr>
+          <tr><td>가로만 눌러 채우기</td><td>얼굴이 찌그러짐. 피하세요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">한쪽만 얼굴이 크면 DME보다 카메라 줌으로 먼저 맞추세요.</p>
+
+    <h3 class="g-sub">이름 자막까지 한 번에 나가게</h3>
+    <ul class="g-list">
+      <li>배경 + Key1/2 박스 + 이름 자막을 최종 상태로 완성합니다.</li>
+      <li>등장 움직임이 필요하면 위 실전 ①처럼 한 Effect로 짜고, 없으면 최종 상태를 Snapshot으로 저장합니다.</li>
+      <li>Shotbox에 Snapshot + Effect(Auto Run ON)를 묶습니다. 방송에선 Shotbox 버튼 하나로 토론 화면이 나갑니다.</li>
+      <li>발언자 강조가 필요하면 이름 자막 키만 ON/OFF 하거나 CG 쪽에서 색을 바꿉니다. 박스 크기를 발언마다 바꾸면 화면이 산만해집니다.</li>
+      <li>단독 발언은 전체 화면 CAM으로 컷하고, 반박·동시 반응에서만 좌우 박스로 돌아오는 구성이 보기 편합니다. Shotbox를 두 개(전체 화면용/좌우용) 만들어 두세요.</li>
+    </ul>
+    <p class="g-note">자막 CG가 P/P DSK로 나가면 M/E 키를 아낄 수 있지만, M/E 전환 시 자막이 따라오지 않으니 운용 방식을 먼저 정하세요.</p>
+  </section>
+
+  <!-- ===== 12. 와이프 분할 ===== -->
+  <section class="g-section" id="wipesplit">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">12</span>
+      <h2>실전 ③-2 와이프 분할 — 와이프 패턴 21</h2>
+    </div>
+    <p class="g-sec-lead"><strong>DME 박스는 영상을 줄입니다. 와이프는 줄이지 않고 잘라 붙입니다.</strong> 그래서 얼굴이 크게 남습니다. 왼쪽 후보는 자기 화면의 왼쪽 1/4, 오른쪽 후보는 오른쪽 3/4 지점에 잡아야 각자 자기 절반의 중앙에 옵니다. 이름 자막은 Key/DSK로 위에 얹습니다.</p>
+
+    <h3 class="g-sub">패턴 고르기 (Page 1151)</h3>
+    <ul class="g-list">
+      <li>전환 타입은 <code>WIPE</code> — DME WIPE가 아닙니다. Page 1151에서 Standard를 누르고 <strong>21번</strong> 패턴을 고릅니다.</li>
+      <li><strong>번호보다 모양을 확인하세요.</strong> 이 화면 기준 21번은 ‘중앙 사각형이 네 모서리로 확장’ 모양, 17번은 ‘중앙 세로 바가 좌우로 갈라짐’ 모양입니다. 장비·소프트웨어에 따라 기억하신 번호와 다를 수 있으니, 방송 전에 <code>TRANS PVW</code>로 중간에서 멈춘 모양을 확인하세요.</li>
+      <li>한쪽 영상이 양쪽에 중복돼 보이면 패턴 모양이 다른 것입니다. 그때는 번호가 아니라 <strong>세로 경계 한 줄</strong>이 생기는 모양으로 바꾸세요.</li>
+    </ul>
+
+    <h3 class="g-sub">중간에서 고정하는 설정값</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>항목</th><th>설정값</th></tr></thead>
+        <tbody>
+          <tr><td>전환 타입</td><td>WIPE</td></tr>
+          <tr><td>패턴 (1151)</td><td>21번 · Standard</td></tr>
+          <tr><td>Direction (1154)</td><td>Normal (좌우 반대면 Reverse) — 전환할 때마다 방향이 바뀌는 설정은 토론 고정 분할에 쓰지 않기</td></tr>
+          <tr><td>Pattern Limit (1154)</td><td>ON · 50.00%</td></tr>
+          <tr><td>Position (1155)</td><td>Center · H/V 0.00</td></tr>
+          <tr><td>Aspect · Rotation · Multi</td><td>전부 OFF</td></tr>
+          <tr><td>Border Width</td><td>시작 1.50 (1~3 조정)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">페이더를 손으로 멈추지 말고 <strong>Pattern Limit로 50%에 고정</strong>합니다.</p>
+
+    <h3 class="g-sub">분할 만들고 풀기</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>배경 A/B 준비</h3><p>Background A/B 버스에 왼쪽·오른쪽 후보 CAM을 준비합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>PTN LIMIT</h3><p>패널 <code>PTN LIMIT</code>를 켭니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>AUTO TRANS</h3><p>전환이 50%에서 멈추고 A/B 버스는 교체되지 않습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>이름 자막</h3><p>이름 자막 키를 켜고 좌우 이름이 맞는지 확인합니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>풀기</h3><p>전환을 한 번 더 합니다. 원래 화면으로 돌아갑니다.</p></div></li>
+    </ol>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>CUT 주의</strong> — 분할 상태에서 CUT을 누르면 Pattern Limit가 풀리며 즉시 전환됩니다. 마음에 들면 Page 1157 Wipe Snapshot에 [Store]로 저장해 두세요.</div>
+    </div>
+
+    <h3 class="g-sub">중앙 경계선 보더 켜기</h3>
+    <ul class="g-list">
+      <li>Page 1154 Wipe &gt; Edge/Direction에서 &lt;Edge&gt; <strong>Border</strong> 선택. Soft는 경계가 번집니다. Border Width 1.50부터 시작해 1~3 사이로 맞춥니다. 두꺼우면 얼굴을 가립니다.</li>
+      <li><strong>보더 색은 Matte 단색으로</strong> — Page 1154 &lt;Edge Fill&gt;에서 Matte 선택 → Matte Adjust → Flat Color(단색). Mix Color는 두 색이 섞입니다.</li>
+    </ul>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>추천 색</th><th>Luminance</th><th>Saturation</th><th>Hue</th></tr></thead>
+        <tbody>
+          <tr><td>흰색</td><td>100</td><td>0</td><td>무관</td></tr>
+          <tr><td>검정</td><td>0</td><td>0</td><td>무관</td></tr>
+          <tr><td>남색</td><td>35~45</td><td>60~80</td><td>약 210</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">기본은 흰색 얇은 선. 배경이 밝으면 검정·남색으로 바꾸세요. 특정 후보·정당 색은 한쪽 색으로 보일 수 있어 피하세요. Edge Fill을 Utility2 Bus로 하면 그래픽 색을 쓸 수 있지만, 버스가 바뀌면 경계색도 바뀝니다.</p>
+
+    <h3 class="g-sub">DME 박스 vs 와이프 분할</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th></th><th>DME 박스</th><th>와이프 분할</th></tr></thead>
+        <tbody>
+          <tr><td>화면</td><td>배경 위 박스 두 개</td><td>꽉 찬 좌우 반반</td></tr>
+          <tr><td>얼굴</td><td>줄어듦</td><td>크게 남음</td></tr>
+          <tr><td>자원</td><td>DME 2채널</td><td>DME 안 씀</td></tr>
+          <tr><td>움직임</td><td>키프레임 등장</td><td>고정 분할</td></tr>
+          <tr><td>조건</td><td>크기·위치 자유</td><td>카메라 프레이밍</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">배경·제목까지 보이면 DME 박스, 얼굴·반응이 주인공이면 와이프 분할입니다. <strong>왜 21번인가</strong> — 21번은 중앙에서 좌우로 열리는 세로 Barn Door라 중간에 멈추면 경계가 정확히 중앙, 각 샷이 자기 절반 중앙에 옵니다.</p>
+  </section>
+
+  <!-- ===== 13. 키 + Resizer ===== -->
+  <section class="g-section" id="resizer">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">13</span>
+      <h2>실전 ③-3 현장 방식 — 키 + Resizer (프레임 위 후보 창)</h2>
+    </div>
+    <p class="g-sec-lead">같은 영상이 양쪽에 보이는 화면은 전환을 중간에 멈춘 것이 아니라, <strong>프레임 위에 후보 키 창 두 개를 얹은 화면</strong>입니다. 구조를 한 줄로: <strong>CG 프레임(BGD) + 패턴 21 키 창 + Resizer로 얼굴 맞춤 + 스냅샷 70번 저장</strong>.</p>
+
+    <h3 class="g-sub">층 구조</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>층</th><th>맡는 일</th></tr></thead>
+        <tbody>
+          <tr><td>BGD</td><td>스틸스토어 CG. 제목·프레임·하단 띠</td></tr>
+          <tr><td>Key1</td><td>후보 한쪽. 패턴 21 키 + Resizer</td></tr>
+          <tr><td>Key2</td><td>다른 후보. Key1과 같은 패턴 21 키 + Resizer, 위치만 반대쪽</td></tr>
+          <tr><td>자막 키</td><td>이름 자막을 맨 위에 얹음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">패턴 키는 창틀 모양, Resizer는 창 안 사진의 크기·위치입니다. 둘을 따로 만지므로 얼굴을 창 중앙에 맞추기 쉽습니다.</p>
+
+    <h3 class="g-sub">만드는 순서</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>프레임 깔기</h3><p>Background 버스에 스틸스토어 CG를 깝니다. 제목과 프레임이 먼저 보입니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>Key1 Fill</h3><p>Key1 Fill에 후보 CAM을 고릅니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>패턴 21 키</h3><p>Page 1111 Key1 &gt; Type에서 Wipe Pattern 키를 고르고 21번으로 반쪽 창을 만듭니다. 버튼 표시는 장비 화면으로 확인하세요.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Resizer</h3><p>Resizer를 켜고 영상을 창 크기로 줄인 뒤 위치를 옮겨 얼굴을 창 중앙에 둡니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>Key2</h3><p>Key2에도 같은 효과를 겁니다. 패턴 21 키 + Resizer는 같고, 위치만 반대쪽 창으로 옮깁니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">6</span><div><h3>최종 확인</h3><p>키를 켜고 이름 자막을 얹은 뒤 좌우 후보 순서가 맞는지 확인합니다. 한쪽 키씩 켜서 맞추고, 마지막에 둘 다 켜서 대칭을 확인하세요.</p></div></li>
+    </ol>
+
+    <h3 class="g-sub">Resizer — 창 안 영상을 맞춥니다</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>조정</th><th>바뀌는 것</th><th>과하면</th></tr></thead>
+        <tbody>
+          <tr><td>Size</td><td>후보 영상이 커지고 작아짐</td><td>얼굴이 잘리거나 빈 공간이 생김</td></tr>
+          <tr><td>Position X</td><td>창 안에서 좌우 이동</td><td>한쪽으로 쏠려 보임</td></tr>
+          <tr><td>Position Y</td><td>창 안에서 상하 이동</td><td>머리·자막에 걸림</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="g-list" style="margin-top:10px">
+      <li><strong>맞추는 순서</strong> — ① 패턴 21 창 모양을 먼저 고정 ② Size로 얼굴 크기를 양쪽 같게 ③ Position으로 얼굴을 각 창 중앙에 ④ 반대쪽과 눈높이·크기가 같은지 비교.</li>
+      <li>가로만 줄이면 얼굴이 찌그러집니다. 가로세로 비율을 유지한 채 줄이세요.</li>
+    </ul>
+
+    <h3 class="g-sub">완성하면 스냅샷 70번에 저장</h3>
+    <ul class="g-list">
+      <li>저장 전에 BGD, 키 ON/OFF, 자막, 좌우 순서를 최종 상태로 둡니다.</li>
+      <li>70번에 기존 내용이 있는지 확인하고 Store. 덮어쓰면 이전 세팅은 사라집니다.</li>
+      <li>다른 화면으로 갔다가 70번을 Recall해 그대로 돌아오는지 시험합니다.</li>
+      <li>제목은 DME Shot이지만 저장처는 스냅샷 70번입니다. 움직임까지 한 버튼이면 Shotbox에 묶으세요.</li>
+    </ul>
+
+    <h3 class="g-sub">두 방식 비교</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th></th><th>Pattern Limit 전환</th><th>키 + Resizer</th></tr></thead>
+        <tbody>
+          <tr><td>배경</td><td>후보 A/B 버스 자체</td><td>스틸스토어 CG 프레임</td></tr>
+          <tr><td>반쪽 창</td><td>전환을 50%에서 멈춤</td><td>패턴 21 키</td></tr>
+          <tr><td>영상 크기</td><td>원본 그대로 잘림</td><td>Resizer로 줄이고 이동</td></tr>
+          <tr><td>얼굴 위치</td><td>카메라 1/4·3/4</td><td>창 중앙에 맞춤</td></tr>
+          <tr><td>제목·테두리</td><td>자막 키를 따로 얹음</td><td>CG 프레임에 포함</td></tr>
+          <tr><td>풀기</td><td>전환을 한 번 더</td><td>키 OFF 또는 다른 스냅샷</td></tr>
+          <tr><td>저장</td><td>Wipe Snapshot</td><td>스냅샷 70번</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g-table-wrap" style="margin-top:10px">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th></th><th>키 + Resizer</th><th>DME 키프레임 박스</th></tr></thead>
+        <tbody>
+          <tr><td>준비</td><td>키프레임 짤 필요 없음</td><td>키프레임을 짜야 함</td></tr>
+          <tr><td>실행</td><td>스냅샷 70번 호출 한 번</td><td>Effect RUN 또는 Shotbox</td></tr>
+          <tr><td>위치</td><td>고정돼 흔들리지 않음</td><td>값이 틀어지면 박스가 어긋남</td></tr>
+          <tr><td>프레임</td><td>CG 틀과 정확히 맞음</td><td>박스 위치를 따로 맞춰야 함</td></tr>
+          <tr><td>움직임</td><td>없음</td><td>날아 들어오기·크기 변화 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">고정 상호토론이면 Key1·Key2 패턴 21 + Resizer가 낫습니다. 날아 들어오기·발언자 확대 같은 움직이는 효과는 DME 키프레임이 필요합니다. <em>외우는 법: 고정 화면은 스냅샷, 움직이는 화면은 Effect. Limit는 전환 멈춤, 프레임 방식은 프레임 위 키 창.</em></p>
+  </section>
+
+  <!-- ===== 14. 수화 DSK ===== -->
+  <section class="g-section" id="sign">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">14</span>
+      <h2>실전 ④ 수화 DSK — 맨 위에 타원 창</h2>
+    </div>
+    <p class="g-sec-lead">DSK는 M/E 뒤에 붙는 키라, 토론 분할이 완성된 화면 맨 위에 수화를 얹을 수 있습니다. Key1·Key2를 후보에 다 써도 수화 자리를 따로 만들 수 있고, 토론 화면을 바꿔도 수화 창은 그대로 남습니다. <strong>토론은 M/E에서 만들고, 수화는 DSK로 마지막에 얹습니다.</strong></p>
+
+    <h3 class="g-sub">타원 창 만드는 순서</h3>
+    <ol class="g-steps">
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>DSK Key Fill</h3><p>DSK Key Fill에 수화 카메라를 고릅니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>원형 → 타원</h3><p>키 타입에서 패턴 키 또는 마스크로 원형 창을 고르고, Aspect를 조정해 타원으로 만듭니다. 패턴 번호·표시는 장비 화면으로 확인하세요.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>크기·위치</h3><p>Resizer로 창을 줄이고 화면 구석으로 옮깁니다. 토론 후보 얼굴과 이름 자막을 가리지 않는 쪽이 좋습니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Border</h3><p>Border를 얇게 켜면 타원 경계가 또렷해집니다. 색은 흰색 기본, 두꺼우면 손이 가려집니다.</p></div></li>
+      <li class="g-step"><span class="g-step-num" aria-hidden="true">5</span><div><h3>DSK ON</h3><p>DSK ON 하고 하단 자막·이름 자막과 겹치지 않는지 확인합니다.</p></div></li>
+    </ol>
+    <p class="g-note">스냅샷 70번에 DSK 상태가 포함되는지는 Region 설정에 따라 다릅니다. 토론 화면을 호출한 뒤 수화가 같이 돌아오는지 시험하고, 아니면 Shotbox에 DSK 쪽 스냅샷을 함께 묶으세요.</p>
+
+    <h3 class="g-sub">위치·주의 — 손이 잘리지 않게</h3>
+    <p class="g-p">수화는 얼굴만이 아니라 양손 움직임이 보여야 합니다. 창을 얼굴에 딱 맞추면 손이 타원 밖으로 나가 잘립니다.</p>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>증상</th><th>조치</th></tr></thead>
+        <tbody>
+          <tr><td>손이 잘림</td><td>창을 키우고, 수화 카메라를 넓게 잡음</td></tr>
+          <tr><td>얼굴이 작음</td><td>창을 키우되 후보·자막 가림 확인</td></tr>
+          <tr><td>자막과 겹침</td><td>반대쪽 구석으로, 또는 자막 위쪽으로 이동</td></tr>
+          <tr><td>후보를 가림</td><td>이름 자막 없는 쪽 구석으로 이동</td></tr>
+          <tr><td>경계가 지저분</td><td>Border 얇게, 수화 배경은 단색으로</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">방송 전에 수화통역사가 실제로 손을 크게 움직여 보고, 타원 안에서 손이 사라지지 않는지 확인하세요. <em>외우는 법: 토론은 M/E, 수화는 DSK, 창은 타원, 손까지 여유.</em></p>
+  </section>
+
+  <!-- ===== 15. 체크리스트 ===== -->
+  <section class="g-section" id="checklist">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">15</span>
+      <h2>방송 전 확인 · 문제 해결 · 체크리스트</h2>
+    </div>
+
+    <h3 class="g-sub">분할·현장 방식 방송 전 확인할 것</h3>
+    <ul class="g-check">
+      <li>좌우 후보 순서와 이름 자막이 일치하는지</li>
+      <li>Pattern Limit 50.00%, PTN LIMIT 켜짐인지</li>
+      <li>Direction이 Normal/Reverse 중 하나로 고정인지</li>
+      <li>보더 폭 1~3, 색이 양쪽 배경에서 보이는지</li>
+      <li>한쪽 영상이 양쪽에 중복돼 보이지 않는지</li>
+      <li>분할을 풀 때 CUT이 아니라 전환을 한 번 더 하는지</li>
+      <li>프레임 방식이면 Key1·Key2 크기·눈높이가 대칭인지, 스냅샷 70번 Recall이 되는지</li>
+    </ul>
+    <p class="g-note">외우는 법: 패턴 21 고르고, Pattern Limit 50, Border 얇게, Matte 단색.</p>
+
+    <h3 class="g-sub">박스 두 개가 이상할 때 — 문제 해결</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>증상</th><th>원인 → 조치</th></tr></thead>
+        <tbody>
+          <tr><td>한쪽 박스만 움직임</td><td>Region에 그 DME 누락 → 둘 다 포함</td></tr>
+          <tr><td>두 박스가 같이 움직임</td><td>같은 DME 채널 공유 → Key2를 다른 채널로</td></tr>
+          <tr><td>박스 어두운 곳이 뚫림</td><td>Key Source가 Self → WHITE로</td></tr>
+          <tr><td>DME 버튼이 황색이라 안 걸림</td><td>다른 키/전환이 사용 중 → 해제 후 할당</td></tr>
+          <tr><td>얼굴이 찌그러짐</td><td>가로 압축됨 → 비율 유지 축소로 되돌리기</td></tr>
+          <tr><td>DME Wipe 전환 불가</td><td>박스 두 개가 DME를 다 씀</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">흐름 한 줄: <strong>배경은 버스, 박스는 키+DME, 전환은 DME Wipe, 실행은 Shotbox.</strong> Resizer 모델(8000G 계열)은 DME 없이도 박스가 가능합니다.</p>
+
+    <h3 class="g-sub">방송 전 최종 체크리스트</h3>
+    <ul class="g-check">
+      <li><strong>크로마키</strong> — 조명 균일도, 샘플 박스, 머리카락·윤곽 테두리</li>
+      <li><strong>크로마키 Snapshot</strong> 저장 여부와 번호</li>
+      <li><strong>DME</strong> — 채널 할당(녹색 버튼), 박스가 세이프 에어리어 안인지</li>
+      <li><strong>Effect</strong> — 레지스터 번호, EFF DUR, Path(S-Curve 기본), RUN 테스트</li>
+      <li><strong>Shotbox</strong> — 번호, 포함 Region, Auto Run 켜짐/꺼짐</li>
+      <li><strong>실전</strong> — Key1=DME1·Key2=DME2 할당, Key Source WHITE, Effect Region에 두 DME 포함</li>
+      <li><strong>토론</strong> — 좌우 Size·Loc Y 동일, Loc X 부호 반대, 이름 자막 키 확인</li>
+      <li><strong>와이프 분할</strong> — 패턴 21, Limit 50%, Border·Matte 색</li>
+      <li>빈 레지스터(E) 오저장 여부, 백업 Snapshot 저장 여부</li>
+    </ul>
+    <div class="g-callout g-callout--ok">
+      <span class="g-ico" aria-hidden="true">📌</span>
+      <div><strong>한 줄 원칙</strong> — Region은 방, Snapshot은 사진, Effect는 동영상, Shotbox는 세트 메뉴.</div>
+    </div>
+  </section>
+
+  <!-- ===== 16. 용어 ===== -->
+  <section class="g-section" id="glossary">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">16</span>
+      <h2>용어 정리</h2>
+    </div>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>용어</th><th>뜻</th><th>용어</th><th>뜻</th></tr></thead>
+        <tbody>
+          <tr><td>Key Fill / Key Source</td><td>키 안에 채워지는 영상 / 키 모양을 만드는 신호</td><td>Pattern Limit / Border</td><td>전환을 정한 %에서 멈춤(분할 50%) / 경계선</td></tr>
+          <tr><td>Region / Register</td><td>저장·호출 단위(방) / 저장 칸 번호(서랍). E는 빈 칸</td><td>DSK</td><td>M/E 뒤에 붙는 키. 수화 타원 창처럼 맨 위에 얹음</td></tr>
+          <tr><td>Keyframe / Path</td><td>시간축 위의 순간 상태 / 키프레임 사이 보간 방식</td><td>Wipe Pattern Key / Resizer</td><td>패턴 모양 키 창 / 창 안 크기·위치</td></tr>
+          <tr><td>Auto Run</td><td>Shotbox 호출 즉시 Effect 재생</td><td>Clip / Gain / Hue / Density</td><td>크로마키 노브 — 기준선·경계 가파름·색 중심·전경 진하기</td></tr>
+          <tr><td>Color Cancel</td><td>전경에 비친 배경색 제거</td><td>Additive Mix</td><td>배경만 잘라 자르지 않은 전경과 더하는 합성</td></tr>
+          <tr><td>DME Wipe</td><td>DME 장면 전환 패턴 (1161~1167)</td><td>Auto Run / Shotbox</td><td>호출 즉시 재생 / Region별 번호 조합표</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">메뉴 Page 번호는 MVS-8000/A/G 기준이며, 일부 기능은 A/G 전용입니다. 패널 버튼 조작은 장비 버전·패널에 따라 다를 수 있으니 화면이 다르면 장비 화면을 우선하세요. 개념과 수치는 소니 MVS-8000 시리즈 매뉴얼을 바탕으로 정리했습니다.</p>
+  </section>
+
+  <footer class="g-foot">
+    <nav class="g-foot-links" aria-label="관련 링크">
+      <a href="../index.html">← 앱 포털</a>
+      <a href="index.html">📘 설명서 목록</a>
+      <a href="broadcast-basics.html">📚 방송기술 기초 입문</a>
+      <a href="efp-camera-balance.html">📹 EFP 카메라 밸런스</a>
+    </nav>
+    <p>주영의 홈페이지 · 소니 MVS-8000 사용 매뉴얼 요약 (크로마키 · DME 키프레임 · Shotbox)</p>
+  </footer>
+
+</main>
+
+<script src="guide.js"></script>
+</body>
+</html>
