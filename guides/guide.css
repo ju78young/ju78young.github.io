@@ -714,6 +714,56 @@ pre.g-code-block code {
   line-height: 1.65;
 }
 
+/* ---------- 본문 그림 (figure) ---------- */
+
+.g-figure {
+  margin: 14px 0 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.g-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+}
+.g-figure figcaption {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: center;
+  word-break: keep-all;
+}
+.g-figure figcaption strong { color: var(--text); font-weight: 700; }
+.g-figure--sm { max-width: 480px; margin-left: auto; margin-right: auto; }
+.g-figure--shot { max-width: 690px; margin-left: auto; margin-right: auto; }
+.g-figure-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.g-figure-row .g-figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.g-figure-row .g-figure figcaption { margin-top: auto; padding-top: 10px; }
+@media (max-width: 560px) {
+  .g-figure-row { grid-template-columns: 1fr; }
+  .g-figure { padding: 8px; border-radius: 14px; }
+  .g-figure figcaption { font-size: 13px; }
+}
+
 /* ---------- 푸터 ---------- */
 
 .g-foot {

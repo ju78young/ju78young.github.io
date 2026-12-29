@@ -27,12 +27,18 @@
   <!-- ===== 히어로 ===== -->
   <section class="g-hero">
     <div class="g-badges">
+      <span class="g-badge">📚 방송기초이론</span>
       <span class="g-badge g-badge--app">🎛 SONY MVS-8000 시리즈</span>
       <span class="g-badge">크로마키 · DME 키프레임 · Shotbox</span>
       <span class="g-badge g-badge--ok">실전: 박스 두 개 · DME Wipe · 토론 분할</span>
     </div>
     <h1>소니 MVS-8000<br><span class="accent">사용 매뉴얼 요약</span></h1>
     <p class="g-lead">대충은 아는데 정확한 개념이 헷갈릴 때 보는 요약입니다. <strong>Region → Snapshot → Effect → Shotbox</strong> 개념부터 크로마키 노브 원리, DME 키프레임, Shotbox 만들기·실행, 실전 시나리오(박스 두 개·DME Wipe·토론 좌우 분할·수화 DSK)까지 한 장으로 정리했어요. <strong>순서</strong>가 중요합니다 — 개별 설정(크로마키)을 먼저 완성하고, 움직임(Effect)을 만들고, 마지막에 Shotbox로 묶으세요.</p>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs8000-panel.jpg" alt="소니 MVS-8000 시리즈 스위처 패널 — 오른쪽 위 메뉴 모니터, 오른쪽 아래 트랙볼 조작부" width="800" height="436" loading="lazy">
+      <figcaption>MVS-8000 시리즈 패널 — 오른쪽 위가 메뉴 모니터, 아래 오른쪽이 트랙볼 구역입니다. (사진 출처: Panorama Audiovisual)</figcaption>
+    </figure>
 
     <div class="g-actions">
       <a class="g-btn" href="#concept">개념 지도부터 보기 ↓</a>
@@ -112,6 +118,16 @@
       </table>
     </div>
     <p class="g-note">실무 순서: 크로마키 완성 → Snapshot 저장 → 움직임은 Effect → 마지막에 Shotbox로 묶기.</p>
+
+    <h3 class="g-sub">화면으로 보기 — Region과 Register</h3>
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6113-region-path.jpg" alt="Page 6113 Key Frame Path 화면 — 빨간 테두리 안이 Region 버튼들" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6113</strong> · Key Frame &gt; Path — 빨간 테두리 안이 Region 버튼들입니다.</figcaption>
+    </figure>
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6311-snapshot-store.jpg" alt="Page 6311 Snapshot Store 화면 — 왼쪽 빨간 테두리가 Snapshot 종류, 가운데 표가 서랍 목록" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6311</strong> · Snapshot &gt; Master Snapshot &gt; Store — 왼쪽 빨간 테두리가 Snapshot 종류, 가운데 표가 서랍 목록입니다.</figcaption>
+    </figure>
   </section>
 
   <!-- ===== 2. 메뉴 ===== -->
@@ -130,6 +146,11 @@
       <div class="g-card"><h3>DME Wipe · Wipe</h3><p>전환 패턴 (Page 1161~1167 · 1151~1157)</p></div>
     </div>
     <p class="g-note">아래 Page 번호는 MVS-8000/A/G 메뉴 화면 기준입니다. 장비 버전에 따라 메뉴 위치가 다를 수 있으니, 화면과 다르면 장비 화면이 맞습니다.</p>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page0011-home-top-menu.jpg" alt="Page 0011 Home Top Menu List 화면 — KEY FRAME, EFF, SNAP SHOT, SHOT BOX가 빨간 테두리로 표시" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 0011</strong> · Home &gt; Top Menu List — 빨간 테두리 줄이 KEY FRAME / EFF / SNAP SHOT / SHOT BOX입니다.</figcaption>
+    </figure>
   </section>
 
   <!-- ===== 3. 크로마키 원리 ===== -->
@@ -176,6 +197,11 @@
     </div>
     <p class="g-note">아래쪽 Key Fill은 보통 [Key Bus]로 둡니다. 패널의 CRK 버튼, Flexi Pad의 SMPL MARK · AUTO STRT로도 조작합니다.</p>
 
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1111-key-type-chroma.jpg" alt="Page 1111 Key1 Type 화면 — Key Type의 Chroma, Chroma Adjust 버튼이 빨간 테두리로 표시" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 1111</strong> · M/E-1 &gt; Key1 &gt; Type — 빨간 테두리: 위가 [Chroma], 아래가 [Chroma Adjust]입니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">Auto로 70% 만들기</h3>
     <ol class="g-steps">
       <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>배경·전경 선택</h3><p>쓸 M/E의 배경(Bkgd)에 배경 영상, Key Fill 버스에 전경 카메라를 선택합니다.</p></div></li>
@@ -211,6 +237,11 @@
       <li><strong>Key Active</strong> — 켜면 합성 화면을 보며 조정, 끄면 전경만 보여 Color Cancel 조정에 씁니다.</li>
     </ul>
 
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-chroma-gain-diagram.png" alt="Gain 조절 효과 도식 — Gain 낮음은 경계가 뭉개지고, 적정은 또렷하고 자연스럽고, Gain 높음은 딱딱하게 잘림" width="1062" height="464" loading="lazy">
+      <figcaption>Gain 조절 효과 — 낮으면 경계가 뭉개지고, 적정이면 또렷하고 자연스럽고, 높으면 딱딱하게 잘립니다. Gain ↓는 경계를 부드럽게, Gain ↑는 경계를 가파르게 만듭니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">Color Cancel — 색 번짐 지우기</h3>
     <ol class="g-steps">
       <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>Key Active 끄기</h3><p>전경만 보입니다.</p></div></li>
@@ -226,6 +257,11 @@
       <div class="g-card"><h3>Additive Mix</h3><p>배경만 잘라 자르지 않은 전경과 더함. 반투명·유리 표현에 유리. 전경의 배경 부분을 Color Cancel로 검게 만들어야 하고, 필요하면 [Plane]으로 배경 휘도 기준을 정해 그 아래를 강제로 잘라냅니다.</p></div>
     </div>
     <p class="g-note">전경 밝기·색은 Page 1117 Video Process에서 조정합니다.</p>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1117-video-process.jpg" alt="Page 1117 M/E-1 Key1 Video Process 화면 — Video Process와 Unity 버튼" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 1117</strong> · M/E-1 &gt; Key1 &gt; Video Process — 전경의 밝기·색을 조정하는 화면입니다.</figcaption>
+    </figure>
   </section>
 
   <!-- ===== 4. 키 안 빠질 때 ===== -->
@@ -300,6 +336,11 @@
       <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>메뉴로도</h3><p>Page 1115, Processed Key의 DME Select에서 고릅니다. Resizer / Border·Crop은 별개 항목입니다.</p></div></li>
     </ol>
     <p class="g-note">Device Control 블록(트랙볼)에서 같은 채널을 선택하면 3D 변형 모드가 됩니다. Page 1161~1167의 <strong>DME Wipe</strong>는 전환 패턴이라 키프레임 DME 효과와 다릅니다.</p>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1115-processed-key-dme.jpg" alt="Page 1115 Processed Key 화면 — DME 1~8 선택 버튼이 빨간 테두리로 표시" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 1115</strong> · M/E-1 &gt; Key1 &gt; Processed Key — 빨간 테두리가 DME 1~8 선택입니다. Resizer / Border·Crop은 별개 항목입니다.</figcaption>
+    </figure>
 
     <h3 class="g-sub">조정값 — 돌리면 / 과하면</h3>
     <div class="g-table-wrap">
@@ -381,6 +422,11 @@
     </div>
     <p class="g-note">Path는 Page 6113 Key Frame &gt; Path에서 Region 그룹을 먼저 선택한 뒤 고릅니다. 상세 화면은 Loc Size / Loc XYZ / Rot / Asp / Skew / Pers / Axis Loc 행과 Curve / Tens / Bias / Cont 열로 되어 있습니다. <strong>Path를 바꾼 뒤에는 반드시 MOD를 눌러야 반영</strong>됩니다. Xpt Path의 Hold를 켜면 재생 시 입력 선택이 바뀌지 않습니다.</p>
 
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6113-path-detail.jpg" alt="Page 6113.13 Key Frame Path 상세 화면 — Loc Size부터 Curve, Tens, Bias, Cont까지의 행과 열" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6113.13</strong> · Key Frame &gt; Path 상세 — Loc Size / Loc XYZ / Rot / Asp / Skew / Pers / Axis Loc 행과 Curve / Tens / Bias / Cont 열입니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">편집 버튼</h3>
     <div class="g-table-wrap">
       <table class="g-table g-table--narrow">
@@ -406,6 +452,11 @@
       <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>리와인드 후 RUN</h3><p>처음으로 되돌린 뒤 RUN.</p></div></li>
       <li class="g-step"><span class="g-step-num" aria-hidden="true">3</span><div><h3>Pause</h3><p>Pause 키프레임에서는 멈춤. 다시 RUN을 눌러 계속.</p></div></li>
     </ol>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6211-effect-store.jpg" alt="Page 6211 Effect Master Timeline Store 화면 — 왼쪽 빨간 테두리가 Master Timeline과 Effect 1-99, 101-199, 201-299, 301-399" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6211</strong> · Effect &gt; Master Timeline &gt; Store — 왼쪽 빨간 테두리가 Master Timeline / Effect 1-99 / 101-199 / 201-299 / 301-399입니다.</figcaption>
+    </figure>
   </section>
 
   <!-- ===== 8. Shotbox ===== -->
@@ -439,6 +490,15 @@
       <li class="g-step"><span class="g-step-num" aria-hidden="true">4</span><div><h3>Auto Run · Store</h3><p>호출 즉시 재생하려면 [Auto Run]을 켜고, Region마다 반복한 뒤 [Store]로 저장합니다. [Undo]와 [Recall]도 같은 화면에 있습니다.</p></div></li>
     </ol>
 
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6411-shotbox-store-recall.jpg" alt="Page 6411 Shotbox Register Store/Recall 화면 — Edit 버튼이 빨간 테두리로 표시" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6411</strong> · Shotbox &gt; Register &gt; Store/Recall — 빨간 테두리가 [Edit] 버튼입니다. 번호 선택 → [Edit] → Page 6411.1.</figcaption>
+    </figure>
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6411-1-shotbox-edit.jpg" alt="Page 6411.1 Shotbox 편집 화면 — Region 격자와 Assign, Auto Run, Store 줄이 빨간 테두리로 표시" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6411.1</strong> 편집 화면 — 위쪽 격자가 Region(ME1~3, P/P, PBUS, GPI, RTR, Sub, USR1~8, DME1~8, DEV1~12, MCRO), 빨간 테두리가 Assign / Auto Run / Store 줄입니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">패널로 만들고 실행하기</h3>
     <ol class="g-steps">
       <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>SNAPSHOT 준비</h3><p><code>SNAPSHOT</code>을 켜고 Region별 Snapshot 번호를 호출해 둡니다.</p></div></li>
@@ -456,6 +516,11 @@
       <li><strong>단축 할당</strong> — 자주 쓰는 Shotbox는 Prefs/Utility Assign(20쪽)에서 PREFS1~PREFS8에 할당할 수 있습니다.</li>
       <li>Lock이 걸려 있으면 먼저 해제해야 수정·삭제됩니다.</li>
     </ul>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page6414-shotbox-register-move.jpg" alt="Page 6414 Shotbox Register Move 화면 — Register No와 Register No 1 두 목록 사이에 화살표가 있는 이동 화면" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 6414</strong> · Shotbox &gt; Register &gt; Move — Register 메뉴에는 Lock(6412) · Copy(6413) · Move(6414) · Swap(6415) · Delete(6416) · Rename(6417)이 나란히 있습니다.</figcaption>
+    </figure>
   </section>
 
   <!-- ===== 9. 실전 1 ===== -->
@@ -547,6 +612,11 @@
       <li><strong>패턴 그림</strong> — 그림을 눌러 선택합니다. 그림의 화살표가 움직이는 방향입니다. 처음엔 1ch Slide/Squeeze가 안전하고, 글자 화면은 Flip·Mirror에서 뒤집혀 보일 수 있습니다.</li>
     </ul>
 
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1161-dmewipe-pattern.jpg" alt="Page 1161 DME Wipe 1ch 화면 — 패턴 번호 1001부터의 아이콘 격자와 Slide/Squeeze 등 그룹 버튼" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 1161</strong> · M/E-1 &gt; DME Wipe &gt; 1ch — 위가 패턴 번호(1001~), 아래가 패턴 그룹, 맨 아래가 1ch/2ch/3ch · Edge/Direction · Modify · Snapshot입니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">Modify (Page 1165) — 위치·크기·자르기</h3>
     <div class="g-table-wrap">
       <table class="g-table g-table--narrow">
@@ -561,6 +631,11 @@
       </table>
     </div>
     <p class="g-note">Edge/Direction에서는 테두리와 진행 방향을 바꿉니다.</p>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1165-dmewipe-modify.jpg" alt="Page 1165 DME Wipe Modify 화면 — Position, Center, Size, Crop Mode, Position Select, Ch Select 버튼" width="641" height="473" loading="lazy">
+      <figcaption><strong>Page 1165</strong> · M/E-1 &gt; DME Wipe &gt; Modify — Position / Center / Size, Crop Mode, Position Select, Ch Select가 보입니다.</figcaption>
+    </figure>
 
     <h3 class="g-sub">실행하고 저장해 두기</h3>
     <ol class="g-steps">
@@ -639,6 +714,11 @@
       <li>한쪽 영상이 양쪽에 중복돼 보이면 패턴 모양이 다른 것입니다. 그때는 번호가 아니라 <strong>세로 경계 한 줄</strong>이 생기는 모양으로 바꾸세요.</li>
     </ul>
 
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1151-wipe-pattern21.jpg" alt="Page 1151 Wipe Main Pattern 화면 — 21번 패턴이 빨간 테두리, 17번 패턴이 노란 테두리로 표시" width="813" height="595" loading="lazy">
+      <figcaption><strong>Page 1151</strong> · M/E-1 &gt; Wipe &gt; Main Pattern — 빨간 테두리 = 21번, 노란 테두리 = 17번입니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">중간에서 고정하는 설정값</h3>
     <div class="g-table-wrap">
       <table class="g-table g-table--narrow">
@@ -685,6 +765,11 @@
       </table>
     </div>
     <p class="g-note">기본은 흰색 얇은 선. 배경이 밝으면 검정·남색으로 바꾸세요. 특정 후보·정당 색은 한쪽 색으로 보일 수 있어 피하세요. Edge Fill을 Utility2 Bus로 하면 그래픽 색을 쓸 수 있지만, 버스가 바뀌면 경계색도 바뀝니다.</p>
+
+    <figure class="g-figure g-figure--shot">
+      <img src="assets/sony-mvs-8000/mvs-page1154-wipe-edge-border.jpg" alt="Page 1154 Wipe Edge/Direction 화면 — Pattern Limit, Border, Matte/Matte Adjust가 빨간 테두리로 표시" width="816" height="595" loading="lazy">
+      <figcaption><strong>Page 1154</strong> · Wipe &gt; Edge/Direction — 빨간 테두리가 Pattern Limit, Border, Matte/Matte Adjust입니다.</figcaption>
+    </figure>
 
     <h3 class="g-sub">DME 박스 vs 와이프 분할</h3>
     <div class="g-table-wrap">
@@ -902,7 +987,7 @@
     <nav class="g-foot-links" aria-label="관련 링크">
       <a href="../index.html">← 앱 포털</a>
       <a href="index.html">📘 설명서 목록</a>
-      <a href="broadcast-basics.html">📚 방송기술 기초 입문</a>
+      <a href="broadcast-basics.html">📚 방송기초이론</a>
       <a href="efp-camera-balance.html">📹 EFP 카메라 밸런스</a>
     </nav>
     <p>주영의 홈페이지 · 소니 MVS-8000 사용 매뉴얼 요약 (크로마키 · DME 키프레임 · Shotbox)</p>

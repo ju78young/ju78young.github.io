@@ -27,6 +27,7 @@
   <!-- ===== 히어로 ===== -->
   <section class="g-hero">
     <div class="g-badges">
+      <span class="g-badge">📚 방송기초이론</span>
       <span class="g-badge g-badge--app">📹 EFP 카메라 페인트</span>
       <span class="g-badge">Sony RCP-1500 · Ikegami OCP-300</span>
       <span class="g-badge g-badge--ok">계측기 RGB Parade · Vectorscope</span>
@@ -183,6 +184,11 @@
       <li><strong>직선과 계단</strong> — 한 레벨이면 직선, 그레이스케일 차트면 계단. 계단이 고르지 않으면 그 구간이 틀어진 것입니다.</li>
     </ul>
 
+    <figure class="g-figure g-figure--sm">
+      <img src="assets/efp-camera-balance/efp-waveform-structure.png" alt="파형 디스플레이 구조 도식 — 세로축 진폭(Amplitude), 가로축 시간(Timing), 0% 블랙·100% 화이트 기준선" width="257" height="177" loading="lazy">
+      <figcaption>파형 디스플레이 구조 (그림 1a) — 세로축 <strong>진폭(Amplitude)</strong>, 가로축 <strong>시간(Timing)</strong>. 0%가 블랙, 100%가 화이트(700mV) 기준선입니다.</figcaption>
+    </figure>
+
     <h3 class="g-sub">벡터스코프</h3>
     <ul class="g-list">
       <li><strong>중심</strong> — 채도 0(무채색). 흰색·회색은 중심에 점으로 모입니다.</li>
@@ -195,6 +201,11 @@
       <span class="g-ico" aria-hidden="true">🔎</span>
       <div><strong>판독 순서</strong> — 1 <strong>블랙</strong>: 렌즈 닫고 0% 지점의 RGB 직선 · 2 <strong>화이트</strong>: 흰 차트에서 95% 지점의 RGB 직선 + 벡터 중앙 한 점 · 3 <strong>색</strong>: 차트 컬러 패치가 벡터 타겟에 올라오는지.</div>
     </div>
+
+    <figure class="g-figure">
+      <img src="assets/efp-camera-balance/efp-waveform-white-95.jpg" alt="흰 차트를 95%에 맞춘 RGB 파형 — 세 채널이 95% 선에서 고르게 놓인 계측기 화면" width="1200" height="914" loading="lazy">
+      <figcaption>흰 차트를 95%에 맞춘 RGB 파형 (원본 교육자료 촬영분) — 95%는 하이라이트가 눌려 색차가 사라지지 않는 상한선입니다.</figcaption>
+    </figure>
   </section>
 
   <!-- ===== 5. Sony RCP-1500 ===== -->
@@ -357,6 +368,17 @@
       <div><strong>파형을 읽을 때 걸리는 점</strong> — <strong>차트가 작으면</strong> 계단이 여러 겹으로 겹쳐 보여 한 줄인지 판단이 어렵습니다(차트를 화면에 크게 채움). <strong>위로 잘리면</strong> 100%를 넘어 클리핑된 상태 — 노출이나 게인을 내리고 다시 봅니다.</div>
     </div>
 
+    <div class="g-figure-row">
+      <figure class="g-figure">
+        <img src="assets/efp-camera-balance/efp-waveform-parade-before.jpg" alt="쉐이딩 전 RGB Parade 파형 — 세 채널의 높이와 기울기가 어긋난 상태" width="257" height="193" loading="lazy">
+        <figcaption><strong>쉐이딩 전</strong> — 채널마다 높이와 기울기가 어긋나 있습니다.</figcaption>
+      </figure>
+      <figure class="g-figure">
+        <img src="assets/efp-camera-balance/efp-waveform-parade-after.jpg" alt="쉐이딩 조정 후 RGB Parade 파형 — 세 채널이 같은 높이와 기울기로 정리된 상태" width="256" height="192" loading="lazy">
+        <figcaption><strong>쉐이딩 후</strong> — 세 채널의 높이와 기울기가 함께 정리됩니다.</figcaption>
+      </figure>
+    </div>
+
     <h3 class="g-sub">Vectorscope로 읽는 법</h3>
     <p class="g-p">벡터스코프는 색의 ‘양’이 아니라 <strong>‘비율’</strong>을 보여 줍니다. 색차 신호를 X·Y로 그려, 중심에서의 방향이 색상, 거리가 채도가 됩니다.</p>
     <ul class="g-list">
@@ -388,8 +410,30 @@
       <li><strong>스플릿 다이아몬드</strong> — G/B와 G/R을 분리해 그리는 보강 화면. 암부에서 생기는 작은 오류를 더 쉽게 볼 수 있어, 화이트 밸런스가 아니라 ‘루마(밝기) 조정’을 점검할 때 유용합니다.</li>
     </ul>
 
+    <div class="g-figure-row">
+      <figure class="g-figure">
+        <img src="assets/efp-camera-balance/efp-diamond-normal.jpg" alt="다이아몬드 디스플레이 정상 상태 — 회색 계단이 중앙 수직 일직선으로 선 화면" width="257" height="192" loading="lazy">
+        <figcaption><strong>정상 (그림 6)</strong> — 회색 계단이 중앙 수직선에 서 있습니다.</figcaption>
+      </figure>
+      <figure class="g-figure">
+        <img src="assets/efp-camera-balance/efp-diamond-off.jpg" alt="다이아몬드 디스플레이에서 한쪽으로 벗어난 상태 — 계단이 대각선 밖으로 기운 화면" width="257" height="193" loading="lazy">
+        <figcaption><strong>한쪽으로 벗어난 상태 (그림 7)</strong> — 대각선 밖으로 나가 신호가 눌린 모습입니다.</figcaption>
+      </figure>
+    </div>
+
     <h3 class="g-sub">화이트 셰이딩</h3>
     <p class="g-p">화면 한가운데는 맞는데 모서리가 어둡거나 색이 도는 현상입니다. 조명의 불균일과 렌즈·센서 특성이 겹쳐 생기며, 화발(한 점)과 달리 화면 전체를 맞추는 작업입니다.</p>
+
+    <div class="g-figure-row">
+      <figure class="g-figure">
+        <img src="assets/efp-camera-balance/efp-shading-before.png" alt="화이트 셰이딩 전 — 가운데는 밝고 모서리로 갈수록 어두운 회색 화면" width="480" height="270" loading="lazy">
+        <figcaption><strong>쉐이딩 전</strong> — 모서리로 갈수록 어둡습니다.</figcaption>
+      </figure>
+      <figure class="g-figure">
+        <img src="assets/efp-camera-balance/efp-shading-after.png" alt="화이트 셰이딩 후 — 화면 전체가 고른 회색으로 정리된 화면" width="480" height="270" loading="lazy">
+        <figcaption><strong>쉐이딩 후</strong> — 화면 전체가 고릅니다.</figcaption>
+      </figure>
+    </div>
     <ol class="g-steps">
       <li class="g-step"><span class="g-step-num" aria-hidden="true">1</span><div><h3>조명 균일화</h3><p>무그림자 조명 상자에 차트를 놓고, 반사판으로 얼룩을 확인합니다.</p></div></li>
       <li class="g-step"><span class="g-step-num" aria-hidden="true">2</span><div><h3>카메라 고정</h3><p>ND 0dB, 렌즈 조리개·줌·포커스를 고정. 지브라를 95%에 두고 노출 확인.</p></div></li>
@@ -400,6 +444,11 @@
 
     <h3 class="g-sub">그레이스케일 · 컬러 차트</h3>
     <p class="g-p">차트는 카메라와 계측기를 잇는 공통 언어입니다. 같은 조명, 같은 차트, 같은 크기로 찍어야 카메라끼리 비교가 성립합니다.</p>
+
+    <figure class="g-figure">
+      <img src="assets/efp-camera-balance/efp-chart-chromadumonde.jpg" alt="DSC Labs ChromaDuMonde 컬러 차트 — 둘레의 컬러 패치, 가운데 11단계 회색 계단, 피부 패치 4종" width="1200" height="739" loading="lazy">
+      <figcaption>DSC Labs ChromaDuMonde (원본 교육자료 촬영분) — 둘레 컬러 패치, 가운데 11단계 회색 계단, 피부 패치 4종.</figcaption>
+    </figure>
     <ul class="g-list">
       <li><strong>회색 계단</strong> — 가운데 11단계. 밝기·감마·블랙을 동시에 판독하는 기준.</li>
       <li><strong>컬러 패치</strong> — 둘레의 색. 벡터 타겟과 비교해 매트릭스·채도를 확인.</li>
@@ -632,7 +681,7 @@
     <nav class="g-foot-links" aria-label="관련 링크">
       <a href="../index.html">← 앱 포털</a>
       <a href="index.html">📘 설명서 목록</a>
-      <a href="broadcast-basics.html">📚 방송기술 기초 입문</a>
+      <a href="broadcast-basics.html">📚 방송기초이론</a>
       <a href="sony-mvs-8000.html">🎛 소니 MVS-8000 요약</a>
     </nav>
     <p>주영의 홈페이지 · EFP 카메라 블랙·화이트 밸런스 (Sony RCP-1500 · Ikegami OCP-300 기준)</p>

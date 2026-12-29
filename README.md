@@ -11,7 +11,7 @@ assets/portal-intro.mp4     대표 소개 영상 (4대 방송 프로그램 통�
 assets/portal-intro-thumb.jpg  대표 소개 영상 포스터 (1280×720)
 guides/guide.css            가이드 페이지 공용 스타일 (앱 포털 방송국 다크 테마와 같은 색값)
 guides/guide.js             가이드 페이지 공용 스크립트 (테마 토글 · 명령어 복사 버튼 · 탭)
-guides/index.html           설명서 · 설치 가이드 허브 (앱 8종 + macOS + 교육·기초 3종)
+guides/index.html           설명서 · 설치 가이드 허브 (앱 8종 + macOS + 방송기초이론 3종)
 guides/macos-first-run.html macOS 처음 실행 가이드 (xattr·codesign·chmod 복사 버튼)
 guides/livecg-casparcg.html  LiveCG Studio + CasparCG 설치·업데이트 가이드
 guides/play-recoder.html    Play-Recoder 사용 설명서
@@ -21,7 +21,7 @@ guides/auto-news.html       Auto-News 사용 설명서
 guides/custom-window.html   윈도우 커스텀 빌더 사용 설명서
 guides/card-remain.html     법카 잔여계산기 사용 설명서
 guides/travel-budget.html   여행비 정산기 사용 설명서
-guides/broadcast-basics.html  방송기술 기초 입문 (공개 입문 가이드)
+guides/broadcast-basics.html  방송기초이론 (공개 입문 가이드)
 guides/efp-camera-balance.html EFP 카메라 블랙·화이트 밸런스 (RCP-1500·OCP-300 기준)
 guides/sony-mvs-8000.html   소니 MVS-8000 사용 매뉴얼 요약 (크로마키·DME·Shotbox)
 data/apps.json              프로그램 스냅샷(기존 데이터, 참고용)
