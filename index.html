@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="light">
+<html lang="ko" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -353,6 +353,77 @@ button.mini-video-poster{cursor:pointer}
 .install-step strong{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35}
 .install-step p{margin-top:4px;color:var(--muted);font-size:14.5px;line-height:1.5}
 .install-step em{font-style:normal;font-weight:700;color:var(--text)}
+
+/* ===== 방송국 다크 테마 + 벤토 (2026-12-29) ===== */
+:root,html[data-theme="dark"],html[data-theme="light"]{
+  color-scheme:dark;
+  --bg:#07090d; --surface:#10141c; --surface2:#171e2a;
+  --text:#f2f5fa; --muted:#9aa7ba; --line:#28324a;
+  --blue:#ff454e; --blue-dark:#e8323a; --blue-soft:#2a1620;
+  --shadow:0 10px 30px rgba(0,0,0,.45); --radius:16px;
+  --grad:linear-gradient(120deg,#e8323a,#b91c2e);
+  --glass:rgba(16,20,28,.88); --glow:0 18px 44px rgba(0,0,0,.6);
+  --pgm:#e8323a; --pvw:#22c55e;
+}
+body{background:var(--bg)}
+body::before{background:
+  radial-gradient(620px 380px at 8% -8%,rgba(232,50,58,.20),transparent 65%),
+  radial-gradient(560px 360px at 95% 2%,rgba(34,197,94,.13),transparent 65%),
+  var(--bg)}
+.topbar{background:rgba(7,9,13,.92);border-bottom:2px solid var(--pgm)}
+.brand-mark{background:var(--pgm);box-shadow:0 6px 18px rgba(232,50,58,.45);border-radius:8px}
+.main-nav button.is-active{background:var(--pgm);box-shadow:0 6px 18px rgba(232,50,58,.4)}
+.hero h1 .accent{background:none;-webkit-background-clip:initial;color:var(--pgm)}
+.stat{background:var(--surface);border:1px solid var(--line)}
+.stat strong{background:none;-webkit-background-clip:initial;color:#fff}
+.stat:nth-child(1) strong{color:var(--pgm)}
+.stat:nth-child(2) strong{color:var(--pvw)}
+.dl-btn{background:var(--pgm);box-shadow:0 8px 22px rgba(232,50,58,.35)}
+.dl-btn:hover{background:#c81f28}
+.section-title::before{background:var(--pgm)}
+.feature-card,.app-card,.post-card,.intro-video,.mini-card,.install-card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.chip{background:var(--surface)}
+.chip.is-active{background:var(--pgm);border-color:var(--pgm);box-shadow:0 6px 18px rgba(232,50,58,.35)}
+.search-box input{background:var(--surface)}
+.search-box input:focus{border-color:var(--pgm);box-shadow:0 0 0 4px rgba(232,50,58,.18)}
+.badge-free{background:#123524;color:#4ade80}
+.detail-label{color:var(--pvw)}
+.detail-list li::before,.mini-list li::before{background:var(--pvw)}
+.guide-btn,.row-guide{color:#4ade80;border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08)}
+.guide-btn:hover,.row-guide:hover{border-color:var(--pvw);background:rgba(34,197,94,.16)}
+.step-num{background:var(--pgm);box-shadow:0 6px 14px rgba(232,50,58,.35)}
+.blog-hero{background:linear-gradient(135deg,#0b3d22,#14532d 60%,#10141c);border:1px solid rgba(34,197,94,.4)}
+footer{background:#0a0d13}
+/* ON AIR 바 */
+.onair-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px;font-weight:800}
+.onair-badge{display:inline-flex;align-items:center;gap:8px;background:var(--pgm);color:#fff;
+  padding:7px 16px;border-radius:8px;letter-spacing:.14em;font-size:15px;box-shadow:0 0 22px rgba(232,50,58,.55)}
+.onair-badge::before{content:"";width:10px;height:10px;border-radius:99px;background:#fff;animation:onairBlink 1.2s steps(2,start) infinite}
+@keyframes onairBlink{50%{opacity:.25}}
+.live-clock{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#fff;
+  background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 14px}
+.tally-legend{display:inline-flex;gap:12px;color:var(--muted);font-size:14px;font-weight:700}
+.tally-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tally-legend .t-pgm{background:var(--pgm)} .tally-legend .t-pvw{background:var(--pvw)}
+/* 벤토 대표 그리드 + 탈리 */
+.feature-grid{grid-template-columns:repeat(3,1fr)}
+.feature-card{position:relative;overflow:hidden}
+.feature-card:nth-child(1),.feature-card:nth-child(4){grid-column:span 2}
+@media(max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-card:nth-child(1),.feature-card:nth-child(4){grid-column:span 2}}
+@media(max-width:680px){.feature-grid{grid-template-columns:1fr}
+  .feature-card:nth-child(1),.feature-card:nth-child(4){grid-column:span 1}}
+.feature-card::before{position:absolute;top:12px;left:12px;z-index:3;color:#fff;font-weight:800;
+  font-size:13px;letter-spacing:.08em;padding:4px 11px;border-radius:6px;background:rgba(0,0,0,.65)}
+.feature-card:nth-child(1)::before{content:"CH1 · PGM";background:var(--pgm);box-shadow:0 0 16px rgba(232,50,58,.6)}
+.feature-card:nth-child(2)::before{content:"CH2 · PVW";background:#15803d}
+.feature-card:nth-child(3)::before{content:"CH3 · PVW";background:#15803d}
+.feature-card:nth-child(4)::before{content:"CH4 · PVW";background:#15803d}
+.feature-card:nth-child(1){border:2px solid var(--pgm)}
+.feature-card:nth-child(n+2){border-top:3px solid var(--pvw)}
+.video-thumb{border:1px solid var(--line);border-radius:12px}
+.main-nav button{border-radius:10px}
+@media(prefers-reduced-motion:reduce){.onair-badge::before{animation:none}}
 </style>
 </head>
 <body>
@@ -381,6 +452,8 @@ button.mini-video-poster{cursor:pointer}
   <!-- ===== 홈 ===== -->
   <section class="page is-active" id="page-home">
     <div class="hero">
+      <div class="onair-bar"><span class="onair-badge">ON AIR</span><span class="live-clock" id="liveClock" aria-label="현재 시각">--:--:--</span><span class="tally-legend"><span><i class="t-pgm"></i>PGM</span><span><i class="t-pvw"></i>PVW</span></span></div>
+      
       <h1>방송 현장에서 쓰는 프로그램을<br><span class="accent">직접 만들어 무료로</span> 공개해요</h1>
       <p>안녕하세요, 주영입니다. 방송 재생·자막 송출·쇼츠 편집·SDI 감시까지, 현장에서 필요해서 만든 프로그램 8종, 피클(Pickle) 앱에서 쓰는 미니앱 6종, 여행 영상과 블로그 글을 한곳에 모았어요.</p>
       <div class="hero-stats" aria-label="한눈에 보기">
@@ -834,6 +907,13 @@ APPS.forEach(function(a){
   new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
 })();
 
+</script>
+
+<script>
+(function(){var el=document.getElementById('liveClock');if(!el)return;
+function tick(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};
+el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
+tick();setInterval(tick,1000);})();
 </script>
 </body>
 </html>
