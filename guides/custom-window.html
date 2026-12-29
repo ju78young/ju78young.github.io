@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윈도우 커스텀 빌더 사용 설명서 · 주영의 홈페이지</title>
+<meta name="description" content="윈도우 커스텀 빌더 v1.2.0 사용 설명서 — Windows 11/10 무인 설치 제작기. 4단계 마법사, Ventoy USB 1분 컷과 전체 커스텀 ISO, 추천 오픈소스 유틸 선택, 수동 IP·기본 앱 정리, 설치 로그와 문제 해결까지 정리했습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="g-topbar">
+  <div class="g-wrap g-topbar-inner">
+    <a class="g-back" href="../index.html">← 앱 포털로 돌아가기</a>
+    <span class="g-top-title">윈도우 커스텀 빌더 사용 설명서</span>
+    <button class="g-theme" id="guideTheme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="g-wrap g-main">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="g-hero">
+    <div class="g-badges">
+      <span class="g-badge g-badge--app">윈도우 커스텀 빌더 v1.2.0</span>
+      <span class="g-badge">Windows 10 / 11 (64bit)</span>
+      <span class="g-badge g-badge--ok">무료</span>
+    </div>
+    <h1>윈도우 커스텀 빌더<br><span class="accent">사용 설명서</span></h1>
+    <p class="g-lead"><strong>체크만 하면 내 입맛대로 설치되는 윈도우 11 / 10 무인 설치 제작기</strong>예요. 초보자도 순서대로 따라 하는 <strong>4단계 마법사</strong>로, USB 하나만 꽂으면 USB 상태를 스스로 확인하고 <strong>Ventoy USB 1분 컷</strong>으로 설정과 프로그램만 빠르게 담습니다(전체 커스텀 ISO를 만드는 방식도 그대로). 체크한 프로그램은 윈도우 설치가 끝나고 처음 로그온할 때 조용히 설치됩니다.</p>
+
+    <div class="g-actions">
+      <a class="g-btn" href="https://github.com/ju78young/CUSTOM-WINDOW/releases/latest" target="_blank" rel="noopener">최신 릴리즈 다운로드 ↗</a>
+      <a class="g-btn g-btn--ghost" href="https://github.com/ju78young/CUSTOM-WINDOW" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </div>
+    <nav class="g-toc" aria-label="목차">
+      <a href="#install">설치 · 준비물</a>
+      <a href="#wizard">4단계 마법사</a>
+      <a href="#features">주요 기능</a>
+      <a href="#limits">하는 일 · 하지 않는 일</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+  </section>
+
+  <!-- ===== 1. 설치 ===== -->
+  <section class="g-section" id="install">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">1</span>
+      <h2>설치 · 준비물</h2>
+    </div>
+    <p class="g-sec-lead">설치형은 파이썬이 없어도 바로 창이 뜹니다(파이썬 3.12 + tkinter 함께 설치). 설치에는 관리자 권한이 필요 없고, <strong>ISO를 제작할 때만</strong> 한 번 요청합니다.</p>
+
+    <ol class="g-steps">
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>설치형 (권장)</h3>
+          <p>릴리즈에서 <code>WinCustomBuilder-Setup-v1.2.0.exe</code>를 받아 더블클릭합니다. 내 계정 폴더(<code>%LOCALAPPDATA%\WinCustomBuilder</code>)에 설치되고 바탕화면·시작 메뉴 바로가기와 제거 프로그램이 함께 만들어집니다.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>실행</h3>
+          <p>바탕화면의 <strong>윈도우 커스텀 빌더</strong> 아이콘을 누르고, 관리자 권한을 묻으면 <span class="g-ui">예</span>를 누릅니다(ISO 제작에 필요한 권한이라 열 때 한 번 묻습니다. 아니오를 눌러도 창은 열립니다).</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>무설치(소스 판)</h3>
+          <p>설치 없이 쓰려면 <code>WinCustomBuilder-v1.2.0.zip</code>을 받아 압축을 풀고 <code>실행.bat</code>을 더블클릭합니다(파이썬이 없으면 자동 설치).</p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="g-sub">준비물</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>운영체제</td><td>Windows 10 / 11 (64bit)</td></tr>
+          <tr><td>원본 ISO</td><td>마이크로소프트 공식 Windows 11 또는 10 ISO</td></tr>
+          <tr><td>여유 공간</td><td>25GB 이상 (원본 ISO + 작업 폴더 + 결과 ISO)</td></tr>
+          <tr><td>권한</td><td>ISO 제작 시 관리자 권한 (설치에는 필요 없음)</td></tr>
+          <tr><td>USB</td><td>16GB 이상, NTFS 포맷</td></tr>
+          <tr><td>기타</td><td>ISO 제작 도구(<code>oscdimg.exe</code>)가 없으면 Microsoft ADK 배포 도구를 자동으로 내려받아 설치합니다(인터넷 필요)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 2. 4단계 마법사 ===== -->
+  <section class="g-section" id="wizard">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">2</span>
+      <h2>4단계 마법사 — 순서대로 따라 하기</h2>
+    </div>
+    <p class="g-sec-lead">단계마다 “지금 뭘 하면 되는지” 안내가 있고, 위 단계 단추로 아무 단계나 바로 갈 수 있습니다.</p>
+
+    <ol class="g-steps">
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>1단계 · 방식·원본 (USB 자동 점검)</h3>
+          <p>USB(16GB 이상)를 꽂고 <span class="g-ui">⚡ Ventoy USB 1분 컷 (추천)</span>을 고른 뒤 USB를 선택합니다. ① Ventoy 준비 ② 순정 윈도우 ISO ③ 준비 완료가 모두 ✅가 되면 <span class="g-ui">다음 단계</span>.</p>
+          <p>없으면 <span class="g-ui">Ventoy 공식 최신판 받아서 실행</span> · <span class="g-ui">윈도우 11 ISO 받기</span> 단추가 바로 나옵니다. 전체 ISO를 만들려면 <span class="g-ui">💿 전체 커스텀 ISO 만들기</span>를 고르고 원본 ISO를 선택하세요.</p>
+          <div class="g-callout g-callout--warn">
+            <span class="g-ico" aria-hidden="true">⚠️</span>
+            <div><strong>Ventoy 부팅 메뉴에서 <code>Boot in normal mode</code>를 고르세요.</strong> 그래야 <code>autounattend.xml</code>이 정상 동작합니다.</div>
+          </div>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>2단계 · 프로그램 고르기</h3>
+          <p>처음이면 <span class="g-ui">⭐ 추천 필수 유틸 한 번에 선택</span>만 누르면 됩니다 — 전부 오픈소스 7종: <strong>ONLYOFFICE · Notepad++ · VLC · ImageGlass · 7-Zip · PowerToys · LocalSend</strong>. 더 넣고 싶으면 문서·오피스 / 미디어 / 사진 편집 / 최적화·유틸 / 클라우드·기타 분류에서 체크합니다.</p>
+          <p class="g-note">회사·기관 프로그램은 <span class="g-ui">추가설치 폴더 열기</span>에 <code>.exe</code>·<code>.msi</code>를 넣으면 목록에 나타납니다. 역할이 겹치는 앱(7-Zip ↔ NanaZip, VLC ↔ 팟플레이어 등)은 하나만 고르도록 안내합니다.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>3단계 · 윈도우·IP 설정</h3>
+          <p>윈도우 판(Pro / Home), 계정 이름, 컴퓨터 이름, 정리할 기본 앱을 확인합니다. 필요하면 <strong>수동 IP(유선 랜)</strong>를 켜고 IP·서브넷 마스크·게이트웨이·DNS를 넣습니다.</p>
+          <p class="g-note">형식이 틀리거나 게이트웨이가 다른 대역이면 ISO를 만들기 전에 알려 줍니다. USB 루트의 <code>network.ini</code>가 ISO에 넣은 값보다 먼저 적용되므로, PC마다 ISO를 다시 만들지 않고 메모장으로 IP만 바꿀 수 있습니다. 적용에 실패하면 자동 IP(DHCP)로 되돌리고 설치는 계속합니다 — 결과는 <code>C:\SetupLogs\network.log</code>, 바탕화면 ‘네트워크 다시 설정’ 바로 가기로 다시 실행.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">4</span>
+        <div>
+          <h3>4단계 · 요약·제작</h3>
+          <p>요약을 보고 <span class="g-ui">🚀 제작 시작</span>. Ventoy 방식은 1분 안에 USB에 들어가고, 전체 ISO 방식은 ISO 파일이 만들어집니다.</p>
+        </div>
+      </li>
+    </ol>
+
+    <h3 class="g-sub">Ventoy USB 1분 컷이 하는 일</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>USB에 들어가는 것</th><th>역할</th></tr></thead>
+        <tbody>
+          <tr><td><code>autounattend.xml</code></td><td>무인 설치 응답 파일 (첫 로그온에 USB의 <code>Setup\bootstrap.ps1</code> 실행)</td></tr>
+          <tr><td><code>ventoy\ventoy.json</code> · <code>ventoy\autounattend.xml</code></td><td>auto_install 플러그인 — 지정한 순정 ISO와 응답 파일 연결 (기존 ventoy.json이 있으면 다른 설정은 보존하고 합칩니다)</td></tr>
+          <tr><td><code>Setup\</code></td><td><code>install_apps.ps1</code> · <code>remove_bloat.ps1</code> · <code>set_network.ps1</code> · <code>bootstrap.ps1</code></td></tr>
+          <tr><td><code>ExtraApps\</code> · <code>network.ini</code></td><td>고른 유틸 설치 파일 · 수동 IP 값 (USB 루트 파일이 가장 먼저 읽힘)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">윈도우 설치 후 첫 로그온에 <code>bootstrap.ps1</code>이 USB를 찾아 <code>C:\Setup</code>으로 복사한 뒤 <strong>네트워크 → 기본 앱 정리 → 프로그램 설치</strong>를 차례로 실행합니다. 로그는 <code>C:\SetupLogs\</code>에 남습니다.</p>
+  </section>
+
+  <!-- ===== 3. 주요 기능 ===== -->
+  <section class="g-section" id="features">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">3</span>
+      <h2>주요 기능</h2>
+    </div>
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>⚡ Ventoy USB 1분 컷</h3>
+        <p>Ventoy USB에 순정 윈도우 ISO를 한 번 넣어 두면, 설정·유틸만 1분 만에 USB에 쏙 넣습니다. USB를 고르면 Ventoy 준비·순정 ISO·준비 완료를 프로그램이 스스로 확인해 ✅/⬜로 보여 줍니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🧰 무인 설치 응답 파일 자동 생성</h3>
+        <p>한국어, 대한민국 표준시, 로컬 관리자 계정 자동 생성, TPM·RAM·보안부팅 검사 우회, MS 계정 우회(BypassNRO), 첫 로그온 자동 로그인까지 선택한 대로 만들어집니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🧹 윈도우 기본 앱 정리</h3>
+        <p>OneDrive, Xbox, Bing, Teams, Clipchamp, Copilot 등 26종 중 체크한 항목만 제거합니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>⚙ 프로그램마다 설치 방식</h3>
+        <p>목록에 설치 파일 종류(MSI · Inno Setup · NSIS · 알 수 없음)를 표시하고, 프로그램마다 <strong>자동 설치 / 직접 설치 / 복사만</strong>을 고릅니다. 무인 옵션(예: <code>/S</code>)도 직접 넣을 수 있고, 알 수 없는 파일은 시험 실행하지 않고 기본이 ‘직접 설치’입니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>⬇ 병렬 내려받기 · 중복 방지</h3>
+        <p>여러 유틸을 동시에(최대 4개) 받고 이미 받은 파일은 0초에 재사용합니다. <code>추가설치</code> 폴더에 같은 앱이 있으면 목록에 “✅ 추가설치 폴더에 이미 있음”으로 표시하고 중복으로 넣지 않습니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🔌 수동 IP · USB 사후 추가</h3>
+        <p>수동 IP는 첫 로그온에 프로그램 설치보다 먼저 적용됩니다. ISO를 구운 뒤에도 USB 루트의 <code>ExtraApps</code> 폴더에 설치 파일을 넣으면 설치 때 자동으로 설치됩니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>📋 프리셋</h3>
+        <p><code>사무용_추천</code>, <code>순정_최소설치</code>가 들어 있고, 내 설정(네트워크·설치 방식·무인 옵션 포함)을 이름 붙여 저장할 수 있습니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🩺 설치 실패 대비</h3>
+        <p>자동 설치가 실패한 프로그램은 <code>C:\SetupLogs\install_apps.log</code>에 남고, 설치 파일은 바탕화면의 <strong>직접 설치</strong> 폴더로 옮겨 두어 직접 실행할 수 있습니다. 프로그램마다 제한 시간은 기본 10분(큰 프로그램 20분)입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. 하는 일 / 하지 않는 일 ===== -->
+  <section class="g-section" id="limits">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">4</span>
+      <h2>하는 일 · 하지 않는 일</h2>
+    </div>
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>✅ 하는 일</h3>
+        <p>원본 ISO는 그대로 두고 무인 설치 응답 파일과 스크립트만 더해 새 ISO·USB를 만듭니다(원본 이미지를 뜯어고치지 않아 오류가 적습니다). 선택한 프로그램을 첫 로그온에 조용히 설치하고, 실패하면 로그를 남기고 ‘직접 설치’ 폴더로 모아 둡니다. 선택한 수동 IP를 유선 랜에만 적용하고, 선택한 기본 앱만 제거합니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🚫 하지 않는 일</h3>
+        <p>윈도우 <strong>정품 인증을 우회하지 않습니다</strong>(정품 키나 디지털 라이선스로 인증해야 함). 원본 ISO 파일을 수정·삭제하지 않고, 체크한 것만 설치하며, 개인정보를 모으거나 보내지 않습니다. 인터넷은 내려받기와 공식 페이지 열기에만 씁니다.</p>
+      </div>
+    </div>
+    <div class="g-callout g-callout--warn">
+      <span class="g-ico" aria-hidden="true">⚠️</span>
+      <div><strong>주의 — ‘디스크 0번 자동 포맷’은 그 디스크의 모든 데이터를 지웁니다.</strong> 중요한 자료가 있는 PC에서는 ‘직접 고르기(안전)’를 쓰고 백업 후 진행하세요.</div>
+    </div>
+    <p class="g-note">이용 조건 — 무료로 배포되며 개인·회사·학교·공공기관에서 모두 쓸 수 있고, 만든 ISO의 사용·배포·판매에 제한이 없습니다. 윈도우와 윈도우 ISO는 마이크로소프트의 것입니다.</p>
+  </section>
+
+  <!-- ===== 5. FAQ ===== -->
+  <section class="g-section" id="faq">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">5</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="g-faq">
+      <details>
+        <summary>Ventoy 방식과 전체 ISO 방식 중 뭘 고르면 되나요?</summary>
+        <div class="g-a">자주 윈도우를 설치한다면 <strong>Ventoy USB 1분 컷</strong>이 빠르고 간단합니다. 한 번만 부팅용 ISO 파일이 필요하다면 <strong>전체 커스텀 ISO 만들기</strong>를 고르세요. ISO 제작 도구(<code>oscdimg.exe</code>)가 없으면 Microsoft ADK 배포 도구를 자동으로 내려받아 설치합니다(인터넷 필요).</div>
+      </details>
+      <details>
+        <summary>USB를 골랐는데 준비 완료가 ✅가 안 돼요.</summary>
+        <div class="g-a">1단계의 ① Ventoy 준비 ② 순정 윈도우 ISO ③ 준비 완료 세 항목의 ⬜를 확인하세요. 없으면 <span class="g-ui">Ventoy 공식 최신판 받아서 실행</span>·<span class="g-ui">윈도우 11 ISO 받기</span> 단추로 채울 수 있습니다. 부팅할 때는 Ventoy 메뉴에서 <code>Boot in normal mode</code>를 고릅니다.</div>
+      </details>
+      <details>
+        <summary>설치한 윈도우는 정품 인증이 되나요?</summary>
+        <div class="g-a">이 프로그램은 <strong>정품 인증을 우회하지 않습니다</strong>. 설치한 윈도우는 정품 키나 디지털 라이선스로 인증해야 합니다.</div>
+      </details>
+      <details>
+        <summary>프로그램이 자동으로 설치되지 않았어요.</summary>
+        <div class="g-a"><code>C:\SetupLogs\install_apps.log</code>에서 성공·실패와 걸린 시간을 확인하세요. 자동 설치가 실패한 파일은 바탕화면의 <strong>직접 설치</strong> 폴더로 옮겨 두었으니 직접 실행하면 됩니다. 설치 방식을 <strong>직접 설치·복사만</strong>으로 바꿔 다시 만들 수도 있습니다.</div>
+      </details>
+      <details>
+        <summary>수동 IP가 적용되지 않았어요.</summary>
+        <div class="g-a"><code>C:\SetupLogs\network.log</code>를 확인하세요. 적용에 실패하면 자동 IP(DHCP)로 되돌리고 설치는 계속됩니다. USB 루트의 <code>network.ini</code>가 ISO 값보다 먼저 읽히므로 메모장으로 IP만 고쳐 다시 실행할 수 있고, 바탕화면의 ‘네트워크 다시 설정’ 바로 가기로 다시 적용합니다.</div>
+      </details>
+      <details>
+        <summary>원본 ISO 파일이 바뀌거나 지워지나요?</summary>
+        <div class="g-a">아니요. 원본 ISO는 수정·삭제하지 않고, 무인 설치 응답 파일과 스크립트만 더해 새 ISO·USB를 만듭니다.</div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="g-foot">
+    <nav class="g-foot-links" aria-label="관련 링크">
+      <a href="../index.html">← 앱 포털</a>
+      <a href="index.html">📘 설명서 목록</a>
+      <a href="https://github.com/ju78young/CUSTOM-WINDOW/releases/latest" target="_blank" rel="noopener">최신 릴리즈 ↗</a>
+      <a href="https://github.com/ju78young/CUSTOM-WINDOW" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </nav>
+    <p>주영의 홈페이지 · 윈도우 커스텀 빌더 사용 설명서 (v1.2.0 기준)</p>
+  </footer>
+
+</main>
+
+<script src="guide.js"></script>
+</body>
+</html>

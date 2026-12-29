@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설명서 · 설치 가이드 모음 · 주영의 홈페이지</title>
+<meta name="description" content="주영이 만든 무료 프로그램 8종의 사용 설명서와 설치 가이드를 한곳에 모았습니다 — LiveCG Studio CasparCG 설치 가이드, Play-Recoder, 쇼츠메이커, SDI Monitor, Auto-News, 윈도우 커스텀 빌더, 법카 잔여계산기, 여행비 정산기, 그리고 macOS 처음 실행 가이드.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="g-topbar">
+  <div class="g-wrap g-topbar-inner">
+    <a class="g-back" href="../index.html">← 앱 포털로 돌아가기</a>
+    <span class="g-top-title">설명서 · 설치 가이드 모음</span>
+    <button class="g-theme" id="guideTheme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="g-wrap g-main">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="g-hero">
+    <div class="g-badges">
+      <span class="g-badge g-badge--app">📘 설명서 모음</span>
+      <span class="g-badge">PC · Mac 6종</span>
+      <span class="g-badge">안드로이드 2종</span>
+      <span class="g-badge g-badge--ok">🍎 macOS 가이드</span>
+    </div>
+    <h1>설명서 ·<br><span class="accent">설치 가이드 모음</span></h1>
+    <p class="g-lead">직접 만든 무료 프로그램 8종의 <strong>사용 설명서와 설치 가이드</strong>를 한곳에 모았어요. 처음 쓰는 앱의 카드를 누르면 설치 순서·주요 기능·문제 해결까지 한 장으로 볼 수 있습니다. 맥에서 앱이 열리지 않으면 맨 위 <strong>macOS 처음 실행 가이드</strong>를 먼저 보세요.</p>
+    <nav class="g-toc" aria-label="목차">
+      <a href="#macos">🍎 macOS 처음 실행</a>
+      <a href="#desktop">PC · Mac 프로그램</a>
+      <a href="#mobile">안드로이드 앱</a>
+    </nav>
+  </section>
+
+  <!-- ===== macOS 처음 실행 가이드 ===== -->
+  <section class="g-section" id="macos">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">🍎</span>
+      <h2>macOS 처음 실행 가이드 — 먼저 보세요</h2>
+    </div>
+    <p class="g-sec-lead">맥에서 <strong>“손상되었기 때문에 열 수 없습니다”</strong> 또는 <strong>“확인되지 않은 개발자”</strong> 경고가 뜬다면, 앱이 고장 난 것이 아니라 macOS가 붙인 격리 표시 때문입니다. 터미널 명령어에 <strong>원클릭 복사 버튼</strong>을 달아 두었어요.</p>
+    <a class="g-mac-banner" href="macos-first-run.html">
+      <span class="g-ico" aria-hidden="true">🍎</span>
+      <span class="g-mac-banner-text">
+        <strong>macOS 처음 실행 가이드 열기 — 앱별 명령어 바로 복사</strong>
+        <small>.dmg → 응용 프로그램 옮기기 · xattr · codesign · chmod +x · 시스템 설정 → 개인정보 보호 및 보안 → 확인 없이 열기</small>
+      </span>
+      <span class="g-arrow" aria-hidden="true">열기 →</span>
+    </a>
+  </section>
+
+  <!-- ===== PC · Mac 프로그램 ===== -->
+  <section class="g-section" id="desktop">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">1</span>
+      <h2>PC · Mac 프로그램 (6종)</h2>
+    </div>
+    <p class="g-sec-lead">내려받아 설치해서 쓰는 프로그램입니다. <span class="g-tag g-tag--mac">🍎 macOS</span> 표시가 있는 앱은 Apple Silicon 맥용 <code>.dmg</code>를 함께 배포해요.</p>
+
+    <div class="g-grid">
+      <a class="g-card g-card--link" href="play-recoder.html">
+        <div class="g-card-top"><span class="g-icon" aria-hidden="true">▶</span>
+          <div><h3>Play-Recoder</h3><div class="g-card-sub">방송 VTR 재생 · PGM/PVW 스위처</div></div></div>
+        <p>재생목록을 VCR처럼 넘기는 방송 재생 프로그램. Enter·Space PGM/PVW 스위처, DeckLink SDI 녹화, 하이퍼덱 전송.</p>
+        <div class="g-tagrow"><span class="g-tag">Windows</span><span class="g-tag g-tag--mac">🍎 macOS</span><span class="g-tag g-tag--blue">v2.4.0</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+
+      <a class="g-card g-card--link" href="livecg-casparcg.html">
+        <div class="g-card-top"><span class="g-icon" aria-hidden="true">CG</span>
+          <div><h3>LiveCG Studio</h3><div class="g-card-sub">뉴스·예능 자막 · 로고 CG 송출</div></div></div>
+        <p>DeckLink Fill/Key로 자막·로고·시계·날씨를 송출하는 CG 프로그램. <strong>CasparCG 백그라운드 연동</strong> 설치·업데이트 가이드.</p>
+        <div class="g-tagrow"><span class="g-tag">Windows</span><span class="g-tag g-tag--blue">v1.8.0</span><span class="g-tag">CasparCG v2.5.1</span></div>
+        <span class="g-cta">📘 CasparCG 설치 가이드 보기 →</span>
+      </a>
+
+      <a class="g-card g-card--link" href="shortmaker.html">
+        <div class="g-card-top"><span class="g-icon g-icon--rose" aria-hidden="true">9:16</span>
+          <div><h3>쇼츠메이커</h3><div class="g-card-sub">9:16 쇼츠 · 16:9 가로 영상 자동 편집</div></div></div>
+        <p>가로 영상을 쇼츠로 바꾸고 로고·AI 말자막·구간 자르기를 자동으로. 썸네일 제작, 녹화 중 실시간 분석, 유튜브 업로드.</p>
+        <div class="g-tagrow"><span class="g-tag">Windows</span><span class="g-tag g-tag--mac">🍎 macOS</span><span class="g-tag g-tag--blue">v2.3.1</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+
+      <a class="g-card g-card--link" href="master-control-room.html">
+        <div class="g-card-top"><span class="g-icon g-icon--teal" aria-hidden="true">SDI</span>
+          <div><h3>SDI Monitor</h3><div class="g-card-sub">SDI 8채널 · 인터넷 온에어 출력 감시</div></div></div>
+        <p>방송 출력 8채널을 멀티뷰어 15종 레이아웃으로 감시. 블랙·프리즈·무신호 자동 판정, 계통도, 증거 클립, 텔레그램 알림.</p>
+        <div class="g-tagrow"><span class="g-tag">Windows</span><span class="g-tag g-tag--mac">🍎 macOS 11+</span><span class="g-tag g-tag--blue">v1.2.3</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+
+      <a class="g-card g-card--link" href="auto-news.html">
+        <div class="g-card-top"><span class="g-icon g-icon--amber" aria-hidden="true">N</span>
+          <div><h3>Auto-News</h3><div class="g-card-sub">보도정보 · 큐시트 · 프롬프터 통합 작성 도구</div></div></div>
+        <p>기사 작성·뉴스별 큐시트(B4 인쇄지 편집)·프롬프터·CG 의뢰·송출 리스트를 한 서버·화면으로. Windows·Android.</p>
+        <div class="g-tagrow"><span class="g-tag">Windows</span><span class="g-tag">Android</span><span class="g-tag g-tag--blue">v2.2.2</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+
+      <a class="g-card g-card--link" href="custom-window.html">
+        <div class="g-card-top"><span class="g-icon g-icon--sky" aria-hidden="true">WIN</span>
+          <div><h3>윈도우 커스텀 빌더</h3><div class="g-card-sub">Windows 11 무인 설치 패키지 제작기</div></div></div>
+        <p>4단계 마법사로 Ventoy USB에 설정·프로그램을 1분 만에. 무인 설치 응답 파일, 수동 IP, 기본 앱 정리, 추천 오픈소스 유틸.</p>
+        <div class="g-tagrow"><span class="g-tag">Windows</span><span class="g-tag g-tag--blue">v1.2.0</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 안드로이드 앱 ===== -->
+  <section class="g-section" id="mobile">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">2</span>
+      <h2>모바일 · 안드로이드 앱 (2종)</h2>
+    </div>
+    <p class="g-sec-lead">APK를 폰에서 열어 설치합니다(Android 8.0 이상). 두 앱 모두 기록을 기기 안에만 저장하고 인터넷 권한을 쓰지 않아요.</p>
+
+    <div class="g-grid">
+      <a class="g-card g-card--link" href="card-remain.html">
+        <div class="g-card-top"><span class="g-icon g-icon--green" aria-hidden="true">₩</span>
+          <div><h3>법카 잔여계산기</h3><div class="g-card-sub">주간 법인카드 예산 · 영수증 관리</div></div></div>
+        <p>남은 잔액을 가장 크게. 카드 승인 문자 자동 분석, 결제마다 영수증 사진·PDF 첨부, 주별 자동 저장, 영수증 ZIP·사용내역 PDF.</p>
+        <div class="g-tagrow"><span class="g-tag">Android</span><span class="g-tag g-tag--blue">v1.1.0</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+
+      <a class="g-card g-card--link" href="travel-budget.html">
+        <div class="g-card-top"><span class="g-icon g-icon--orange" aria-hidden="true">✈</span>
+          <div><h3>여행비 정산기</h3><div class="g-card-sub">여행 경비 카드·현금 정산</div></div></div>
+        <p>여행마다 카드·현금 지출을 더해 총지출을 한눈에. 영수증·사진 첨부, 일정표 PDF 보관, A4 정산서 PDF, ZIP 백업·복원.</p>
+        <div class="g-tagrow"><span class="g-tag">Android</span><span class="g-tag g-tag--blue">v1.1.0</span></div>
+        <span class="g-cta">📘 사용 설명서 보기 →</span>
+      </a>
+    </div>
+
+    <p class="g-note">🍎 맥용 앱(Play-Recoder · 쇼츠메이커 · SDI Monitor)은 각 설명서 맨 위의 <strong>맥에서 처음 열 때</strong> 배너에서 <a class="g-inline" href="macos-first-run.html">macOS 처음 실행 가이드</a>로 바로 갈 수 있습니다.</p>
+  </section>
+
+  <footer class="g-foot">
+    <nav class="g-foot-links" aria-label="관련 링크">
+      <a href="../index.html">← 앱 포털</a>
+      <a href="macos-first-run.html">🍎 macOS 처음 실행 가이드</a>
+      <a href="livecg-casparcg.html">LiveCG CasparCG 설치 가이드</a>
+      <a href="https://github.com/ju78young" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <p>주영의 홈페이지 · 설명서 · 설치 가이드 모음 (앱 8종 + macOS 처음 실행 가이드)</p>
+  </footer>
+
+</main>
+
+<script src="guide.js"></script>
+</body>
+</html>

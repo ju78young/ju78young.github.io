@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SDI Monitor 사용 설명서 · 주영의 홈페이지</title>
+<meta name="description" content="SDI Monitor v1.2.3 사용 설명서 — Windows·macOS(Apple Silicon) 설치, 멀티뷰어 15종 레이아웃, 입력 설정(테스트 영상·로컬 파일·스트림·DeckLink SDI), 블랙·프리즈·무신호 자동 판정과 텔레그램 알림, 계통도·증거 클립·모바일 웹까지 정리했습니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<header class="g-topbar">
+  <div class="g-wrap g-topbar-inner">
+    <a class="g-back" href="../index.html">← 앱 포털로 돌아가기</a>
+    <span class="g-top-title">SDI Monitor 사용 설명서</span>
+    <button class="g-theme" id="guideTheme" type="button" aria-label="다크 모드로 바꾸기" aria-pressed="false">
+      <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21 14.3A9 9 0 0 1 9.7 3a9 9 0 1 0 11.3 11.3Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="g-wrap g-main">
+
+  <!-- ===== 히어로 ===== -->
+  <section class="g-hero">
+    <div class="g-badges">
+      <span class="g-badge g-badge--app">SDI Monitor v1.2.3</span>
+      <span class="g-badge">Windows · macOS 11+ (Apple Silicon)</span>
+      <span class="g-badge g-badge--ok">무료</span>
+    </div>
+    <h1>SDI Monitor<br><span class="accent">사용 설명서</span></h1>
+    <p class="g-lead">방송 출력 <strong>SDI 8채널을 한 화면에서 감시</strong>하는 프로그램이에요. 캡처 카드 없이 <strong>테스트 영상 8개</strong>로 전체 기능을 검증·시연할 수 있고, DeckLink Quad 2를 연결하면 설정만 바꿔 실신호 감시로 전환됩니다. 블랙·프리즈·무신호를 자동 판정하고 증거 클립·텔레그램 알림까지 남깁니다.</p>
+
+    <a class="g-mac-banner" href="macos-first-run.html">
+      <span class="g-ico" aria-hidden="true">🍎</span>
+      <span class="g-mac-banner-text">
+        <strong>맥에서 처음 열 때 — “손상되었기 때문에 열 수 없습니다” 해결</strong>
+        <small>SDI Monitor.app 격리 해제 + 임시 서명 명령어(따옴표 포함) · 복사 버튼</small>
+      </span>
+      <span class="g-arrow" aria-hidden="true">macOS 처음 실행 가이드 →</span>
+    </a>
+
+    <div class="g-actions">
+      <a class="g-btn" href="https://github.com/ju78young/Master-Control-Room/releases/latest" target="_blank" rel="noopener">최신 릴리즈 다운로드 ↗</a>
+      <a class="g-btn g-btn--ghost" href="https://github.com/ju78young/Master-Control-Room" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </div>
+    <nav class="g-toc" aria-label="목차">
+      <a href="#install">설치</a>
+      <a href="#screen">화면 · 레이아웃</a>
+      <a href="#inputs">입력 설정</a>
+      <a href="#judge">장애 판정 · 알림</a>
+      <a href="#diagram">계통도 · 증거 · 외부 접속</a>
+      <a href="#update">자동 업데이트</a>
+      <a href="#faq">문제 해결 · 자주 묻는 질문</a>
+    </nav>
+  </section>
+
+  <!-- ===== 1. 설치 ===== -->
+  <section class="g-section" id="install">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">1</span>
+      <h2>설치 — Windows · macOS</h2>
+    </div>
+    <p class="g-sec-lead">운영체제에 맞는 파일 하나를 받으면 됩니다. FFmpeg는 앱 안에 들어 있어 따로 설치하지 않아도 됩니다(v1.1.1~).</p>
+
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>OS</th><th>받을 파일</th><th>실행</th></tr></thead>
+        <tbody>
+          <tr><td>Windows 10/11 (64bit)</td><td><code>SDI_Monitor-Setup-v1.2.3.exe</code></td><td>설치 후 시작 메뉴·바탕화면 아이콘</td></tr>
+          <tr><td>Windows (설치 없이)</td><td><code>SDI_Monitor-v1.2.3-windows-portable.zip</code></td><td>압축을 풀고 <code>SDI_Monitor.exe</code></td></tr>
+          <tr><td>macOS 11+ (Apple Silicon)</td><td><code>SDI_Monitor-v1.2.3-macos-arm64.dmg</code></td><td>열어서 <code>SDI Monitor.app</code>을 응용 프로그램으로</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ol class="g-steps" style="margin-top:12px">
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">1</span>
+        <div>
+          <h3>Windows 설치형 (권장)</h3>
+          <p>Setup.exe를 실행해 설치합니다. 설정·클립·이력은 <code>%USERPROFILE%\SDI_Monitor_Data</code>에 저장됩니다(포터블은 실행 파일 옆 <code>SDI_Monitor_Data</code>).</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">2</span>
+        <div>
+          <h3>macOS (Apple Silicon) — 처음 한 번 터미널</h3>
+          <p><code>.dmg</code>를 열어 <strong>SDI Monitor</strong>를 <strong>응용 프로그램(Applications)</strong> 폴더로 끌어다 놓은 뒤, 터미널에서 아래 한 줄을 붙여넣고 Enter 합니다. 서명·공증이 없는 무료 배포라 처음 한 번만 격리 속성을 풀면 됩니다.</p>
+          <pre class="g-code-block" data-copy><code>xattr -cr "/Applications/SDI Monitor.app" &amp;&amp; codesign --force --deep --sign - "/Applications/SDI Monitor.app"</code></pre>
+          <p class="g-note">앱 번들의 실제 이름은 공백이 있는 <code>SDI Monitor.app</code>입니다(화면 표시 이름은 ‘SDI 주조정실 출력 감시’). 따옴표까지 그대로 복사하세요. 이후 앱 안 <span class="g-ui">업데이트 확인</span>으로 바꾸면 격리·서명을 자동으로 다시 합니다. 자세한 설명은 <a class="g-inline" href="macos-first-run.html#commands">macOS 처음 실행 가이드</a>.</p>
+        </div>
+      </li>
+      <li class="g-step">
+        <span class="g-step-num" aria-hidden="true">3</span>
+        <div>
+          <h3>실행 · 설치 확인</h3>
+          <p>앱을 열면 브라우저가 자동으로 열리고(<code>http://&lt;PC IP&gt;:8080</code>, 기본 포트 8080), 처음 실행하면 <code>runtime/</code> 폴더와 샘플 <code>samples/ch1.mp4</code>~<code>ch8.mp4</code>가 CH1~CH8에 자동으로 매핑됩니다.</p>
+          <p class="g-note">Windows에서는 <code>SDI_Monitor.exe --self-check</code>로 자원·라이브러리·데이터 폴더를 점검할 수 있습니다.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== 2. 화면 ===== -->
+  <section class="g-section" id="screen">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">2</span>
+      <h2>화면 · 레이아웃</h2>
+    </div>
+    <p class="g-sec-lead">멀티뷰어의 타일 색으로 상태가 바로 보입니다 — <strong>정상=초록, 주의=황색, 장애=적색(점멸)</strong>. 채널 타일을 클릭하면 확대해서 보고, 장애 배너의 <span class="g-ui">20초 클립 재생</span>으로 장애 구간을 바로 되돌려 볼 수 있습니다.</p>
+
+    <div class="g-grid">
+      <div class="g-card">
+        <h3>🖥 멀티뷰어</h3>
+        <p>기본은 위 CH1~CH4, 아래 CH5~CH8. 레이아웃 템플릿은 <strong>15종</strong>이고 상단 선택 상자나 <strong>설정 → 화면 표시</strong>에서 작은 미리보기 그림을 보고 고릅니다. 선택은 저장되어 다음 실행 때도 유지됩니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>📐 작은 화면 · 모바일</h3>
+        <p><strong>640×480</strong> 보기로 작은 창에서도 8채널과 배너를 스크롤 없이 봅니다. 폰·태블릿은 브라우저로 <code>http://&lt;PC IP&gt;:8080</code>에 접속하면 같은 화면(원격은 읽기 전용)을 봅니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🖥 듀얼 모니터</h3>
+        <p>설정에서 켜거나 <code>--dual-monitor</code>로 실행하면 멀티뷰어 창과 계통도 전용 두 번째 창이 함께 뜹니다. 두 창은 같은 상태를 실시간으로 공유합니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🔔 알람 카드 · 상단 메뉴</h3>
+        <p>입력·채널·장애 기준·이력·설정·강제 장애 메뉴는 상단 메뉴바에서 엽니다. 진행 중 장애는 알람 카드로 쌓이고 <span class="g-ui">확인</span>으로 없앱니다. 알람창 위치(오른쪽·왼쪽·위·아래)도 설정에서 고릅니다.</p>
+      </div>
+    </div>
+
+    <h3 class="g-sub">멀티뷰어 레이아웃 템플릿 15종</h3>
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>분류</th><th>레이아웃</th></tr></thead>
+        <tbody>
+          <tr><td>균등 분할</td><td>2×2(4) · 3×2(6) · <strong>4×2(8, 기본)</strong> · 3×3(9) · 4×3(12) · 4×4(16)</td></tr>
+          <tr><td>대형 강조</td><td>듀얼(1×2, 2) · 메인1+우3(4) · 1+우4(5) · 1+우·하5(6) · 1+우·하7(8) · 대형2+하단8(10)</td></tr>
+          <tr><td>PGM · Preview</td><td>PGM 대형 중앙 · PGM 대형 좌측 · PGM + Preview 대형 (설정에서 고른 PGM/Preview 채널, 기본 CH1·CH2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">최대 16채널까지 지원합니다(SDI 8 + IP/파일 8). 레이아웃에 채널이 모자라면 남는 칸은 빈 칸으로, 더 많으면 아래 보조 소스 띠로 넘어갑니다.</p>
+  </section>
+
+  <!-- ===== 3. 입력 설정 ===== -->
+  <section class="g-section" id="inputs">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">3</span>
+      <h2>입력 설정 — 채널마다 입력 종류 고르기</h2>
+    </div>
+    <p class="g-sec-lead"><strong>설정 → 입력</strong>에서 채널마다 입력 종류를 하나 고르고 <span class="g-ui">적용</span>을 눌러야 실제로 바뀝니다(종류를 고르기만 해서는 바뀌지 않음).</p>
+
+    <div class="g-table-wrap">
+      <table class="g-table">
+        <thead><tr><th>입력 종류</th><th>무엇을 넣나</th><th>처리</th></tr></thead>
+        <tbody>
+          <tr><td>테스트 영상</td><td>(없음)</td><td><code>samples/chN.mp4</code> 기본 샘플로 되돌림</td></tr>
+          <tr><td>로컬 파일</td><td>파일 경로 + <span class="g-ui">📁 파일 찾기</span></td><td>경로 확인 후 연결. <span class="g-ui">로컬 파일 일괄 넣기</span>로 여러 파일을 CH1~CH16에 한 번에 넣을 수 있음</td></tr>
+          <tr><td>유튜브 · 스트림 URL</td><td>주소</td><td>HLS · RTSP · RTMP · SRT는 그대로, 유튜브/페이지는 yt-dlp로 해석</td></tr>
+          <tr><td>SDI 보드</td><td>보드 포트 · 포맷 · 장치</td><td>DeckLink 포트별 장치 연결 (포트 기본값: 포트 1→CH1 … 포트 8→CH8)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="g-list" style="margin-top:12px">
+      <li><strong>DeckLink SDI 실신호</strong> — FFmpeg 경로를 지정하거나 비워 두면 자동 탐색, <span class="g-ui">장치 검색</span>으로 장치 목록과 FFmpeg 상태를 확인합니다. SDI 보드가 감지되지 않으면 SDI 선택지가 화면에서 비활성됩니다.</li>
+      <li><strong>IP 입력으로 채널 늘리기</strong> — CH9~CH16은 RTSP · SRT · HLS · RTMP · UDP/RTP로 받습니다(NDI는 넣지 않았습니다). SDI→IP 변환 방법은 저장소의 <code>docs/ip-input-guide.md</code> 참고.</li>
+      <li><strong>채널별 입력 상태</strong>는 연결 중 / 수신 중 / 끊김 / 오류(사유)로 표시되고 멀티뷰어 타일에도 나타납니다. 스트림이 끊기면 연결을 다시 엽니다.</li>
+      <li><strong>채널 이름·소스</strong> — <strong>설정 → 채널</strong>에서 8개 채널의 제목·부제를 고치면 멀티뷰어·계통도·알림·일일 리포트에 즉시 반영됩니다.</li>
+    </ul>
+
+    <h3 class="g-sub">카드·장비 없이 시험하기 — 데모 신호 끊기</h3>
+    <p class="g-p">상단 데모 바의 <code>CH1~CH8</code> 칩이나 타일의 <strong>⚡</strong> 버튼을 누르면 그 채널의 신호가 끊기고(케이블을 뽑은 것과 같은 상태), 1초 뒤 <strong>1등급 무신호</strong>로 확정됩니다. <span class="g-ui">⚡ 전체 끊기</span> / <span class="g-ui">🔄 전체 복구</span>로 8채널을 한꺼번에 시험할 수 있고, 멀티뷰어 → 계통도 장애 강조 → 알림까지 실제 장애와 같은 흐름을 탑니다([시험] 표시).</p>
+  </section>
+
+  <!-- ===== 4. 판정 · 알림 ===== -->
+  <section class="g-section" id="judge">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">4</span>
+      <h2>장애 판정 · 알림</h2>
+    </div>
+    <p class="g-sec-lead">항목별 기준을 <strong>설정 → 장애 기준</strong>에서 직접 정합니다 — 지속 시간(초)·등급(1등급/2등급/경고)·알림 여부·세부 임계값을 바꾸면 저장 즉시 실행 중인 채널에 반영됩니다.</p>
+
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>등급</th><th>항목</th></tr></thead>
+        <tbody>
+          <tr><td>1등급</td><td>블랙 · 프리즈 · 무신호</td></tr>
+          <tr><td>2등급</td><td>무음 · 자막 정지 · 로고 없음</td></tr>
+          <tr><td>경고</td><td>클리핑 · 라우드니스</td></tr>
+          <tr><td>추가 감지</td><td>화면깨짐(8×8 블록 경계 단차) · 포맷 — 그레이 화면 + 지속 톤은 ‘정상(테스트 패턴)’으로 제외</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g-grid" style="margin-top:12px">
+      <div class="g-card">
+        <h3>🔎 채널별 제외</h3>
+        <p>특정 채널에서 특정 항목을 감시·알람에서 빼거나 알림만 끌 수 있습니다(예비·보조 채널 정리). 멀티뷰어 타일 오른쪽 위 <strong>🔔/🔕</strong>로 그 채널만 텔레그램 알람을 멈출 수도 있습니다(감시·판정·클립은 그대로).</p>
+      </div>
+      <div class="g-card">
+        <h3>🛡 수신 감시 · 상류 우선 판정</h3>
+        <p>프레임 미수신 1초·수신 스레드 정지 시 즉시 무신호로 표시·알림합니다. 장애가 나면 신호 흐름에서 <strong>가장 먼저 끊긴 지점</strong>을 원인으로 내고 상·하류를 대조해 보여 줍니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>🔤 로고 검출</h3>
+        <p>채널 화면에 로고가 일정 시간(기본 10초) 안 보이면 <strong>로고 없음(기본 2등급)</strong>으로 판정합니다. 참조 로고 이미지(템플릿 매칭) + 선택적 YOLO 로고 모델(약 5MB). 광고 시간 오알람을 막기 위해 검사 시간대·켜기/끄기·편성표로 프로그램 시간에만 검사합니다.</p>
+      </div>
+      <div class="g-card">
+        <h3>💬 텔레그램 알림</h3>
+        <p>Bot Token을 넣고 <span class="g-ui">🔍 토큰으로 자동 연결</span>을 누르면 봇 확인·대화방(chat_id) 찾기·저장까지 한 번에 됩니다. 알림에는 시각·등급·지점·증상·판정·1차 조치와 스냅샷/클립이 붙습니다. 앱 안 <span class="g-ui">💬 텔레그램 창</span>에서 보낸 기록을 봅니다.</p>
+      </div>
+    </div>
+
+    <h3 class="g-sub">감시 화질 · 부하 모드 (설정 → 감시 화면 화질·부하)</h3>
+    <div class="g-table-wrap">
+      <table class="g-table g-table--narrow">
+        <thead><tr><th>모드</th><th>프리뷰 규격</th></tr></thead>
+        <tbody>
+          <tr><td>저부하 (기본)</td><td>480p · 15fps</td></tr>
+          <tr><td>보통</td><td>720p · 20fps</td></tr>
+          <tr><td>고화질 원본</td><td>1080p · 30fps</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="g-note">저장하면 실행 중인 채널에 바로 반영되고, 원본 규격·장애 판정은 그대로입니다. 회선이 좁으면 상단 바의 <span class="g-ui">절약 모드</span>로 바꾸세요 — 8채널 합쳐 4~5Mbps 수준의 가벼운 프리뷰만 받습니다. 그래픽카드가 있으면 디코딩을 GPU로 넘기고(맥 VideoToolbox / 윈도우 CUDA·D3D11VA·QSV), 실패하면 CPU로 돌아갑니다.</p>
+  </section>
+
+  <!-- ===== 5. 계통도 · 증거 · 외부 ===== -->
+  <section class="g-section" id="diagram">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">5</span>
+      <h2>계통도 · 증거 저장 · 다른 곳에서 보기</h2>
+    </div>
+
+    <h3 class="g-sub">입출력 계통도</h3>
+    <ul class="g-list">
+      <li>주 경로(MAIN)와 예비 경로(SUB)가 최종 출력(MUX OUT)으로 합쳐지는 흐름을 노드·화살표로 보여 주고, 노드 칸에서도 영상이 실시간으로 움직입니다. 장애가 나면 끊긴 지점과 원인을 표시합니다.</li>
+      <li><strong>계통도 편집</strong> — 화면 아래 <span class="g-ui">계통도 편집</span>을 누르면 편집 모드. 채널 팔레트에서 끌어다 놓기, 격자 맞춤, 오른쪽 아래 손잡이로 크기 조절, <span class="g-ui">주 MAIN</span>·<span class="g-ui">예비 SUB</span> 화살표 잇기(채널 두 개를 차례로 누름), 실행 취소(<code>Ctrl+Z</code>)·다시 실행. 바꿀 때마다 <code>runtime/diagram.json</code>에 자동 저장되고 <span class="g-ui">기본값 복원</span>으로 되돌립니다.</li>
+    </ul>
+
+    <h3 class="g-sub">증거 · 이력</h3>
+    <ul class="g-list">
+      <li>장애가 나면 <strong>장애 전 10초 ~ 후 10초 MP4 클립</strong>, 스냅샷, 라우드니스 그래프, 일일 리포트를 자동 저장합니다.</li>
+      <li><strong>이력</strong> 탭에서 지난 장애의 스냅샷·그래프·클립을 열어 봅니다. 배너의 <strong>20초 클립 재생</strong>으로 바로 확인할 수 있습니다.</li>
+    </ul>
+
+    <h3 class="g-sub">다른 곳에서 보기 — 사내망 · VPN · Tailscale</h3>
+    <ul class="g-list">
+      <li><strong>같은 네트워크(사내망)</strong> — 설정 화면에 실행 중인 PC 주소(<code>http://&lt;PC IP&gt;:8080</code>) QR이 자동으로 뜹니다. 폰·태블릿은 설치 없이 브라우저로 접속합니다(원격은 읽기 전용).</li>
+      <li><strong>외부·다른 지역</strong> — 회사 VPN을 연결한 뒤 <code>http://&lt;PC IP&gt;:8080</code>. 안 열리면 PC 방화벽에서 8080 포트 허용을 확인하세요.</li>
+      <li><strong>Tailscale</strong> — 이 PC에서 Tailscale이 켜져 있으면 설정의 QR 영역에 고정 주소(<code>http://100.x.x.x:8080</code>) QR이 함께 뜹니다. 주소가 바뀌지 않고 내 계정 기기만 들어올 수 있어 외부에서 볼 때 가장 안정적입니다.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 6. 자동 업데이트 ===== -->
+  <section class="g-section" id="update">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">6</span>
+      <h2>자동 업데이트</h2>
+    </div>
+    <p class="g-sec-lead">화면 오른쪽 위 버전 표시 옆의 <span class="g-ui">업데이트 확인</span> → <span class="g-ui">내려받기</span> → <span class="g-ui">적용하고 재시작</span>. 앱이 닫힌 뒤 백그라운드 스크립트가 교체하고 새 버전을 다시 엽니다.</p>
+    <ul class="g-list">
+      <li><strong>Windows 설치형</strong> — 조용히 설치하며, 사용자 계정 컨트롤(UAC) 창이 뜨면 <span class="g-ui">예</span>를 누릅니다. 적용할 때 앱 자신만 닫습니다.</li>
+      <li><strong>Windows 포터블</strong> — <code>portable.zip</code>을 풀어 설치 폴더에 덮어쓰고, 설정·클립이 든 <code>SDI_Monitor_Data</code>는 건드리지 않습니다.</li>
+      <li><strong>macOS</strong> — <code>.dmg</code>를 붙여 <code>.app</code>을 교체하고, 격리 해제(<code>xattr -cr</code>)·임시 서명(<code>codesign</code>)·다시 열기까지 자동으로 합니다.</li>
+      <li><strong>인터넷이 막힌 사내망</strong>에서는 “GitHub에 연결하지 못했습니다”만 표시하고 감시는 그대로 계속합니다. 그때는 릴리즈 페이지에서 파일을 직접 받아 설치하세요.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 7. FAQ ===== -->
+  <section class="g-section" id="faq">
+    <div class="g-sec-head">
+      <span class="g-sec-num" aria-hidden="true">7</span>
+      <h2>문제 해결 · 자주 묻는 질문</h2>
+    </div>
+    <div class="g-faq">
+      <details>
+        <summary>캡처 카드가 없는데 써 볼 수 있나요?</summary>
+        <div class="g-a"><strong>네.</strong> 처음 실행하면 테스트 영상 8개가 CH1~CH8에 자동으로 매핑됩니다. 상단 데모 바의 <span class="g-ui">⚡</span> 신호 끊기로 무신호 → 계통도 장애 → 알림까지 실제 장애와 같은 흐름을 시험할 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>맥에서 “손상되었기 때문에 열 수 없습니다”가 떠요.</summary>
+        <div class="g-a">위 <a class="g-inline" href="#install">설치 2단계</a>의 한 줄을 복사해 터미널에 붙여넣고 Enter 하세요. 앱 번들 이름이 <code>SDI Monitor.app</code>(공백 포함)이라 따옴표가 꼭 필요합니다. 자세한 설명은 <a class="g-inline" href="macos-first-run.html#commands">macOS 처음 실행 가이드</a>에 있습니다.</div>
+      </details>
+      <details>
+        <summary>SDI 보드가 목록에 안 보여요.</summary>
+        <div class="g-a">Blackmagic Desktop Video 드라이버를 설치하고, <strong>설정 → 입력</strong>의 <strong>FFmpeg 경로</strong>에 DeckLink를 지원하는 ffmpeg를 지정한 뒤 <span class="g-ui">장치 검색</span>을 눌러 보세요. 보드가 감지되지 않으면 SDI 보드 선택지가 화면에서 비활성됩니다.</div>
+      </details>
+      <details>
+        <summary>텔레그램 알림이 오지 않아요.</summary>
+        <div class="g-a"><strong>설정</strong>에서 Bot Token을 넣고 <span class="g-ui">🔍 토큰으로 자동 연결</span>로 연결 상태를 확인하세요. 타일 오른쪽 위가 🔕로 되어 있거나, 장애 기준에서 그 항목의 ‘알림 여부’를 꺼 두었는지도 확인해 보세요.</div>
+      </details>
+      <details>
+        <summary>화면이 버벅이거나 PC 부하가 커요.</summary>
+        <div class="g-a"><strong>설정 → 감시 화면 화질·부하</strong>에서 <code>저부하(480p·15fps)</code>를 고르고, 회선이 좁으면 상단 바에서 <span class="g-ui">절약 모드</span>를 켜세요. 원본 규격과 장애 판정은 그대로 유지됩니다. GPU가 있으면 자동으로 디코딩을 넘깁니다.</div>
+      </details>
+      <details>
+        <summary>폰에서 보고 싶어요.</summary>
+        <div class="g-a">같은 네트워크에서 브라우저로 <code>http://&lt;PC IP&gt;:8080</code>을 열면 됩니다(읽기 전용). 설정 화면의 QR을 폰으로 찍어도 됩니다. 외부에서는 VPN 또는 Tailscale로 접속하세요.</div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="g-foot">
+    <nav class="g-foot-links" aria-label="관련 링크">
+      <a href="../index.html">← 앱 포털</a>
+      <a href="index.html">📘 설명서 목록</a>
+      <a href="macos-first-run.html">🍎 macOS 처음 실행 가이드</a>
+      <a href="https://github.com/ju78young/Master-Control-Room/releases/latest" target="_blank" rel="noopener">최신 릴리즈 ↗</a>
+      <a href="https://github.com/ju78young/Master-Control-Room" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+    </nav>
+    <p>주영의 홈페이지 · SDI Monitor 사용 설명서 (v1.2.3 기준)</p>
+  </footer>
+
+</main>
+
+<script src="guide.js"></script>
+</body>
+</html>
