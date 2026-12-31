@@ -489,7 +489,7 @@
     return '<article class="card" id="app-' + esc(app.id) + '" data-app="' + esc(app.id) + '" data-repo="' + esc(app.repo) +
       '" data-tag="' + esc(latest.tag) + '" data-source="' + (app._live ? 'live' : 'snapshot') + '" aria-labelledby="title-' + esc(app.id) + '">' +
       '<header class="card-head">' +
-        '<div class="app-icon tone-' + esc(app.icon && app.icon.tone || 'blue') + '" aria-hidden="true">' + esc(app.icon && app.icon.glyph || '') + '</div>' +
+        '<div class="app-icon' + (app.icon && app.icon.img ? ' has-icon' : '') + ' tone-' + esc(app.icon && app.icon.tone || 'blue') + '" aria-hidden="true">' + (app.icon && app.icon.img ? '<img src="' + esc(app.icon.img) + '" alt="" width="192" height="192" loading="lazy" decoding="async">' : esc(app.icon && app.icon.glyph || '')) + '</div>' +
         '<div class="card-head-text">' +
           '<h3 class="card-title" id="title-' + esc(app.id) + '"><span class="app-name">' + esc(app.name) + '</span>' + platformBadges +
             '<span class="badge badge-free">' + esc(app.badge || '무료') + '</span></h3>' +

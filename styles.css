@@ -571,6 +571,22 @@ html[data-theme="dark"] .tone-sky     { background: rgba(14, 165, 233, 0.18); co
 html[data-theme="dark"] .tone-green   { background: rgba(34, 197, 94, 0.18); color: #86efac; }
 html[data-theme="dark"] .tone-orange  { background: rgba(249, 115, 22, 0.18); color: #fdba74; }
 
+/* 실제 프로그램 아이콘 이미지 — 배경 타일을 지우고 아이콘만 보여 준다 */
+.app-icon.has-icon,
+html[data-theme="dark"] .app-icon.has-icon {
+  background: transparent;
+  color: transparent;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.app-icon.has-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .card-head-text { min-width: 0; flex: 1; }
 
 .card-title {

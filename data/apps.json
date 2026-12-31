@@ -46,7 +46,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "▶",
-        "tone": "blue"
+        "tone": "blue",
+        "img": "assets/icons/play-recoder.png"
       },
       "features": [
         "VTR 재생목록을 짜고 Enter → Space로 PGM·PVW를 넘기는 방송 재생 프로그램이에요.",
@@ -279,7 +280,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "CG",
-        "tone": "violet"
+        "tone": "violet",
+        "img": "assets/icons/livecg-studio.png"
       },
       "features": [
         "AI 자동 누끼·여권사진·뉴스 자막 템플릿까지, 방송 현장용 이미지 도구를 한 프로그램에 모았어요.",
@@ -443,7 +445,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "9:16",
-        "tone": "rose"
+        "tone": "rose",
+        "img": "assets/icons/shortmaker.png"
       },
       "features": [
         "16:9 영상을 9:16 쇼츠로 바꾸고 로고·AI 말자막·구간 자르기를 자동으로 해 줘요.",
@@ -649,7 +652,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "SDI",
-        "tone": "teal"
+        "tone": "teal",
+        "img": "assets/icons/sdi-monitor.png"
       },
       "features": [
         "방송 출력 8채널을 15가지 멀티뷰어 레이아웃으로 한 화면에서 감시해요.",
@@ -861,7 +865,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "N",
-        "tone": "amber"
+        "tone": "amber",
+        "img": "assets/icons/auto-news.png"
       },
       "features": [
         "보도정보(기사) 작성부터 큐시트(런다운), 프롬프터, CG 의뢰까지 한 곳에서 작성해요.",
@@ -1066,7 +1071,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "WIN",
-        "tone": "sky"
+        "tone": "sky",
+        "img": "assets/icons/custom-window.png"
       },
       "features": [
         "4단계 마법사로 USB를 점검하고, Ventoy USB에 설정과 프로그램을 1분 만에 담아요.",
@@ -1183,7 +1189,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "₩",
-        "tone": "green"
+        "tone": "green",
+        "img": "assets/icons/card-remain.png"
       },
       "features": [
         "남은 잔액을 가장 크게 보여 주고, 카드 승인 문자를 붙여넣으면 날짜·사용처·금액을 자동으로 읽어요.",
@@ -1273,7 +1280,8 @@
       "badge": "무료",
       "icon": {
         "glyph": "✈",
-        "tone": "orange"
+        "tone": "orange",
+        "img": "assets/icons/travel-budget.png"
       },
       "features": [
         "여행(정산 묶음)마다 총지출·카드·현금 합계를 한눈에 보여 줘요.",

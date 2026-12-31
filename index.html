@@ -98,6 +98,9 @@ html[data-theme="dark"] .badge-free{background:#14402a;color:#7fe0ab}
 .tone-sky{background:linear-gradient(140deg,#38bdf8,#0369a1);font-size:15px}
 .tone-green{background:linear-gradient(140deg,#4ade80,#15803d)}
 .tone-orange{background:linear-gradient(140deg,#fb923c,#ea580c)}
+/* 실제 프로그램 아이콘 이미지 (아이콘 파일이 없는 앱은 위 글자 타일 그대로) */
+.app-icon.has-icon{background:transparent;color:transparent;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.10)}
+.app-icon.has-icon img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- 홈 ---------- */
 .hero{padding:26px 0 6px}
@@ -606,42 +609,42 @@ footer{background:#0a0d13}
 'use strict';
 var APPS=[
  {id:'play-recoder',name:'Play-Recoder',repo:'Play-Recoder',section:'desktop',ver:'2.4.0',
-  tag:'방송 VTR 재생 · PGM/PVW 스위처',glyph:'▶',tone:'blue',platforms:['Windows','Mac'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
+  tag:'방송 VTR 재생 · PGM/PVW 스위처',icon:'assets/icons/play-recoder.png',glyph:'▶',tone:'blue',platforms:['Windows','Mac'],featured:true,videoThumb:'assets/intro-title-thumb.jpg',videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
   guide:'guides/play-recoder.html',guideLabel:'📘 사용 설명서',
   features:['VTR 재생목록을 짜고 Enter → Space로 PGM·PVW를 넘기는 방송 재생 프로그램이에요.','DeckLink 출력과 로컬 미리보기를 모두 지원하고, TAKE 전환 때 검은 화면 없이 바로 넘어가요.','클립 목록·큐시트 연동, 스탠바이 ON/OFF 분리, 앱 안 자동 업데이트까지 들어 있어요.'],
   notes:['PGM 미리보기: TAKE 전환 때 검은 화면 없이 바로 넘어가요 — 미리 받아 둔 버퍼로 교체','PVW 미리보기: TAKE 직후 다음 항목의 스틸 화면을 준비되는 동안 그대로 유지','미리 받기·스왑 정리를 다듬고 버전 표기 통일']},
  {id:'livecg-studio',name:'LiveCG Studio',repo:'PhotoShop',section:'desktop',ver:'1.8.0',
-  tag:'뉴스·예능 자막 · 로고 CG 송출',glyph:'CG',tone:'violet',platforms:['Windows'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
+  tag:'뉴스·예능 자막 · 로고 CG 송출',icon:'assets/icons/livecg-studio.png',glyph:'CG',tone:'violet',platforms:['Windows'],featured:true,videoThumb:'assets/intro-title-thumb.jpg',videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
   guide:'guides/livecg-casparcg.html',guideLabel:'📘 CasparCG 설치 가이드',
   features:['AI 자동 누끼·여권사진·뉴스 자막 템플릿까지, 방송 현장용 이미지 도구를 한 프로그램에 모았어요.','DeckLink Fill/Key로 자막·로고·시계·날씨를 송출하고, PVW/PGM 미리보기로 편집해요.','로고 세트와 플레이리스트, 크로스페이드 전환, 내 PC 안에서 도는 로컬 AI까지 지원해요.'],
   notes:['CasparCG를 따로 실행하지 않아도 LiveCG Studio가 알아서 백그라운드로 띄워 송출해요','⚙ 설정 → 송출 엔진에서 자체 DeckLink 엔진(기본)과 CasparCG 백그라운드 연동을 골라요','casparcg.exe 자동 탐색·자동 실행, 창 닫아도 송출 유지(24/7), 새벽 자동 재기동(선택)까지 맡겨요','레이어 표준 매핑(10 자막·20 스크롤·30 로고·40 시계/날씨)과 정각 시계 동기화를 지원해요']},
  {id:'shortmaker',name:'쇼츠메이커',repo:'Shortmaker',section:'desktop',ver:'2.3.1',
-  tag:'9:16 쇼츠 · 16:9 가로 영상 자동 편집',glyph:'9:16',tone:'rose',platforms:['Windows','Mac'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
+  tag:'9:16 쇼츠 · 16:9 가로 영상 자동 편집',icon:'assets/icons/shortmaker.png',glyph:'9:16',tone:'rose',platforms:['Windows','Mac'],featured:true,videoThumb:'assets/intro-title-thumb.jpg',videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
   guide:'guides/shortmaker.html',guideLabel:'📘 사용 설명서',
   features:['16:9 영상을 9:16 쇼츠로 바꾸고 로고·AI 말자막·구간 자르기를 자동으로 해 줘요.','얼굴·화면·발화를 보고 구간을 찾아 주고, 가로 영상 편집과 썸네일 제작도 한 프로그램에서 해요.','녹화 중 실시간 분석(폴더 감시 Auto), 유튜브 업로드, GPU 자동 감지·앱 안 자동 업데이트.'],
   notes:['녹화 중 실시간 화면·얼굴 분석 안정성 보강 — 30초 청크로 나눠 읽어 긴 녹화도 메모리 고정','분석 상태를 완료·취소·실패·미완료로 구분하고, 취소하면 돌고 있는 ffmpeg도 바로 종료','기사 없이 나눈 구간은 화면·얼굴·발화 세 신호로 다시 검증해 경계를 확정','Auto 작업 스냅숏으로 분석 중 설정 변경·취소에도 흔들리지 않게']},
  {id:'sdi-monitor',name:'SDI Monitor',repo:'Master-Control-Room',section:'desktop',ver:'1.2.3',
-  tag:'SDI 8채널 · 인터넷 온에어 출력 감시',glyph:'SDI',tone:'teal',platforms:['Windows','Mac'],featured:true,videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
+  tag:'SDI 8채널 · 인터넷 온에어 출력 감시',icon:'assets/icons/sdi-monitor.png',glyph:'SDI',tone:'teal',platforms:['Windows','Mac'],featured:true,videoThumb:'assets/intro-title-thumb.jpg',videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
   guide:'guides/master-control-room.html',guideLabel:'📘 사용 설명서',
   features:['방송 출력 8채널을 15가지 멀티뷰어 레이아웃으로 한 화면에서 감시해요.','블랙·프리즈·무신호·깨짐·로고 없음을 자동 판정하고, 장애 이력과 클립을 남겨요.','입출력 계통도, 폰·태블릿 웹 화면, 알림, GPU 가속 자동 감지까지 들어 있어요.'],
   notes:['장애 이력 동시 저장 충돌 수정 — 전용 락과 고유 임시 파일, 원자적 교체로 이력이 덮이지 않아요','계통도 캔버스 컨텍스트 캐시 무효화 누락을 고쳐 메모리 누수를 막았어요','적응형 프레임 분할 진동을 비용 이동평균(EMA)으로 잡았어요','장애 이력 변경 감지·화면 밖 영상 처리·클립 개수 캐시 정확도 개선']},
  {id:'auto-news',name:'Auto-News',repo:'Auto-News',section:'desktop',ver:'2.1.8',videoId:'Ft8c6ocNUJg',videoTitle:'보도정보시스템 자체제작',
-  tag:'보도정보 · 큐시트 · 프롬프터 통합 작성 도구',glyph:'N',tone:'amber',platforms:['Windows','Android'],
+  tag:'보도정보 · 큐시트 · 프롬프터 통합 작성 도구',icon:'assets/icons/auto-news.png',glyph:'N',tone:'amber',platforms:['Windows','Android'],
   guide:'guides/auto-news.html',guideLabel:'📘 사용 설명서',
   features:['보도정보(기사) 작성부터 큐시트(런다운), 프롬프터, CG 의뢰까지 한 곳에서 작성해요.','B4 인쇄지 그대로 보며 편집하는 큐시트, 속보 삽입·긴급 교체, 낭독 시간 자동 계산.','PC 한 대를 서버로 두고 폰·태블릿은 브라우저로 접속해요. Windows 설치형과 Android APK를 제공해요.'],
   notes:['큐시트 항목마다 E-VCR 클립을 미리 지정하고, 지정하지 않은 항목은 빈 슬롯으로 넘겨요','설정 탭에서 E-VCR 서버 주소를 저장하고 연결 상태·클립 목록을 새로고침해요','B4 편집 우측 패널에서 클립 선택·비우기, 오프라인일 때도 수동 클립명 입력','evcr-playlist/1.0 내보내기·훅에 빈 슬롯 상태 확장']},
  {id:'custom-window',name:'윈도우 커스텀 빌더',repo:'CUSTOM-WINDOW',section:'desktop',ver:'1.2.0',
-  tag:'Windows 11 무인 설치 패키지 제작기',glyph:'WIN',tone:'sky',platforms:['Windows'],
+  tag:'Windows 11 무인 설치 패키지 제작기',icon:'assets/icons/custom-window.png',glyph:'WIN',tone:'sky',platforms:['Windows'],
   guide:'guides/custom-window.html',guideLabel:'📘 사용 설명서',
   features:['4단계 마법사로 USB를 점검하고, Ventoy USB에 설정과 프로그램을 1분 만에 담아요.','오픈소스 필수 유틸 한 번에 선택, 프로그램마다 자동 설치·직접 설치·복사만을 고를 수 있어요.','계정·컴퓨터 이름·수동 IP·기본 앱 정리까지 무인 설치 응답 파일로 만들어 줘요.'],
   notes:['초보자용 4단계 마법사 — 방식·원본 → 프로그램 고르기 → 윈도우·IP 설정 → 요약·제작','USB를 고르면 Ventoy·ISO 준비 상태를 스스로 점검, 설정과 프로그램을 1분 만에 담기','오픈소스 필수 유틸 7종 한 번에 선택, 중복·역할 겹침 자동 안내','LibreOffice·PDF Arranger·PDFsam·GIMP·Pinta·BleachBit 새로 추가']},
  {id:'card-remain',name:'법카 잔여계산기',repo:'Card-remain',section:'mobile',ver:'1.1.0',
-  tag:'주간 법인카드 예산 · 영수증 관리',glyph:'₩',tone:'green',platforms:['Android'],
+  tag:'주간 법인카드 예산 · 영수증 관리',icon:'assets/icons/card-remain.png',glyph:'₩',tone:'green',platforms:['Android'],
   guide:'guides/card-remain.html',guideLabel:'📘 사용 설명서',
   features:['남은 잔액을 가장 크게 보여 주고, 카드 승인 문자를 붙여넣으면 날짜·사용처·금액을 자동으로 읽어요.','결제마다 영수증 사진·PDF를 붙이고, 주별로 저장해 지난 내역을 다시 열 수 있어요.','금요일 제출용 영수증 ZIP과 사용내역 PDF를 한 번에. 기록은 기기 안에만 저장해요.'],
   notes:['주가 바뀌어도 내역·예산·영수증이 남는 주별 자동 저장과 지난 내역 탭','결제마다 영수증 사진·PDF 첨부(원본 그대로 보관, 크게 보기)','금요일 제출용: 영수증만 ZIP, 사용내역 PDF(정산표만 / 영수증 함께)']},
  {id:'travel-budget',name:'여행비 정산기',repo:'travel-budget',section:'mobile',ver:'1.1.0',
-  tag:'여행 경비 카드·현금 정산',glyph:'✈',tone:'orange',platforms:['Android'],
+  tag:'여행 경비 카드·현금 정산',icon:'assets/icons/travel-budget.png',glyph:'✈',tone:'orange',platforms:['Android'],
   guide:'guides/travel-budget.html',guideLabel:'📘 사용 설명서',
   features:['여행(정산 묶음)마다 총지출·카드·현금 합계를 한눈에 보여 줘요.','카드 승인 문자 자동 등록, 영수증·사진 첨부, 일정표·문서(PDF) 보관.','여행 기간 전체 또는 하루만 골라 A4 정산서 PDF로 내보내고, ZIP 하나로 백업·복원해요.'],
   notes:['여행 기간 전체 또는 하루만 골라 A4 정산서 PDF로 내보내기','표: 날짜·시간 / 사용처 / 결제 / 금액 + 날짜별 소계(카드·현금) + 전체 합계','영수증·사진을 작게 줄여 3열로 넣기(선택), 폰 저장·공유 지원']}];
@@ -743,14 +746,19 @@ function dlUrl(app){return 'https://github.com/ju78young/'+app.repo+'/releases/l
 function appVideoTop(a){
   if(!a.videoId)return '';
   return '<a class="app-video-top" href="https://youtu.be/'+a.videoId+'" target="_blank" rel="noopener" aria-label="'+esc(a.name)+' 소개 영상 보기">'+
-    '<img src="'+thumb(a.videoId)+'" alt="'+esc(a.videoTitle||a.name)+' 썸네일" loading="lazy">'+
+    '<img src="'+esc(a.videoThumb||thumb(a.videoId))+'" alt="'+esc(a.videoTitle||a.name)+' 썸네일" loading="lazy">'+
     '<span class="play"><span aria-hidden="true">▶</span></span>'+
     '<span class="vlabel">▶ '+(a.videoTitle||'소개 영상')+'</span></a>';
+}
+function iconHtml(a){
+  var cls='app-icon'+(a.icon?' has-icon':'')+' tone-'+a.tone;
+  if(a.icon)return '<div class="'+cls+'" aria-hidden="true"><img src="'+esc(a.icon)+'" alt="" width="192" height="192" loading="lazy" decoding="async"></div>';
+  return '<div class="'+cls+'" aria-hidden="true">'+esc(a.glyph)+'</div>';
 }
 function renderFeatured(){
   document.getElementById('featureGrid').innerHTML=APPS.filter(function(a){return a.featured;}).map(function(a){
     return '<article class="feature-card">'+appVideoTop(a)+
-      '<div class="feature-top"><div class="app-icon tone-'+a.tone+'" aria-hidden="true">'+esc(a.glyph)+'</div>'+
+      '<div class="feature-top">'+iconHtml(a)+
       '<div><div class="feature-name">'+esc(a.name)+'</div><div class="feature-tag">'+esc(a.tag)+'</div></div></div>'+
       '<p class="feature-desc">'+esc(a.features[0])+'</p>'+
       '<div class="feature-foot"><span class="ver" data-ver="'+a.id+'">v'+a.ver+' · '+a.platforms.join(' · ')+'</span>'+
@@ -787,7 +795,7 @@ function renderApps(){
     var badges=a.platforms.map(function(p){return '<span class="badge">'+p+'</span>';}).join('')+'<span class="badge badge-free">무료</span>';
     return '<article class="app-card" data-section="'+a.section+'" data-search="'+esc((a.name+' '+a.tag+' '+a.features.join(' ')).toLowerCase())+'">'+appVideoTop(a)+
       '<div class="app-row" role="button" tabindex="0" aria-expanded="false" aria-label="'+esc(a.name)+' 자세히 보기">'+
-        '<div class="app-icon tone-'+a.tone+'" aria-hidden="true">'+esc(a.glyph)+'</div>'+
+        iconHtml(a)+
         '<div class="app-row-text"><div class="app-name">'+esc(a.name)+' '+badges+'</div>'+
         '<div class="app-tag">'+esc(a.tag)+'</div>'+
         (a.guide?'<a class="row-guide" href="'+esc(a.guide)+'">'+esc(a.guideLabel||'📘 설치 가이드')+' →</a>':'')+'</div>'+
