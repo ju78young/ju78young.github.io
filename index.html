@@ -438,6 +438,32 @@ footer{background:#0a0d13}
 .guide-entry small{color:var(--muted);font-size:13.5px;line-height:1.4}
 .guide-entry .ge-arrow{margin-left:auto;color:#4ade80;font-weight:800;flex:none}
 .intro-video .video-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+
+/* ===== 방송기술 영상 코너 ===== */
+.bc-hero{padding:34px 0 8px}
+.bc-hero h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.03em;line-height:1.15}
+.bc-hero p{margin-top:12px;color:var(--muted);font-size:17px;line-height:1.6;max-width:720px}
+.bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+@media(max-width:900px){.bc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.bc-grid{grid-template-columns:1fr}}
+.bc-card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s ease}
+.bc-card:hover{transform:translateY(-4px)}
+.bc-card.is-featured{grid-column:span 2}
+@media(max-width:620px){.bc-card.is-featured{grid-column:span 1}}
+.bc-thumb{position:relative;aspect-ratio:16/9;background:#000}
+.bc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.bc-thumb .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.45))}
+.bc-thumb .play span{width:56px;height:56px;border-radius:999px;background:rgba(20,16,60,.55);color:#fff;display:grid;place-items:center;font-size:21px;padding-left:4px;border:1px solid rgba(255,255,255,.35)}
+.bc-badge{position:absolute;left:12px;top:12px;padding:4px 11px;border-radius:999px;background:var(--pgm,#e8323a);color:#fff;font-size:13px;font-weight:800}
+.bc-badge.is-soon{background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.4)}
+.bc-body{padding:16px 18px 18px}
+.bc-cat{font-size:13.5px;font-weight:800;color:var(--pvw,#22c55e)}
+.bc-title{margin-top:5px;font-size:19px;font-weight:800;line-height:1.35}
+.bc-desc{margin-top:7px;color:var(--muted);font-size:15px;line-height:1.55}
+.bc-meta{margin-top:11px;font-size:13.5px;color:var(--muted);font-weight:700}
+.bc-note{margin-top:26px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--muted);line-height:1.6}
+.bc-note strong{color:var(--text)}
+@media(max-width:620px){.main-nav{overflow-x:auto;scrollbar-width:none}.main-nav::-webkit-scrollbar{display:none}.main-nav button{white-space:nowrap}.brand-name{display:none}}
 </style>
 </head>
 <body>
@@ -451,6 +477,7 @@ footer{background:#0a0d13}
     <nav class="main-nav" aria-label="주 메뉴">
       <button data-goto="home" class="is-active">홈</button>
       <button data-goto="apps">프로그램</button>
+      <button data-goto="broadcast">방송기술</button>
       <button data-goto="videos">영상</button>
       <button data-goto="blog">블로그</button>
     </nav>
@@ -561,6 +588,19 @@ footer{background:#0a0d13}
     </div>
     <div class="app-list" id="appList"></div>
     <p class="empty-box" id="appEmpty">검색 결과가 없어요. 다른 단어로 찾아보세요.</p>
+  </section>
+
+
+  <!-- ===== 방송기술 영상 ===== -->
+  <section class="page" id="page-broadcast">
+    <div class="bc-hero">
+      <div class="onair-bar"><span class="onair-badge">ON AIR</span><span class="tally-legend"><span><i class="t-pgm"></i>PGM</span><span><i class="t-pvw"></i>PVW</span></span></div>
+      <h2>방송기술 영상</h2>
+      <p>방송 현장에서 쓰는 프로그램 소개, 장비 교육, 초보자 가이드를 한곳에 모았어요. 새 영상이 올라오면 이 코너에 먼저 쌓입니다.</p>
+    </div>
+    <div class="chips" id="bcChips"></div>
+    <div class="bc-grid" id="bcGrid"></div>
+    <div class="bc-note"><strong>읽는 자료도 함께 보세요.</strong> 방송기초이론, EFP 카메라 밸런스, 소니 MVS-8000 자료는 <a href="https://ju78young.github.io/guides/index.html">설명서 모음</a>에 있어요.</div>
   </section>
 
   <!-- ===== 영상 ===== -->
@@ -868,6 +908,40 @@ toggle.addEventListener('click',function(){
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
   toggle.setAttribute('aria-pressed',dark?'true':'false');
 });
+
+/* 방송기술 영상 코너 데이터 — 새 영상은 이 배열에 항목만 추가하면 됩니다 */
+var BC_VIDEOS=[
+ {cat:'가이드',title:'깃허브 초보자 완벽 가이드',desc:'깃허브가 뭔지, 왜 쓰는지부터 설치 파일 받는 법까지. 코딩 몰라도 OK!',meta:'약 5분 · 제작 중',thumb:'assets/intro-title-thumb.jpg',badge:'제작 중',soon:true,featured:true},
+ {cat:'프로그램 소개',title:'방송 프로그램 4종 통합 소개',desc:'Play-Recoder · LiveCG Studio · 쇼츠메이커 · SDI Monitor를 한눈에.',meta:'1분 46초',thumb:'assets/portal-intro-thumb.jpg',href:'https://ju78young.github.io/assets/portal-intro.mp4',badge:'대표'},
+ {cat:'프로그램 소개',title:'Auto-News 소개',desc:'보도정보시스템 자체제작 프로그램 소개 영상.',meta:'YouTube',thumb:'https://i.ytimg.com/vi/Ft8c6ocNUJg/hqdefault.jpg',href:'https://youtu.be/Ft8c6ocNUJg'},
+ {cat:'장비 교육',title:'KULA 스위처 교육 1부',desc:'KULA 스위처 교육 영상 1부.',meta:'YouTube',thumb:'https://i.ytimg.com/vi/tg5c48YuhBE/hqdefault.jpg',href:'https://youtu.be/tg5c48YuhBE'},
+ {cat:'장비 교육',title:'KULA 스위처 교육 2부',desc:'KULA 스위처 교육 영상 2부.',meta:'YouTube',thumb:'https://i.ytimg.com/vi/CcAXhwPgM6g/hqdefault.jpg',href:'https://youtu.be/CcAXhwPgM6g'}
+];
+var BC_CATS=['전체','가이드','프로그램 소개','장비 교육'];
+var bcCat='전체';
+function renderBroadcast(){
+  document.getElementById('bcChips').innerHTML=BC_CATS.map(function(c){
+    var n=c==='전체'?BC_VIDEOS.length:BC_VIDEOS.filter(function(v){return v.cat===c;}).length;
+    return '<button class="chip'+(c===bcCat?' is-active':'')+'" data-bccat="'+c+'">'+c+' <span class="cnt">'+n+'</span></button>';
+  }).join('');
+  var list=bcCat==='전체'?BC_VIDEOS:BC_VIDEOS.filter(function(v){return v.cat===bcCat;});
+  document.getElementById('bcGrid').innerHTML=list.map(function(v){
+    var inner='<div class="bc-thumb"><img src="'+v.thumb+'" alt="'+v.title+' 썸네일" loading="lazy">'+
+      (v.badge?'<span class="bc-badge'+(v.soon?' is-soon':'')+'">'+v.badge+'</span>':'')+
+      '<span class="play"><span aria-hidden="true">▶</span></span></div>'+
+      '<div class="bc-body"><div class="bc-cat">'+v.cat+'</div><div class="bc-title">'+v.title+'</div>'+
+      '<p class="bc-desc">'+v.desc+'</p><div class="bc-meta">'+v.meta+'</div></div>';
+    var cls='bc-card'+(v.featured?' is-featured':'');
+    return v.href?'<a class="'+cls+'" href="'+v.href+'" target="_blank" rel="noopener">'+inner+'</a>'
+                 :'<article class="'+cls+'">'+inner+'</article>';
+  }).join('');
+}
+document.getElementById('bcChips').addEventListener('click',function(e){
+  var btn=e.target.closest('.chip');if(!btn)return;
+  bcCat=btn.getAttribute('data-bccat');renderBroadcast();
+});
+renderBroadcast();
+
 renderFeatured();renderApps();renderMiniApps();renderMiniVideo();
 /* 자동 갱신: 영상·블로그 JSON (GitHub Actions가 6시간마다 갱신) */
 fetch('data/videos.json').then(function(r){return r.json();}).then(function(d){
@@ -949,5 +1023,6 @@ function tick(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;};
 el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());}
 tick();setInterval(tick,1000);})();
 </script>
+<script>if(location.hash==='#broadcast')document.querySelector('[data-goto="broadcast"]').click();</script>
 </body>
 </html>
