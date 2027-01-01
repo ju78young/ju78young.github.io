@@ -563,6 +563,13 @@ footer{background:#0a0d13}
 
     <div class="section">
       <div class="section-head">
+        <h2 class="section-title">최신 블로그 글</h2>
+        <button class="section-more" data-goto="blog">블로그 전체 보기 →</button>
+      </div>
+      <div class="post-list" id="postListHome"></div>
+    </div>
+    <div class="section">
+      <div class="section-head">
         <h2 class="section-title">최신 영상</h2>
         <button class="section-more" data-goto="videos">영상 전체 보기 →</button>
       </div>
@@ -607,7 +614,7 @@ footer{background:#0a0d13}
   <section class="page" id="page-videos">
     <div class="section-head">
       <h2 class="section-title">영상</h2>
-      <span class="section-sub">여행 기록과 누룽지, 일상 영상 <span class="js-video-count">24</span>개</span>
+      <span class="section-sub">여행 기록과 누룽지, 일상 영상 <span class="js-video-count">24</span>개 · <a href="https://www.youtube.com/channel/UCKfU_boyOgeUMVu_WwEQ81g" target="_blank" rel="noopener">유튜브 채널 열기 ↗</a></span>
     </div>
     <div class="chips" id="videoChips"></div>
     <div class="video-grid" id="videoGrid"></div>
@@ -655,7 +662,7 @@ var APPS=[
   notes:['PGM 미리보기: TAKE 전환 때 검은 화면 없이 바로 넘어가요 — 미리 받아 둔 버퍼로 교체','PVW 미리보기: TAKE 직후 다음 항목의 스틸 화면을 준비되는 동안 그대로 유지','미리 받기·스왑 정리를 다듬고 버전 표기 통일']},
  {id:'livecg-studio',name:'LiveCG Studio',repo:'PhotoShop',section:'desktop',ver:'1.8.0',
   tag:'뉴스·예능 자막 · 로고 CG 송출',icon:'assets/icons/livecg-studio.png',glyph:'CG',tone:'violet',platforms:['Windows'],featured:true,videoThumb:'assets/intro-title-thumb.jpg',videoId:'bAOWi1orZb4',videoTitle:'프로그램 4종 소개 영상',
-  guide:'guides/livecg-casparcg.html',guideLabel:'📘 CasparCG 설치 가이드',
+  guide:'guides/livecg-casparcg.html',guideLabel:'📘 CasparCG 설치 가이드',blogUrl:'https://blog.naver.com/ju78young/224522704976',blogLabel:'✍️ 블로그 소개 글',
   features:['AI 자동 누끼·여권사진·뉴스 자막 템플릿까지, 방송 현장용 이미지 도구를 한 프로그램에 모았어요.','DeckLink Fill/Key로 자막·로고·시계·날씨를 송출하고, PVW/PGM 미리보기로 편집해요.','로고 세트와 플레이리스트, 크로스페이드 전환, 내 PC 안에서 도는 로컬 AI까지 지원해요.'],
   notes:['CasparCG를 따로 실행하지 않아도 LiveCG Studio가 알아서 백그라운드로 띄워 송출해요','⚙ 설정 → 송출 엔진에서 자체 DeckLink 엔진(기본)과 CasparCG 백그라운드 연동을 골라요','casparcg.exe 자동 탐색·자동 실행, 창 닫아도 송출 유지(24/7), 새벽 자동 재기동(선택)까지 맡겨요','레이어 표준 매핑(10 자막·20 스크롤·30 로고·40 시계/날씨)과 정각 시계 동기화를 지원해요']},
  {id:'shortmaker',name:'쇼츠메이커',repo:'Shortmaker',section:'desktop',ver:'2.3.1',
@@ -680,7 +687,7 @@ var APPS=[
   notes:['초보자용 4단계 마법사 — 방식·원본 → 프로그램 고르기 → 윈도우·IP 설정 → 요약·제작','USB를 고르면 Ventoy·ISO 준비 상태를 스스로 점검, 설정과 프로그램을 1분 만에 담기','오픈소스 필수 유틸 7종 한 번에 선택, 중복·역할 겹침 자동 안내','LibreOffice·PDF Arranger·PDFsam·GIMP·Pinta·BleachBit 새로 추가']},
  {id:'card-remain',name:'법카 잔여계산기',repo:'Card-remain',section:'mobile',ver:'1.1.0',
   tag:'주간 법인카드 예산 · 영수증 관리',icon:'assets/icons/card-remain.png',glyph:'₩',tone:'green',platforms:['Android'],
-  guide:'guides/card-remain.html',guideLabel:'📘 사용 설명서',
+  guide:'guides/card-remain.html',guideLabel:'📘 사용 설명서',blogUrl:'https://blog.naver.com/ju78young/224532154853',blogLabel:'✍️ 블로그 소개 글',
   features:['남은 잔액을 가장 크게 보여 주고, 카드 승인 문자를 붙여넣으면 날짜·사용처·금액을 자동으로 읽어요.','결제마다 영수증 사진·PDF를 붙이고, 주별로 저장해 지난 내역을 다시 열 수 있어요.','금요일 제출용 영수증 ZIP과 사용내역 PDF를 한 번에. 기록은 기기 안에만 저장해요.'],
   notes:['주가 바뀌어도 내역·예산·영수증이 남는 주별 자동 저장과 지난 내역 탭','결제마다 영수증 사진·PDF 첨부(원본 그대로 보관, 크게 보기)','금요일 제출용: 영수증만 ZIP, 사용내역 PDF(정산표만 / 영수증 함께)']},
  {id:'travel-budget',name:'여행비 정산기',repo:'travel-budget',section:'mobile',ver:'1.1.0',
@@ -690,7 +697,7 @@ var APPS=[
   notes:['여행 기간 전체 또는 하루만 골라 A4 정산서 PDF로 내보내기','표: 날짜·시간 / 사용처 / 결제 / 금액 + 날짜별 소계(카드·현금) + 전체 합계','영수증·사진을 작게 줄여 3열로 넣기(선택), 폰 저장·공유 지원']}];
 var VIDEOS=[];
 var POSTS=[];
-var VIDEO_CATS=['전체','마카오·홍콩','대만','다낭','국내','누룽지','기타'];
+var VIDEO_CATS=['전체','방송기술','마카오·홍콩','대만','다낭','국내','누룽지','기타'];
 /* 피클 미니앱 — 공개 미니앱 스토어에 올라간 이름·소개를 홈페이지에 소개합니다.
    onStore:true 이면 스토어에서 그 이름을 그대로 검색, false 이면 스토어 공개 준비 중.
    (스토어 링크는 미니앱마다 달라서 홈페이지에는 검색할 이름만 적습니다.) */
@@ -847,6 +854,7 @@ function renderApps(){
         '<p class="detail-label" data-notes-label="'+a.id+'">v'+a.ver+' 바뀐 점</p><ul class="detail-list" data-notes="'+a.id+'">'+a.notes.map(function(n){return '<li>'+esc(n)+'</li>';}).join('')+'</ul>'+
         '<div class="detail-links">'+
           (a.guide?'<a class="guide-link" href="'+esc(a.guide)+'">'+esc(a.guideLabel||'📘 설치 가이드')+' →</a>':'')+
+          (a.blogUrl?'<a href="'+esc(a.blogUrl)+'" target="_blank" rel="noopener">'+esc(a.blogLabel||'✍️ 블로그 글')+' ↗</a>':'')+
           '<a href="https://github.com/ju78young/'+a.repo+'/releases" target="_blank" rel="noopener">이전 버전 받기 ↗</a>'+
           '<a href="https://github.com/ju78young/'+a.repo+'" target="_blank" rel="noopener">GitHub 저장소 ↗</a>'+
           '<a href="https://github.com/ju78young/'+a.repo+'/issues" target="_blank" rel="noopener">의견 · 오류 남기기 ↗</a>'+
@@ -880,6 +888,10 @@ document.getElementById('appChips').addEventListener('click',function(e){
   appFilter=btn.getAttribute('data-filter');applyAppFilter();
 });
 function renderPosts(){
+  var home=document.getElementById('postListHome');
+  if(home)home.innerHTML=POSTS.slice(0,3).map(function(p){
+    return '<a class="post-card" href="'+p.url+'" target="_blank" rel="noopener"><div class="post-main"><div class="post-title">'+esc(p.title)+'</div><div class="post-meta">'+esc(p.cat||'')+(p.date?' · '+p.date:'')+'</div></div><span class="post-arrow" aria-hidden="true">→</span></a>';
+  }).join('');
   document.getElementById('postList').innerHTML=POSTS.map(function(p){
     return '<a class="post-card" href="'+p.url+'" target="_blank" rel="noopener">'+
       '<div class="post-main"><div class="post-title">'+esc(p.title)+'</div>'+
@@ -952,7 +964,7 @@ fetch('data/blog.json').then(function(r){return r.json();}).then(function(d){
 }).catch(function(){});
 /* 실시간 자동 반영: RSS를 rss2json으로 읽어 새 영상·새 글을 합침 (실패하면 JSON 유지) */
 function classify(t){
-  var rules=[['누룽지',['누룽지','말티푸']],['마카오·홍콩',['마카오','홍콩','댄싱 워터','런더너']],
+  var rules=[['방송기술',['KULA','스위처','방송','깃허브 가이드']],['누룽지',['누룽지','말티푸']],['마카오·홍콩',['마카오','홍콩','댄싱 워터','런더너']],
     ['대만',['대만','타이베이','타이완']],['다낭',['다낭','베트남','호이안']],
     ['국내',['대구','부산','울산','정관','등산','나들이','서문시장','수성못','7번국도','동해선']]];
   for(var i=0;i<rules.length;i++)for(var j=0;j<rules[i][1].length;j++)
@@ -963,9 +975,10 @@ fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https:
   .then(function(r){return r.json();}).then(function(d){
     if(!d.items)return;
     var known={};VIDEOS.forEach(function(v){known[v.id]=1;});
+    BC_VIDEOS.forEach(function(v){var bm=/youtu\.be\/([\w-]{6,})/.exec(v.href||'');if(bm)known[bm[1]]=1;});
     var fresh=[];
     d.items.forEach(function(it){
-      var m=/[?&]v=([\w-]{6,})/.exec(it.link||'');if(!m)return;
+      var m=/(?:[?&]v=|\/shorts\/)([\w-]{6,})/.exec(it.link||'');if(!m)return;
       if(!known[m[1]])fresh.push({id:m[1],title:it.title,cat:classify(it.title)});
     });
     if(fresh.length){VIDEOS=fresh.concat(VIDEOS);renderVideos();}
@@ -977,9 +990,10 @@ fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https:
     POSTS=d.items.slice(0,10).map(function(it){
       var url=(it.link||'').replace(/\?.*$/,'');
       if(known[url])return known[url];
-      var t=(it.title||'').replace(/\u00a0/g,' ');
+      var t=(it.title||'').replace(/\u00a0/g,' ').replace(/^[\w가-힣]+(?:_[\w가-힣]+)+_?블로그(?=\[)/,'').replace(/^피클_.+?\(1\)/,'').replace(/^블로그\s*글/,'').replace(/^[A-Za-z][\w]*(?:_[A-Za-z]+)*(?:_[가-힣]+)+(?=[A-Z]{3,})/,'').trim();
       if(t.length>70)t=t.slice(0,70)+'…';
-      return {title:t,cat:(it.categories&&it.categories[0]||'').replace(/\u00a0/g,' '),
+      var cat=(it.categories&&it.categories[0]||'').replace(/\u00a0/g,' '); if(/깃허브|HyperFrames|하이퍼프레임|미니앱/.test(t))cat='기술 노트'; else if(/MVS|크로마키|Siar|방송/.test(t))cat='방송기술정보';
+      return {title:t,cat:cat,
               date:(it.pubDate||'').slice(0,10),url:url};
     });
     renderPosts();

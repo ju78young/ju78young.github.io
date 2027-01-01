@@ -1,26 +1,38 @@
 {
  "posts": [
   {
+   "title": "[2027년 1월 1주차] 깃허브 주간 트렌딩 베스트 20 총정리 (스타 급상승 오픈소스)",
+   "cat": "기술 노트",
+   "date": "2027-01-01",
+   "url": "https://blog.naver.com/ju78young/224539458141"
+  },
+  {
+   "title": "2026, 내가 움직인 지도 1년 동안 27,441km",
+   "cat": "일상 기록",
+   "date": "2026-12-31",
+   "url": "https://blog.naver.com/ju78young/224538531275"
+  },
+  {
    "title": "직접 만든 무료 피클 미니앱 2종 공개! 깃허브 주간 인기 Top 20 · 법카 잔여계산기",
-   "cat": "자동차 관련 정보",
+   "cat": "기술 노트",
    "date": "2026-12-27",
    "url": "https://blog.naver.com/ju78young/224532154853"
   },
   {
    "title": "HyperFrames Studio 초보자 완벽 가이드",
-   "cat": "자동차 관련 정보",
+   "cat": "기술 노트",
    "date": "2026-12-25",
    "url": "https://blog.naver.com/ju78young/224530720678"
   },
   {
    "title": "깃허브 별 순위 베스트 20: 많이 주목받은 공개 저장소 한눈에 보기",
-   "cat": "github",
+   "cat": "기술 노트",
    "date": "2026-12-21",
    "url": "https://blog.naver.com/ju78young/224525750693"
   },
   {
    "title": "포토샵 구독료 없이, 누끼부터 뉴스 템플릿까지 되는 무료 프로그램",
-   "cat": "github",
+   "cat": "기술 노트",
    "date": "2026-12-19",
    "url": "https://blog.naver.com/ju78young/224522704976"
   },
@@ -38,27 +50,15 @@
   },
   {
    "title": "하이퍼프레임 사용법: AI 영상 만들기부터 MP4 출력까지",
-   "cat": "github",
+   "cat": "기술 노트",
    "date": "2026-12-16",
    "url": "https://blog.naver.com/ju78young/224519432093"
   },
   {
    "title": "docx와 hwpx, 왜 끝에 x가 붙었을까hwpx와 docx, 끝에 붙은 x는 왜 붙었을까?육하원칙으로 풀어보는 문서 파일…",
-   "cat": "자동차 관련 정보",
+   "cat": "기술 노트",
    "date": "2026-12-15",
    "url": "https://blog.naver.com/ju78young/224517203040"
-  },
-  {
-   "title": "국어 선생님이 만든 무료 오피스,  이음오피스(IeumOffice)한글부터 PDF까지 한 창에서",
-   "cat": "자동차 관련 정보",
-   "date": "2026-12-15",
-   "url": "https://blog.naver.com/ju78young/224517199522"
-  },
-  {
-   "title": "노포동-울산 버스노선노포동에서 울산 가는 버스노선 전부부산 노포역 환승센터 · 부산종합버스터미널 출발 | 2026년 12월 1…",
-   "cat": "자동차 관련 정보",
-   "date": "2026-12-14",
-   "url": "https://blog.naver.com/ju78young/224515804756"
   }
  ]
 }
